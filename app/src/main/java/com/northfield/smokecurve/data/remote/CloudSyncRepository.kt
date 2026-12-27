@@ -196,7 +196,7 @@ class CloudSyncRepository(private val context: Context) {
         if (FirebaseApp.getApps(context).isEmpty()) return null
         return runCatching {
             FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
+                setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
     }
