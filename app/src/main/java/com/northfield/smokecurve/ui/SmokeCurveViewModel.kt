@@ -101,6 +101,9 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     private val _uiState = MutableStateFlow(SmokeCurveUiState())
     val uiState: StateFlow<SmokeCurveUiState> = _uiState.asStateFlow()
 
+    @Volatile
+    private var pendingDebugProOverride: Boolean? = null
+
     init {
         billingRepo.startConnection()
         cloudSyncRepo.refreshAuthState()
@@ -142,8 +145,12 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch {
             prefsStore.preferencesFlow.collectLatest { prefs ->
                 val computed = CookTimelineEngine.calculate(prefs.activePlan)
+                val effectiveDebugPro = pendingDebugProOverride ?: prefs.debugProPreview
+                if (prefs.debugProPreview == pendingDebugProOverride) {
+                    pendingDebugProOverride = null
+                }
                 _uiState.update { it.copy(preferences = prefs, plan = computed) }
-                billingRepo.setDebugPreviewEnabled(prefs.debugProPreview)
+                billingRepo.setDebugPreviewEnabled(effectiveDebugPro)
             }
         }
         viewModelScope.launch {
@@ -468,11 +475,12 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun setPreferenceToggle(toggle: PrefToggle, enabled: Boolean) {
+        if (toggle == PrefToggle.DEBUG_PRO_PREVIEW) {
+            pendingDebugProOverride = enabled
+            billingRepo.setDebugPreviewEnabled(enabled)
+        }
         viewModelScope.launch {
             prefsStore.setToggle(toggle, enabled)
-            if (toggle == PrefToggle.DEBUG_PRO_PREVIEW) {
-                billingRepo.setDebugPreviewEnabled(enabled)
-            }
         }
     }
 

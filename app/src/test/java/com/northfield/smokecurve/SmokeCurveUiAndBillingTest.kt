@@ -19,6 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h915dp")
@@ -64,10 +65,13 @@ class SmokeCurveUiAndBillingTest {
 
         composeRule.onNodeWithTag("tab_wood_ai").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
+            ShadowLooper.idleMainLooper()
             vm.uiState.value.billingState.isProUnlocked
         }
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_run_ai_analysis").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
+            ShadowLooper.idleMainLooper()
             vm.uiState.value.aiAdvice != null
         }
         composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
