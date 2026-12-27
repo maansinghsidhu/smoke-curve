@@ -261,8 +261,13 @@ private fun CureReadoutCard(cureResult: CureResult) {
 }
 
 @Composable
-private fun MetricReadout(label: String, value: String, valueTag: String) {
-    Column {
+private fun MetricReadout(
+    label: String,
+    value: String,
+    valueTag: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
