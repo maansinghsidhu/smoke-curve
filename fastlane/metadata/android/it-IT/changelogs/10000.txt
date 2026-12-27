@@ -1,0 +1,1 @@
+SmokeCurve 1.0.0 introduce la timeline BBQ offline, curve di stallo a doppio asse, laboratorio di salagione e consulente IA Gemini su Android.

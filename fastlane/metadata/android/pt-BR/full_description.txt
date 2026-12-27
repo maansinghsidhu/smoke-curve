@@ -1,0 +1,17 @@
+Planeje seu churrasco estilo championship de trás para frente a partir da hora do jantar sem quedas de Bluetooth ou drenagem de bateria. SmokeCurve combina uma curva térmica interativa de eixo duplo, calculadora de cura por equilíbrio segura segundo o USDA e matriz de harmonização de madeiras em um único instrumento tátil.
+
+PRINCIPAIS RECURSOS
+• Cronograma de Assado Planejado: Insira peso do corte, tipo de defumador (Offset, Pellet, Kamado, Kettle/WSM), temp do pit (225–300°F), método de embrulho (Papel Manteiga, Alumínio, Sem Embrulho) e horário de servir para calcular os marcos de fornalha, carne na grelha, entrada em estagnação, embrulho, retirada e descanso.
+• Curva Térmica Interativa de Eixo Duplo: Arraste as alças de temperatura do pit e ponto de embrulho diretamente no gráfico e acompanhe a duração do platô e o ETA de ignição em tempo real.
+• Lab de Cura por Equilibrio: Cálculos exatos de % de sal Kosher, % de açúcar e Cura #1 / #2 aplicando o teto de segurança USDA de 156 ppm de nitrito de sódio, além de dias de cura por espessura.
+• Matriz de Harmonização: Classifique carvalho, nogueira, mesquite, pacana, cerejeira, macieira e amieiro para brisket, suíno, costelinha, aves e salmão.
+• Superpoderes Android: Notificação persistente de etapa de assado com ações rápidas e widget Glance na tela inicial.
+• Backup em CSV e JSON.
+
+SMOKECURVE PRO PITMASTER
+• Assessor IA de Crosta & Estagnação com Gemini 2.5 Flash — anexe uma foto da crosta e a temp atual da sonda para orientação de embrulho e borrifada.
+• Sincronización em nuvem multi-dispositivo via Google Sign-In opcional.
+• Relatório PDF de assado com curva térmica embutida.
+
+100% OFFLINE E SEM ANÚNCIOS
+O planejamento básico, matemática de curvas, cálculos de cura e matriz de madeiras funcionam 100% offline, sem anúncios e sem cadastro obrigatório.

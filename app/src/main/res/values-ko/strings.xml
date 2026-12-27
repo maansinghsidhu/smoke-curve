@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve 디너 ETA</string>
+    <string name="widget_description">바베큐 디너 라이브 카운트다운 및 랩핑 타겟</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">랩핑 @ %1$s</string>
+    <string name="shortcut_timeline_short">조리 곡선</string>
+    <string name="shortcut_cure_short">염지 랩</string>
+
+    <string name="notif_channel_name">라이브 조리 텔레메트리</string>
+    <string name="notif_channel_desc">랩핑, 프로브, 레스팅 작업이 포함된 지속적인 단계 카운트다운</string>
+    <string name="notif_cook_title">%1$s • 서브 @ %2$s</string>
+    <string name="notif_cook_body">단계: %1$s | 핏 %2$d°F | 랩핑 @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">지금 랩핑</string>
+    <string name="notif_action_probe">프로브 기록</string>
+    <string name="notif_action_rest">레스팅 시작</string>
+
+    <string name="tab_timeline">타임라인</string>
+    <string name="tab_cure">염지 랩</string>
+    <string name="tab_wood_ai">우드 &amp; AI</string>
+    <string name="tab_history">기록</string>
+
+    <string name="header_serve_eta">디너 ETA</string>
+    <string name="header_fire_pit">화덕 (핏)</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO 랩</string>
+    <string name="cd_settings">설정 및 클라우드 동기화 열기</string>
+    <string name="cd_thermal_curve">대화형 써멀 스톨 및 랩핑 곡선. 핏 %1$s, 랩핑 %2$s</string>
+    <string name="cd_decrease">%1$s 감소</string>
+    <string name="cd_increase">%1$s 증가</string>
+
+    <string name="curve_card_title">이중축 스톨 &amp; 랩핑 곡선</string>
+    <string name="curve_drag_hint">핸들을 드래그하거나 +/- 탭</string>
+    <string name="label_pit_temp">핏 온도</string>
+    <string name="label_wrap_temp">랩핑 온도</string>
+
+    <string name="section_cut_pit_setup">컷 &amp; 스모커 설정</string>
+    <string name="label_cut">고기 부위</string>
+    <string name="label_weight">부위 중량</string>
+    <string name="label_pit_type">스모커 종류</string>
+    <string name="label_wrap_method">랩핑 방식</string>
+    <string name="label_rest_window">예열 레스팅</string>
+    <string name="label_serve_target">서빙 목표</string>
+    <string name="btn_shift_serve_minus">-30분</string>
+    <string name="btn_shift_serve_plus">+30분</string>
+
+    <string name="cut_brisket">브리스킷</string>
+    <string name="cut_pork_butt">포크 버트</string>
+    <string name="cut_beef_ribs">비프 립</string>
+    <string name="cut_pork_ribs">포크 립</string>
+    <string name="cut_turkey_breast">칠면조 가슴살</string>
+    <string name="cut_chuck_roast">척 로스트</string>
+
+    <string name="pit_offset">오프셋 스틱</string>
+    <string name="pit_pellet">펠렛</string>
+    <string name="pit_kamado">카마도</string>
+    <string name="pit_kettle">케틀 / WSM</string>
+
+    <string name="wrap_butcher_paper">부처 페이퍼</string>
+    <string name="wrap_foil">쿠킹 호일 랩</string>
+    <string name="wrap_unwrapped">랩핑 없음</string>
+
+    <string name="section_milestones">역산 조리 타임라인</string>
+    <string name="stage_fire_pit">화덕 &amp; 숯 베드</string>
+    <string name="stage_meat_on">고기 그레이트 올리기</string>
+    <string name="stage_stall_watch">증발 스톨 구간</string>
+    <string name="stage_wrapped">랩핑 &amp; 바크 락</string>
+    <string name="stage_resting">꺼내기 &amp; 여열 레스팅</string>
+    <string name="stage_ready">슬라이스 &amp; 서브</string>
+
+    <string name="btn_live_notification">라이브 핏 알림</string>
+    <string name="btn_live_notification_active">알림 활성화됨</string>
+    <string name="btn_log_probe">프로브 기록</string>
+    <string name="btn_save_cook">조리 저장</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="btn_export_pdf">PDF 보고서 (Pro)</string>
+
+    <string name="cure_title">평형 평형 염지 랩</string>
+    <string name="cure_subtitle">USDA 156 ppm 아질산나트륨 안전 상한선</string>
+    <string name="cure_label_weight" formatted="false">고기 중량 (g)</string>
+    <string name="cure_label_salt" formatted="false">코셔 소금 %</string>
+    <string name="cure_label_sugar" formatted="false">설탕 %</string>
+    <string name="cure_label_ppm">목표 아질산염 (ppm)</string>
+    <string name="cure_label_thickness">두께 (mm)</string>
+    <string name="cure_type_1" formatted="false">큐어 #1 (아질산염 6.25%)</string>
+    <string name="cure_type_2">큐어 #2 (건조 염지)</string>
+    <string name="cure_result_powder">염지 파우더</string>
+    <string name="cure_result_salt">코셔 소금</string>
+    <string name="cure_result_sugar">설탕</string>
+    <string name="cure_result_days">최소 평형 일수</string>
+    <string name="cure_safety_ok" formatted="false">안전: %1$d ppm (USDA 156 ppm 상한선 이내)</string>
+    <string name="cure_safety_clamped">USDA 안전 상한선 156 ppm으로 제한됨</string>
+    <string name="cure_btn_save">염지 배치 저장</string>
+    <string name="cure_btn_csv">염지 CSV 공유</string>
+
+    <string name="wood_title">스모크 우드 페어링 매트릭스</string>
+    <string name="wood_intensity" formatted="false">강도 %1$d/5</string>
+    <string name="protein_brisket">브리스킷</string>
+    <string name="protein_pork">돼지고기</string>
+    <string name="protein_ribs">갈비</string>
+    <string name="protein_poultry">가금류</string>
+    <string name="protein_fish">연어</string>
+
+    <string name="ai_title">AI 바크 &amp; 스톨 어드바이저</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash 라벨 &amp; 바크 검사</string>
+    <string name="ai_pick_photo">바크 사진 첨부</string>
+    <string name="ai_photo_attached">사진 첨부됨</string>
+    <string name="ai_current_temp">현재 고기 온도 (°F)</string>
+    <string name="ai_hours_elapsed">경과 시간</string>
+    <string name="ai_notes_hint">바크 색상, 마른 가장자리 또는 화덕 상태</string>
+    <string name="ai_run_analysis">스톨 및 바크 분석</string>
+    <string name="ai_unlock_pro">Pro AI 어드바이저 잠금 해제</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">오프라인 핏마스터 추정</string>
+    <string name="ai_metrics_fmt" formatted="false">잔여 스톨: ~%1$d 분 • 바크 점수: %2$d/100</string>
+
+    <string name="settings_signed_out">로그아웃됨 (로컬 모드)</string>
+
+    <string name="history_title">조리 일지 &amp; 핏 프로필</string>
+    <string name="history_cooks_section">저장된 조리</string>
+    <string name="history_cures_section">저장된 염지 배치</string>
+    <string name="history_pits_section">다중 스모커 프로필</string>
+    <string name="history_empty_cooks">저장된 조리가 없습니다. 타임라인에서 \'조리 저장\'을 눌러 첫 번째 세션을 기록하세요.</string>
+    <string name="history_empty_cures">저장된 염지 배치가 없습니다. 염지 랩에서 레시피를 저장하세요.</string>
+    <string name="btn_add_pit">핏 프로필 추가</string>
+    <string name="btn_export_json">JSON 백업 내보내기</string>
+    <string name="btn_import_json">JSON 가져오기</string>
+
+    <string name="paywall_title">SmokeCurve Pro 핏마스터</string>
+    <string name="paywall_subtitle">Gemini 바크 AI, 클라우드 동기화, 브랜드 PDF 보고서 &amp; 다중 스모커 매트릭스 잠금 해제</string>
+    <string name="paywall_monthly">월간 패스</string>
+    <string name="paywall_yearly">연간 패스 (최고 가성비)</string>
+    <string name="paywall_lifetime">평생 핏마스터</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_debug_preview">오프라인 테스트 Pro 미리보기 (디버그)</string>
+    <string name="btn_close">닫기</string>
+
+    <string name="settings_title">장비 설정 &amp; 동기화</string>
+    <string name="settings_celsius">섭씨 (°C) 표시</string>
+    <string name="settings_metric">미터법 중량 (kg)</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_cloud_section">Pro 멀티디바이스 클라우드 동기화</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 조리 및 염지 동기화</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="dialog_probe_title">수동 프로브 체크포인트 기록</string>
+    <string name="dialog_probe_temp">프로브 내부 온도 (°F)</string>
+    <string name="dialog_probe_note">관찰 메모</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_cancel">취소</string>
+    <string name="dialog_pit_title">새 스모커 프로필</string>
+    <string name="dialog_pit_name">스모커 이름</string>
+    <string name="dialog_pit_fuel">주요 연료</string>
+</resources>

@@ -1,0 +1,17 @@
+Plan championship BBQ backward from dinner time without Bluetooth dropouts or battery drain. SmokeCurve combines an interactive dual-axis thermal stall & wrap curve, USDA-safe equilibrium cure calculator, and smoke-wood pairing matrix in one tactile instrument.
+
+KEY FEATURES
+• Backward-Planned Cook Timeline: Enter cut weight, smoker type (Offset, Pellet, Kamado, Kettle/WSM), pit temp (225–300°F), wrap method (Butcher Paper, Foil Crutch, Unwrapped), and serving time to calculate Fire Pit, Meat On, Stall Entry, Wrap, Pull, and Rest milestones.
+• Interactive Dual-Axis Thermal Curve: Drag Pit Temperature and Wrap Point handles directly on the curve and watch stall plateau duration and fire-up ETA update live.
+• Equilibrium Cure Lab: Exact Kosher salt %, sugar %, and Cure #1 / Cure #2 calculations enforcing the USDA 156 ppm sodium nitrite safety guardrail plus equilibrium cure days by cut thickness.
+• Smoke-Wood Pairing Matrix: Rank Oak, Hickory, Mesquite, Pecan, Cherry, Apple, and Alder across Brisket, Pork, Ribs, Poultry, and Salmon.
+• Native Android Superpowers: Persistent Cook-Stage Notification with Wrap / Probe / Rest quick actions plus Jetpack Glance Dinner-ETA home screen widget.
+• CSV & JSON Backup: Export schedules and cure batches with spreadsheet-safe formatting.
+
+SMOKECURVE PRO PITMASTER
+• AI Bark & Stall Advisor powered by Gemini 2.5 Flash — attach a bark or butcher-label photo and live probe temp for wrap timing and spritz guidance.
+• Multi-Device Cloud Sync via optional Google Sign-In.
+• Branded Pitmaster Cook-Log PDF Report with embedded temperature curve.
+
+OFFLINE-FIRST & ZERO ADS
+Core planning, curve math, cure calculations, and wood pairing work 100% offline with zero ads and zero mandatory sign-up.

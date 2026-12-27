@@ -1,0 +1,7 @@
+Initial v1.0.0 release:
+- Backward-planned BBQ cook timeline engine
+- Interactive Dual-Axis Stall & Wrap Curve Canvas
+- Equilibrium Cure #1/#2 calculator with 156 ppm guardrail
+- Smoke-wood pairing matrix & persistent cook notification
+- Jetpack Glance Dinner-ETA countdown widget
+- Pro: Gemini Bark AI, Cloud Sync & PDF Cook-Log Report

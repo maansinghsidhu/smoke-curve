@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve Dinner ETA</string>
+    <string name="widget_description">Live BBQ dinner countdown and wrap target</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Wrap @ %1$s</string>
+    <string name="shortcut_timeline_short">Cook Curve</string>
+    <string name="shortcut_cure_short">Cure Lab</string>
+
+    <string name="notif_channel_name">Live Cook Telemetry</string>
+    <string name="notif_channel_desc">Persistent stage countdown with wrap, probe, and rest actions</string>
+    <string name="notif_cook_title">%1$s • Serve @ %2$s</string>
+    <string name="notif_cook_body">Stage: %1$s | Pit %2$d°F | Wrap @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Wrap Now</string>
+    <string name="notif_action_probe">Log Probe</string>
+    <string name="notif_action_rest">Start Rest</string>
+
+    <string name="tab_timeline">Timeline</string>
+    <string name="tab_cure">Cure Lab</string>
+    <string name="tab_wood_ai">Wood &amp; AI</string>
+    <string name="tab_history">History</string>
+
+    <string name="header_serve_eta">DINNER ETA</string>
+    <string name="header_fire_pit">FIRE PIT</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO LAB</string>
+    <string name="cd_settings">Open Settings and Cloud Sync</string>
+    <string name="cd_thermal_curve">Interactive thermal stall and wrap curve. Pit %1$s, Wrap %2$s</string>
+    <string name="cd_decrease">Decrease %1$s</string>
+    <string name="cd_increase">Increase %1$s</string>
+
+    <string name="curve_card_title">Dual-Axis Stall &amp; Wrap Curve</string>
+    <string name="curve_drag_hint">Drag handles or tap +/-</string>
+    <string name="label_pit_temp">Pit Temp</string>
+    <string name="label_wrap_temp">Wrap Temp</string>
+
+    <string name="section_cut_pit_setup">Cut &amp; Smoker Setup</string>
+    <string name="label_cut">Meat Cut</string>
+    <string name="label_weight">Cut Weight</string>
+    <string name="label_pit_type">Smoker Type</string>
+    <string name="label_wrap_method">Wrap Method</string>
+    <string name="label_rest_window">Carryover Rest</string>
+    <string name="label_serve_target">Serving Target</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket</string>
+    <string name="cut_pork_butt">Pork Butt</string>
+    <string name="cut_beef_ribs">Beef Ribs</string>
+    <string name="cut_pork_ribs">Pork Ribs</string>
+    <string name="cut_turkey_breast">Turkey Breast</string>
+    <string name="cut_chuck_roast">Chuck Roast</string>
+
+    <string name="pit_offset">Offset Stick</string>
+    <string name="pit_pellet">Pellet</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Butcher Paper</string>
+    <string name="wrap_foil">Foil Crutch</string>
+    <string name="wrap_unwrapped">Unwrapped</string>
+
+    <string name="section_milestones">Backward-Planned Cook Timeline</string>
+    <string name="stage_fire_pit">Fire Pit &amp; Coal Bed</string>
+    <string name="stage_meat_on">Meat On Grate</string>
+    <string name="stage_stall_watch">Evaporative Stall Zone</string>
+    <string name="stage_wrapped">Wrap &amp; Bark Lock</string>
+    <string name="stage_resting">Pull &amp; Carryover Rest</string>
+    <string name="stage_ready">Slice &amp; Serve</string>
+
+    <string name="btn_live_notification">Live Pit Notification</string>
+    <string name="btn_live_notification_active">Notification Active</string>
+    <string name="btn_log_probe">Log Probe</string>
+    <string name="btn_save_cook">Save Cook</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_export_pdf">PDF Report (Pro)</string>
+
+    <string name="cure_title">Equilibrium Cure Lab</string>
+    <string name="cure_subtitle">USDA 156 ppm sodium nitrite safety guardrail</string>
+    <string name="cure_label_weight">Meat Weight (g)</string>
+    <string name="cure_label_salt" formatted="false">Kosher Salt %</string>
+    <string name="cure_label_sugar" formatted="false">Sugar %</string>
+    <string name="cure_label_ppm">Target Nitrite (ppm)</string>
+    <string name="cure_label_thickness">Thickness (mm)</string>
+    <string name="cure_type_1" formatted="false">Cure #1 (6.25% Nitrite)</string>
+    <string name="cure_type_2">Cure #2 (Dry Cure)</string>
+    <string name="cure_result_powder">Cure Powder</string>
+    <string name="cure_result_salt">Kosher Salt</string>
+    <string name="cure_result_sugar">Sugar</string>
+    <string name="cure_result_days">Min Equilibrium Days</string>
+    <string name="cure_safety_ok">Safe: %1$d ppm (within 156 ppm USDA ceiling)</string>
+    <string name="cure_safety_clamped">Clamped to 156 ppm USDA safety ceiling</string>
+    <string name="cure_btn_save">Save Cure Batch</string>
+    <string name="cure_btn_csv">Share Cure CSV</string>
+
+    <string name="wood_title">Smoke-Wood Pairing Matrix</string>
+    <string name="wood_intensity">Intensity %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Pork</string>
+    <string name="protein_ribs">Ribs</string>
+    <string name="protein_poultry">Poultry</string>
+    <string name="protein_fish">Salmon</string>
+
+    <string name="ai_title">AI Bark &amp; Stall Advisor</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash label &amp; bark check</string>
+    <string name="ai_pick_photo">Attach Bark Photo</string>
+    <string name="ai_photo_attached">Photo Attached</string>
+    <string name="ai_current_temp">Current Meat Temp (°F)</string>
+    <string name="ai_hours_elapsed">Hours Elapsed</string>
+    <string name="ai_notes_hint">Bark color, dry edges, or firebox behavior</string>
+    <string name="ai_run_analysis">Analyze Stall &amp; Bark</string>
+    <string name="ai_unlock_pro">Unlock Pro AI Advisor</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Offline Pitmaster Estimate</string>
+    <string name="ai_metrics_fmt">Stall remaining: ~%1$d min • Bark Score: %2$d/100</string>
+
+    <string name="settings_signed_out">Signed out (local mode)</string>
+
+    <string name="history_title">Cook Journal &amp; Pit Profiles</string>
+    <string name="history_cooks_section">Saved Cooks</string>
+    <string name="history_cures_section">Saved Cure Batches</string>
+    <string name="history_pits_section">Multi-Smoker Profiles</string>
+    <string name="history_empty_cooks">No saved cooks yet. Tap Save Cook on the Timeline to log your first session.</string>
+    <string name="history_empty_cures">No saved cure batches yet. Save a recipe in Cure Lab.</string>
+    <string name="btn_add_pit">Add Pit Profile</string>
+    <string name="btn_export_json">Export JSON Backup</string>
+    <string name="btn_import_json">Import JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Unlock Gemini Bark AI, Cloud Sync, Branded PDF Reports &amp; Multi-Smoker Matrix</string>
+    <string name="paywall_monthly">Monthly Pass</string>
+    <string name="paywall_yearly">Annual Pass (Best Value)</string>
+    <string name="paywall_lifetime">Lifetime Pitmaster</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_debug_preview">Offline Test Pro Preview (Debug)</string>
+    <string name="btn_close">Close</string>
+
+    <string name="settings_title">Instrument Settings &amp; Sync</string>
+    <string name="settings_celsius">Display Celsius (°C)</string>
+    <string name="settings_metric">Metric Weight (kg)</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_cloud_section">Pro Multi-Device Cloud Sync</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Cooks &amp; Cures Now</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="dialog_probe_title">Log Manual Probe Checkpoint</string>
+    <string name="dialog_probe_temp">Probe Internal Temp (°F)</string>
+    <string name="dialog_probe_note">Observation note</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="dialog_pit_title">New Smoker Profile</string>
+    <string name="dialog_pit_name">Smoker Name</string>
+    <string name="dialog_pit_fuel">Primary Fuel</string>
+</resources>

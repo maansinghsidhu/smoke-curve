@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve डिनर ETA</string>
+    <string name="widget_description">लाइव BBQ डिनर काउंटडाउन और रैप टारगेट</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">रैप @ %1$s</string>
+    <string name="shortcut_timeline_short">कुक कर्व</string>
+    <string name="shortcut_cure_short">क्योर लैब</string>
+
+    <string name="notif_channel_name">लाइव कुक टेलीमेट्री</string>
+    <string name="notif_channel_desc">रैप, जांच और रेस्ट एक्शन के साथ लगातार स्टेज काउंटडाउन</string>
+    <string name="notif_cook_title">%1$s • सर्व @ %2$s</string>
+    <string name="notif_cook_body">स्टेज: %1$s | पिट %2$d°F | रैप @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">अब रैप करें</string>
+    <string name="notif_action_probe">प्रोप लॉग करें</string>
+    <string name="notif_action_rest">रेस्ट शुरू करें</string>
+
+    <string name="tab_timeline">टाइमलाइन</string>
+    <string name="tab_cure">क्योर लैब</string>
+    <string name="tab_wood_ai">वुड और AI</string>
+    <string name="tab_history">इतिहास</string>
+
+    <string name="header_serve_eta">डिनर ETA</string>
+    <string name="header_fire_pit">फायर पिट</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">प्रो लैब</string>
+    <string name="cd_settings">सेटिंग्स और क्लाउड सिंक खोलें</string>
+    <string name="cd_thermal_curve">इंटरएक्टिव थर्मल स्टॉल और रैप कर्व। पिट %1$s, रैप %2$s</string>
+    <string name="cd_decrease">%1$s घटाएं</string>
+    <string name="cd_increase">%1$s बढ़ाएं</string>
+
+    <string name="curve_card_title">डुअल-एक्सिस स्टॉल और रैप कर्व</string>
+    <string name="curve_drag_hint">हैंडल खींचें या +/- टैप करें</string>
+    <string name="label_pit_temp">पिट तापमान</string>
+    <string name="label_wrap_temp">रैप तापमान</string>
+
+    <string name="section_cut_pit_setup">कट और स्मोकर सेटअप</string>
+    <string name="label_cut">मीट कट</string>
+    <string name="label_weight">कट का वजन</string>
+    <string name="label_pit_type">स्मोकर का प्रकार</string>
+    <string name="label_wrap_method">रैप विधि</string>
+    <string name="label_rest_window">कैरियर रेस्ट</string>
+    <string name="label_serve_target">सर्विंग टारगेट</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">ब्रिस्केट</string>
+    <string name="cut_pork_butt">पोर्क बट</string>
+    <string name="cut_beef_ribs">बीफ रिब्स</string>
+    <string name="cut_pork_ribs">पोर्क रिब्स</string>
+    <string name="cut_turkey_breast">टर्की ब्रेस्ट</string>
+    <string name="cut_chuck_roast">चक रोस्ट</string>
+
+    <string name="pit_offset">ऑफ़सेट स्टिक</string>
+    <string name="pit_pellet">पेललेट</string>
+    <string name="pit_kamado">कामाडो</string>
+    <string name="pit_kettle">कैटल / WSM</string>
+
+    <string name="wrap_butcher_paper">बुचर पेपर</string>
+    <string name="wrap_foil">फॉइल क्रच</string>
+    <string name="wrap_unwrapped">बिना रैप के</string>
+
+    <string name="section_milestones">बैकवर्ड-प्लान्ड कुक टाइमलाइन</string>
+    <string name="stage_fire_pit">फायर पिट और कोल बेड</string>
+    <string name="stage_meat_on">ग्रेट पर मीट</string>
+    <string name="stage_stall_watch">वाष्पीकरण स्टॉल जोन</string>
+    <string name="stage_wrapped">रैप और बार्क लॉक</string>
+    <string name="stage_resting">पुल और कैरियर रेस्ट</string>
+    <string name="stage_ready">काटें और परोसें</string>
+
+    <string name="btn_live_notification">लाइव पिट नोटिफिकेशन</string>
+    <string name="btn_live_notification_active">नोटिफिकेशन सक्रिय</string>
+    <string name="btn_log_probe">प्रोप लॉग करें</string>
+    <string name="btn_save_cook">कुक सेव करें</string>
+    <string name="btn_export_csv">CSV निर्यात करें</string>
+    <string name="btn_export_pdf">PDF रिपोर्ट (Pro)</string>
+
+    <string name="cure_title">इक्विलिब्रियम क्योर लैब</string>
+    <string name="cure_subtitle">USDA 156 ppm सोडियम नाइट्राइट सुरक्षा गार्डरेल</string>
+    <string name="cure_label_weight">मीट का वजन (g)</string>
+    <string formatted="false" name="cure_label_salt">कोशेर नमक %</string>
+    <string formatted="false" name="cure_label_sugar">चीनी %</string>
+    <string name="cure_label_ppm">टारगेट नाइट्राइट (ppm)</string>
+    <string name="cure_label_thickness">मोटाई (mm)</string>
+    <string name="cure_type_1" formatted="false">क्योर #1 (6.25% नाइट्राइट)</string>
+    <string name="cure_type_2">क्योर #2 (ड्राई क्योर)</string>
+    <string name="cure_result_powder">क्योर पाउडर</string>
+    <string name="cure_result_salt">कोशेर नमक</string>
+    <string name="cure_result_sugar">चीनी</string>
+    <string name="cure_result_days">न्यूनतम इक्विलिब्रियम दिन</string>
+    <string name="cure_safety_ok">सुरक्षित: %1$d ppm (USDA 156 ppm सीमा के भीतर)</string>
+    <string name="cure_safety_clamped">USDA 156 ppm सुरक्षा सीमा पर सीमित</string>
+    <string name="cure_btn_save">क्योर बैच सेव करें</string>
+    <string name="cure_btn_csv">क्योर CSV शेयर करें</string>
+
+    <string name="wood_title">स्मोक-वुड पेयरिंग मैट्रिक्स</string>
+    <string name="wood_intensity">तीव्रता %1$d/5</string>
+    <string name="protein_brisket">ब्रिस्केट</string>
+    <string name="protein_pork">सूअर का मांस (पोरक)</string>
+    <string name="protein_ribs">रिब्स</string>
+    <string name="protein_poultry">पोल्ट्री</string>
+    <string name="protein_fish">सैल्मोन</string>
+
+    <string name="ai_title">AI बार्क और स्टॉल सलाहकार</string>
+    <string name="ai_subtitle">जेमिनी 2.5 फ्लैश लेबल और बार्क जांच</string>
+    <string name="ai_pick_photo">बार्क फोटो संलग्न करें</string>
+    <string name="ai_photo_attached">फोटो संलग्न है</string>
+    <string name="ai_current_temp">वर्तमान मीट तापमान (°F)</string>
+    <string name="ai_hours_elapsed">बीते घंटे</string>
+    <string name="ai_notes_hint">बार्क का रंग, सूखे किनारे, या फायरबॉक्स का व्यवहार</string>
+    <string name="ai_run_analysis">स्टॉल और बार्क का विश्लेषण करें</string>
+    <string name="ai_unlock_pro">प्रो AI एडवाइज़र अनलॉक करें</string>
+    <string name="ai_badge_gemini">जेमिनी 2.5 फ्लैश</string>
+    <string name="ai_badge_offline">ऑफ़लाइन पिटमास्टर अनुमान</string>
+    <string name="ai_metrics_fmt">स्टॉल शेष: ~%1$d मिनट • बार्क स्कोर: %2$d/100</string>
+
+    <string name="settings_signed_out">साइन आउट किया गया (स्थानीय मोड)</string>
+
+    <string name="history_title">कुक जर्नल और पिट प्रोफाइल</string>
+    <string name="history_cooks_section">सहेजे गए कुक</string>
+    <string name="history_cures_section">सहेजे गए क्योर बैच</string>
+    <string name="history_pits_section">मल्टी-स्मोकर प्रोफाइल</string>
+    <string name="history_empty_cooks">अभी तक कोई कुक सहेजा नहीं गया है। अपना पहला सत्र लॉग करने के लिए टाइमलाइन पर सेव कुक पर टैप करें।</string>
+    <string name="history_empty_cures">अभी तक कोई क्योर बैच सहेजा नहीं गया है। क्योर लैब में एक रेसिपी सेव करें।</string>
+    <string name="btn_add_pit">पिट प्रोफाइल जोड़ें</string>
+    <string name="btn_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="btn_import_json">JSON आयात करें</string>
+
+    <string name="paywall_title">SmokeCurve प्रो पिटमास्टर</string>
+    <string name="paywall_subtitle">जेमिनी बार्क AI, क्लाउड सिंक, ब्रांडेड PDF रिपोर्ट और मल्टी-स्मोकर मैट्रिक्स अनलॉक करें</string>
+    <string name="paywall_monthly">मासिक पास</string>
+    <string name="paywall_yearly">वार्षिक पास (सर्वश्रेष्ठ मूल्य)</string>
+    <string name="paywall_lifetime">लाइफटाइम पिटमास्टर</string>
+    <string name="paywall_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="paywall_debug_preview">ऑफ़लाइन टेस्ट प्रो प्रीव्यू (डिबग)</string>
+    <string name="btn_close">बंद करें</string>
+
+    <string name="settings_title">इंस्ट्रूमेंट सेटिंग्स और सिंक</string>
+    <string name="settings_celsius">सेल्सियस प्रदर्शित करें (°C)</string>
+    <string name="settings_metric">मैट्रिक वजन (kg)</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_cloud_section">प्रो मल्टी-डिवाइस क्लाउड सिंक</string>
+    <string name="settings_sign_in_google">गूगल के साथ साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sync_now">कुक और क्योर अभी सिंक करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="dialog_probe_title">मैनुअल प्रोब चेकपॉइंट लॉग करें</string>
+    <string name="dialog_probe_temp">प्रोब आंतरिक तापमान (°F)</string>
+    <string name="dialog_probe_note">अवलोकन नोट</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="dialog_pit_title">नया स्मोकर प्रोफाइल</string>
+    <string name="dialog_pit_name">स्मोकर का नाम</string>
+    <string name="dialog_pit_fuel">प्राथमिक ईंधन</string>
+</resources>

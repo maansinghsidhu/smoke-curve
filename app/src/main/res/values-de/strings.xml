@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve Abendessen-ETA</string>
+    <string name="widget_description">Live-BBQ-Abendessen-Countdown und Einwickel-Ziel</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Einwickeln @ %1$s</string>
+    <string name="shortcut_timeline_short">Garkurve</string>
+    <string name="shortcut_cure_short">Pökellabor</string>
+
+    <string name="notif_channel_name">Live-Gar-Telemetrie</string>
+    <string name="notif_channel_desc">Dauerhafter Phasen-Countdown mit Einwickel-, Fühler- und Ruhephasen-Aktionen</string>
+    <string name="notif_cook_title">%1$s • Servieren @ %2$s</string>
+    <string name="notif_cook_body">Phase: %1$s | Pit %2$d°F | Einwickeln @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Jetzt einwickeln</string>
+    <string name="notif_action_probe">Fühler protokollieren</string>
+    <string name="notif_action_rest">Ruhephase starten</string>
+
+    <string name="tab_timeline">Zeitstrahl</string>
+    <string name="tab_cure">Pökellabor</string>
+    <string name="tab_wood_ai">Holz &amp; KI</string>
+    <string name="tab_history">Verlauf</string>
+
+    <string name="header_serve_eta">ABENDESSEN-ETA</string>
+    <string name="header_fire_pit">GARKAMMER</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO-LAB</string>
+    <string name="cd_settings">Einstellungen und Cloud-Sync öffnen</string>
+    <string name="cd_thermal_curve">Interaktive thermische Stall- und Einwickelkurve. Pit %1$s, Einwickeln %2$s</string>
+    <string name="cd_decrease">%1$s verringern</string>
+    <string name="cd_increase">%1$s erhöhen</string>
+
+    <string name="curve_card_title">Zweiachsige Stall- &amp; Einwickelkurve</string>
+    <string name="curve_drag_hint">Regler ziehen oder +/- tippen</string>
+    <string name="label_pit_temp">Pit-Temperatur</string>
+    <string name="label_wrap_temp">Einwickeltemperatur</string>
+
+    <string name="section_cut_pit_setup">Fleisch- &amp; Smoker-Setup</string>
+    <string name="label_cut">Fleischstück</string>
+    <string name="label_weight">Gewicht</string>
+    <string name="label_pit_type">Smoker-Typ</string>
+    <string name="label_wrap_method">Einwickelmethode</string>
+    <string name="label_rest_window">Nachgarte Ruhezeit</string>
+    <string name="label_serve_target">Servier-Ziel</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket (Rinderbrust)</string>
+    <string name="cut_pork_butt">Pork Butt (Schweineschulter)</string>
+    <string name="cut_beef_ribs">Rinderrippchen</string>
+    <string name="cut_pork_ribs">Schweinerippchen</string>
+    <string name="cut_turkey_breast">Putenbrust</string>
+    <string name="cut_chuck_roast">Rinder-Schmorbraten</string>
+
+    <string name="pit_offset">Offset-Smoker</string>
+    <string name="pit_pellet">Pelletsmoker</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kugelgrill / WSM</string>
+
+    <string name="wrap_butcher_paper">Metzgerpapier</string>
+    <string name="wrap_foil">Alufolie (Foil Crutch)</string>
+    <string name="wrap_unwrapped">Unverpackt</string>
+
+    <string name="section_milestones">Rückwärts geplanter Garzeitplan</string>
+    <string name="stage_fire_pit">Glutbett &amp; Pit einheizen</string>
+    <string name="stage_meat_on">Fleisch auf den Rost</string>
+    <string name="stage_stall_watch">Evaporative Stall-Zone</string>
+    <string name="stage_wrapped">Einwickeln &amp; Kruste sichern</string>
+    <string name="stage_resting">Ruhen &amp; Nachgaren</string>
+    <string name="stage_ready">Schneiden &amp; Servieren</string>
+
+    <string name="btn_live_notification">Live-Pit-Benachrichtigung</string>
+    <string name="btn_live_notification_active">Benachrichtigung aktiv</string>
+    <string name="btn_log_probe">Fühler protokollieren</string>
+    <string name="btn_save_cook">Garvorgang speichern</string>
+    <string name="btn_export_csv">CSV exportieren</string>
+    <string name="btn_export_pdf">PDF-Bericht (Pro)</string>
+
+    <string name="cure_title">Equilibrium-Pökellabor</string>
+    <string name="cure_subtitle">USDA-Sicherheitsgrenze von 156 ppm Natriumnitrit</string>
+    <string name="cure_label_weight">Fleischgewicht (g)</string>
+    <string name="cure_label_salt" formatted="false">Koschersalz %</string>
+    <string name="cure_label_sugar" formatted="false">Zucker %</string>
+    <string name="cure_label_ppm">Ziel-Nitrit (ppm)</string>
+    <string name="cure_label_thickness">Dicke (mm)</string>
+    <string name="cure_type_1" formatted="false">Pökelsalz Nr. 1 (6,25 % Nitrit)</string>
+    <string name="cure_type_2">Pökelsalz Nr. 2 (Trockenpökelsalz)</string>
+    <string name="cure_result_powder">Pökelpulver</string>
+    <string name="cure_result_salt">Koschersalz</string>
+    <string name="cure_result_sugar">Zucker</string>
+    <string name="cure_result_days">Min. Pökeltage</string>
+    <string name="cure_safety_ok">Sicher: %1$d ppm (innerhalb des USDA-Limits von 156 ppm)</string>
+    <string name="cure_safety_clamped">Auf USDA-Sicherheitsgrenze von 156 ppm begrenzt</string>
+    <string name="cure_btn_save">Pökelcharge speichern</string>
+    <string name="cure_btn_csv">Pökel-CSV teilen</string>
+
+    <string name="wood_title">Rauchholz-Paarungsmatrix</string>
+    <string name="wood_intensity">Intensität %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Schwein</string>
+    <string name="protein_ribs">Rippchen</string>
+    <string name="protein_poultry">Geflügel</string>
+    <string name="protein_fish">Lachs</string>
+
+    <string name="ai_title">KI-Krusten- &amp; Stall-Berater</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash Etiketten- &amp; Krustenprüfung</string>
+    <string name="ai_pick_photo">Krustenfoto anhängen</string>
+    <string name="ai_photo_attached">Foto angehängt</string>
+    <string name="ai_current_temp">Aktuelle Kerntemperatur (°F)</string>
+    <string name="ai_hours_elapsed">Verstrichene Stunden</string>
+    <string name="ai_notes_hint">Krustenfarbe, trockene Ränder oder Feuerbox-Verhalten</string>
+    <string name="ai_run_analysis">Stall &amp; Kruste analysieren</string>
+    <string name="ai_unlock_pro">Pro-KI-Berater freischalten</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Offline-Pitmaster-Schätzung</string>
+    <string name="ai_metrics_fmt">Verbleibender Stall: ~%1$d Min • Krusten-Score: %2$d/100</string>
+
+    <string name="settings_signed_out">Abgemeldet (Lokalmodus)</string>
+
+    <string name="history_title">Gartagebuch &amp; Pit-Profile</string>
+    <string name="history_cooks_section">Gespeicherte Garvorgänge</string>
+    <string name="history_cures_section">Gespeicherte Pökelchargen</string>
+    <string name="history_pits_section">Multi-Smoker-Profile</string>
+    <string name="history_empty_cooks">Noch keine Garvorgänge gespeichert. Tippe im Zeitstrahl auf „Garvorgang speichern“, um deine erste Session zu protokollieren.</string>
+    <string name="history_empty_cures">Noch keine Pökelchargen gespeichert. Speichere ein Rezept im Pökellabor.</string>
+    <string name="btn_add_pit">Pit-Profil hinzufügen</string>
+    <string name="btn_export_json">JSON-Backup exportieren</string>
+    <string name="btn_import_json">JSON importieren</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Schalte Gemini-Krusten-KI, Cloud-Sync, Branded-PDF-Berichte &amp; Multi-Smoker-Matrix frei</string>
+    <string name="paywall_monthly">Monats-Pass</string>
+    <string name="paywall_yearly">Jahres-Pass (Bester Wert)</string>
+    <string name="paywall_lifetime">Lebenslanger Pitmaster</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_debug_preview">Offline-Test-Pro-Vorschau (Debug)</string>
+    <string name="btn_close">Schließen</string>
+
+    <string name="settings_title">Instrumenteneinstellungen &amp; Sync</string>
+    <string name="settings_celsius">Celsius anzeigen (°C)</string>
+    <string name="settings_metric">Metrisches Gewicht (kg)</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_cloud_section">Pro Multi-Device Cloud-Sync</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Garvorgänge &amp; Pökelungen jetzt synchronisieren</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="dialog_probe_title">Manuelle Fühlerprüfung protokollieren</string>
+    <string name="dialog_probe_temp">Fühler-Kerntemperatur (°F)</string>
+    <string name="dialog_probe_note">Beobachtungsnotiz</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="dialog_pit_title">Neues Smoker-Profil</string>
+    <string name="dialog_pit_name">Smoker-Name</string>
+    <string name="dialog_pit_fuel">Primärbrennstoff</string>
+</resources>

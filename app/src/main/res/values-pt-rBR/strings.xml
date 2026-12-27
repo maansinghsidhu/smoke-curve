@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve Jantar ETA</string>
+    <string name="widget_description">Contagem regressiva de churrasco ao vivo e alvo de embrulho</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Embrulhar @ %1$s</string>
+    <string name="shortcut_timeline_short">Curva de Assado</string>
+    <string name="shortcut_cure_short">Lab de Cura</string>
+
+    <string name="notif_channel_name">Telemetria de Assado ao Vivo</string>
+    <string name="notif_channel_desc">Contagem regressiva persistente com ações de embrulho, sonda e descanso</string>
+    <string name="notif_cook_title">%1$s • Servir @ %2$s</string>
+    <string name="notif_cook_body">Etapa: %1$s | Pit %2$d°F | Embrulhar @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Embrulhar Agora</string>
+    <string name="notif_action_probe">Registrar Sonda</string>
+    <string name="notif_action_rest">Iniciar Descanso</string>
+
+    <string name="tab_timeline">Linha do Tempo</string>
+    <string name="tab_cure">Lab de Cura</string>
+    <string name="tab_wood_ai">Madeira &amp; IA</string>
+    <string name="tab_history">Histórico</string>
+
+    <string name="header_serve_eta">ETA JANTAR</string>
+    <string name="header_fire_pit">FORNALHA</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">LAB PRO</string>
+    <string name="cd_settings">Abrir Configurações e Sincronização em Nuvem</string>
+    <string name="cd_thermal_curve">Curva térmica interativa de estagnação e embrulho. Pit %1$s, Embrulho %2$s</string>
+    <string name="cd_decrease">Diminuir %1$s</string>
+    <string name="cd_increase">Aumentar %1$s</string>
+
+    <string name="curve_card_title">Curva de Estagnação e Embrulho de Eixo Duplo</string>
+    <string name="curve_drag_hint">Arraste as alças ou toque em +/-</string>
+    <string name="label_pit_temp">Temp do Pit</string>
+    <string name="label_wrap_temp">Temp de Embrulho</string>
+
+    <string name="section_cut_pit_setup">Corte e Configuração do Defumador</string>
+    <string name="label_cut">Corte de Carne</string>
+    <string name="label_weight">Peso do Corte</string>
+    <string name="label_pit_type">Tipo de Defumador</string>
+    <string name="label_wrap_method">Método de Embrulho</string>
+    <string name="label_rest_window">Descanso Pós-Cocção</string>
+    <string name="label_serve_target">Alvo de Serviço</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket (Peito)</string>
+    <string name="cut_pork_butt">Pork Butt (Pernil/Copa)</string>
+    <string name="cut_beef_ribs">Costela Bovina</string>
+    <string name="cut_pork_ribs">Costela Suína</string>
+    <string name="cut_turkey_breast">Peito de Peru</string>
+    <string name="cut_chuck_roast">Chuck Roast (Acém)</string>
+
+    <string name="pit_offset">Offset a Lenha</string>
+    <string name="pit_pellet">Pellet</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Papel Manteiga/Carniceiro</string>
+    <string name="wrap_foil">Papel Alumínio</string>
+    <string name="wrap_unwrapped">Sem Embrulho</string>
+
+    <string name="section_milestones">Cronograma de Assado Planejado de Trás para Frente</string>
+    <string name="stage_fire_pit">Fornalha e Leito de Carvão</string>
+    <string name="stage_meat_on">Carne na Grelha</string>
+    <string name="stage_stall_watch">Zona de Estagnação Evaporativa</string>
+    <string name="stage_wrapped">Embrulho &amp; Fixação de Crosta</string>
+    <string name="stage_resting">Descanso e Compensação</string>
+    <string name="stage_ready">Fatiar &amp; Servir</string>
+
+    <string name="btn_live_notification">Notificação do Pit ao Vivo</string>
+    <string name="btn_live_notification_active">Notificação Ativa</string>
+    <string name="btn_log_probe">Registrar Sonda</string>
+    <string name="btn_save_cook">Salvar Assado</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="btn_export_pdf">Relatório PDF (Pro)</string>
+
+    <string name="cure_title">Lab de Cura por Equilíbrio</string>
+    <string name="cure_subtitle">Limite de segurança USDA de 156 ppm de nitrito de sódio</string>
+    <string name="cure_label_weight">Peso da Carne (g)</string>
+    <string name="cure_label_salt" formatted="false">Sal Kosher %</string>
+    <string name="cure_label_sugar" formatted="false">Açúcar %</string>
+    <string name="cure_label_ppm">Nitrito Alvo (ppm)</string>
+    <string name="cure_label_thickness">Espessura (mm)</string>
+    <string name="cure_type_1" formatted="false">Cura #1 (Nitrito 6,25%)</string>
+    <string name="cure_type_2">Cura #2 (Cura Seca)</string>
+    <string name="cure_result_powder">Pó de Cura</string>
+    <string name="cure_result_salt">Sal Kosher</string>
+    <string name="cure_result_sugar">Açúcar</string>
+    <string name="cure_result_days">Dias Mínimos de Equilíbrio</string>
+    <string name="cure_safety_ok">Seguro: %1$d ppm (dentro do teto USDA de 156 ppm)</string>
+    <string name="cure_safety_clamped">Limitado ao teto de segurança USDA de 156 ppm</string>
+    <string name="cure_btn_save">Salvar Lote de Cura</string>
+    <string name="cure_btn_csv">Compartilhar CSV de Cura</string>
+
+    <string name="wood_title">Matriz de Harmonização de Madeiras</string>
+    <string name="wood_intensity">Intensidade %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Suíno</string>
+    <string name="protein_ribs">Costelinha</string>
+    <string name="protein_poultry">Aves</string>
+    <string name="protein_fish">Salmão</string>
+
+    <string name="ai_title">Assessor IA de Crosta &amp; Estagnação</string>
+    <string name="ai_subtitle">Verificação de crosta e rótulo por Gemini 2.5 Flash</string>
+    <string name="ai_pick_photo">Anexar Foto da Crosta</string>
+    <string name="ai_photo_attached">Foto Anexada</string>
+    <string name="ai_current_temp">Temp Atual da Carne (°F)</string>
+    <string name="ai_hours_elapsed">Horas Decorridas</string>
+    <string name="ai_notes_hint">Cor da crosta, bordas secas ou comportamento da fornalha</string>
+    <string name="ai_run_analysis">Analisar Estagnação &amp; Crosta</string>
+    <string name="ai_unlock_pro">Desbloquear Assessor IA Pro</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Estimativa Pitmaster Offline</string>
+    <string name="ai_metrics_fmt">Estagnação restante: ~%1$d min • Nota da Crosta: %2$d/100</string>
+
+    <string name="settings_signed_out">Desconectado (modo local)</string>
+
+    <string name="history_title">Diário de Assados &amp; Perfis de Pit</string>
+    <string name="history_cooks_section">Assados Salvos</string>
+    <string name="history_cures_section">Lotes de Cura Salvos</string>
+    <string name="history_pits_section">Perfis de Multi-Defumador</string>
+    <string name="history_empty_cooks">Nenhum assado salvo ainda. Toque em Salvar Assado na Linha do Tempo para registrar sua primeira sessão.</string>
+    <string name="history_empty_cures">Nenhum lote de cura salvo ainda. Salve uma receita no Lab de Cura.</string>
+    <string name="btn_add_pit">Adicionar Perfil de Pit</string>
+    <string name="btn_export_json">Exportar Backup JSON</string>
+    <string name="btn_import_json">Importar JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Desbloqueie IA Gemini para Crosta, Sincronização em Nuvem, Relatórios PDF &amp; Matriz de Defumadores</string>
+    <string name="paywall_monthly">Passe Mensal</string>
+    <string name="paywall_yearly">Passe Anual (Melhor Valor)</string>
+    <string name="paywall_lifetime">Pitmaster Vitalício</string>
+    <string name="paywall_restore">Restaurar Compras</string>
+    <string name="paywall_debug_preview">Prévia Pro Offline (Depuração)</string>
+    <string name="btn_close">Fechar</string>
+
+    <string name="settings_title">Configurações de Instrumentos &amp; Sincronização</string>
+    <string name="settings_celsius">Exibir Celsius (°C)</string>
+    <string name="settings_metric">Peso Métrico (kg)</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_cloud_section">Sincronização em Nuvem Pro Multi-Dispositivo</string>
+    <string name="settings_sign_in_google">Entrar com o Google</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_sync_now">Sincronizar Assados &amp; Curas Agora</string>
+    <string name="settings_privacy_policy">Política de Privacidade</string>
+    <string name="dialog_probe_title">Registrar Ponto de Verificação Manual da Sonda</string>
+    <string name="dialog_probe_temp">Temp Interna da Sonda (°F)</string>
+    <string name="dialog_probe_note">Nota de observação</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="dialog_pit_title">Novo Perfil de Defumador</string>
+    <string name="dialog_pit_name">Nome do Defumador</string>
+    <string name="dialog_pit_fuel">Combustível Principal</string>
+</resources>

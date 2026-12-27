@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve ETA Makan Malam</string>
+    <string name="widget_description">Hitung mundur BBQ langsung dan target bungkus</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Bungkus @ %1$s</string>
+    <string name="shortcut_timeline_short">Kurva Memasak</string>
+    <string name="shortcut_cure_short">Lab Pengawetan</string>
+
+    <string name="notif_channel_name">Telemetri Memasak Langsung</string>
+    <string name="notif_channel_desc">Hitung mundur tahap berkelanjutan dengan aksi bungkus, probe, dan istirahat</string>
+    <string name="notif_cook_title">%1$s • Sajikan @ %2$s</string>
+    <string name="notif_cook_body">Tahap: %1$s | Pit %2$d°F | Bungkus @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Bungkus Sekarang</string>
+    <string name="notif_action_probe">Catat Probe</string>
+    <string name="notif_action_rest">Mulai Istirahat</string>
+
+    <string name="tab_timeline">Linimasa</string>
+    <string name="tab_cure">Lab Pengawetan</string>
+    <string name="tab_wood_ai">Kayu &amp; AI</string>
+    <string name="tab_history">Riwayat</string>
+
+    <string name="header_serve_eta">ETA MAKAN MALAM</string>
+    <string name="header_fire_pit">PIT API</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">LAB PRO</string>
+    <string name="cd_settings">Buka Pengaturan dan Sinkronisasi Cloud</string>
+    <string name="cd_thermal_curve">Kurva stall termal interaktif dan bungkus. Pit %1$s, Bungkus %2$s</string>
+    <string name="cd_decrease">Kurangi %1$s</string>
+    <string name="cd_increase">Tambah %1$s</string>
+
+    <string name="curve_card_title">Kurva Stall &amp; Bungkus Sumbu Ganda</string>
+    <string name="curve_drag_hint">Seret pegangan atau ketuk +/-</string>
+    <string name="label_pit_temp">Suhu Pit</string>
+    <string name="label_wrap_temp">Suhu Bungkus</string>
+
+    <string name="section_cut_pit_setup">Pengaturan Potongan &amp; Perapian</string>
+    <string name="label_cut">Potongan Daging</string>
+    <string name="label_weight">Berat Potongan</string>
+    <string name="label_pit_type">Jenis Perapian</string>
+    <string name="label_wrap_method">Metode Bungkus</string>
+    <string name="label_rest_window">Istirahat Sisa Panas</string>
+    <string name="label_serve_target">Target Penyajian</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket</string>
+    <string name="cut_pork_butt">Pork Butt</string>
+    <string name="cut_beef_ribs">Iga Sapi</string>
+    <string name="cut_pork_ribs">Iga Babi</string>
+    <string name="cut_turkey_breast">Dada Kalkun</string>
+    <string name="cut_chuck_roast">Chuck Roast</string>
+
+    <string name="pit_offset">Offset Stick</string>
+    <string name="pit_pellet">Pellet</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Kertas Daging</string>
+    <string name="wrap_foil">Foil Crutch</string>
+    <string name="wrap_unwrapped">Tanpa Bungkus</string>
+
+    <string name="section_milestones">Linimasa Memasak Terencana</string>
+    <string name="stage_fire_pit">Pit Api &amp; Bed Batu Bara</string>
+    <string name="stage_meat_on">Daging di Atas Panggangan</string>
+    <string name="stage_stall_watch">Zona Stall Evaporasi</string>
+    <string name="stage_wrapped">Bungkus &amp; Kunci Bark</string>
+    <string name="stage_resting">Suwir &amp; Istirahat Sisa Panas</string>
+    <string name="stage_ready">Iris &amp; Sajikan</string>
+
+    <string name="btn_live_notification">Notifikasi Pit Langsung</string>
+    <string name="btn_live_notification_active">Notifikasi Aktif</string>
+    <string name="btn_log_probe">Catat Probe</string>
+    <string name="btn_save_cook">Simpan Memasak</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="btn_export_pdf">Laporan PDF (Pro)</string>
+
+    <string name="cure_title">Lab Pengawetan Ekuilibrium</string>
+    <string name="cure_subtitle">Batas pengaman natrium nitrit USDA 156 ppm</string>
+    <string name="cure_label_weight">Berat Daging (g)</string>
+    <string formatted="false" name="cure_label_salt">Garam Kosher %</string>
+    <string formatted="false" name="cure_label_sugar">Gula %</string>
+    <string name="cure_label_ppm">Target Nitrit (ppm)</string>
+    <string name="cure_label_thickness">Ketebalan (mm)</string>
+    <string name="cure_type_1" formatted="false">Cure #1 (6.25% Nitrit)</string>
+    <string name="cure_type_2">Cure #2 (Dry Cure)</string>
+    <string name="cure_result_powder">Bubuk Cure</string>
+    <string name="cure_result_salt">Garam Kosher</string>
+    <string name="cure_result_sugar">Gula</string>
+    <string name="cure_result_days">Hari Ekuilibrium Min</string>
+    <string name="cure_safety_ok">Aman: %1$d ppm (dalam batas 156 ppm USDA)</string>
+    <string name="cure_safety_clamped">Dibatasi pada batas keamanan USDA 156 ppm</string>
+    <string name="cure_btn_save">Simpan Batch Cure</string>
+    <string name="cure_btn_csv">Bagikan CSV Cure</string>
+
+    <string name="wood_title">Matriks Pasangan Kayu Asap</string>
+    <string name="wood_intensity">Intensitas %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Babi</string>
+    <string name="protein_ribs">Iga</string>
+    <string name="protein_poultry">Unggas</string>
+    <string name="protein_fish">Salmon</string>
+
+    <string name="ai_title">Penasihat AI Bark &amp; Stall</string>
+    <string name="ai_subtitle">Pemeriksaan label &amp; bark Gemini 2.5 Flash</string>
+    <string name="ai_pick_photo">Lampirkan Foto Bark</string>
+    <string name="ai_photo_attached">Foto Dilampirkan</string>
+    <string name="ai_current_temp">Suhu Daging Saat Ini (°F)</string>
+    <string name="ai_hours_elapsed">Jam Berlalu</string>
+    <string name="ai_notes_hint">Warna bark, tepi kering, atau perilaku firebox</string>
+    <string name="ai_run_analysis">Analisis Stall &amp; Bark</string>
+    <string name="ai_unlock_pro">Buka Penasihat AI Pro</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Estimasi Pitmaster Offline</string>
+    <string name="ai_metrics_fmt">Stall tersisa: ~%1$d mnt • Skor Bark: %2$d/100</string>
+
+    <string name="settings_signed_out">Keluar (mode lokal)</string>
+
+    <string name="history_title">Jurnal Memasak &amp; Profil Pit</string>
+    <string name="history_cooks_section">Memasak Tersimpan</string>
+    <string name="history_cures_section">Batch Cure Tersimpan</string>
+    <string name="history_pits_section">Profil Multi-Smoker</string>
+    <string name="history_empty_cooks">Belum ada memasak tersimpan. Ketuk Simpan Memasak pada Linimasa untuk mencatat sesi pertama Anda.</string>
+    <string name="history_empty_cures">Belum ada batch cure tersimpan. Simpan resep di Lab Pengawetan.</string>
+    <string name="btn_add_pit">Tambah Profil Pit</string>
+    <string name="btn_export_json">Ekspor Cadangan JSON</string>
+    <string name="btn_import_json">Impor JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Buka AI Bark Gemini, Sinkronisasi Cloud, Laporan PDF &amp; Matriks Multi-Smoker</string>
+    <string name="paywall_monthly">Pass Bulanan</string>
+    <string name="paywall_yearly">Pass Tahunan (Nilai Terbaik)</string>
+    <string name="paywall_lifetime">Pitmaster Seumur Hidup</string>
+    <string name="paywall_restore">Pulihkan Pembelian</string>
+    <string name="paywall_debug_preview">Pratinjau Pro Uji Offline (Debug)</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="settings_title">Pengaturan Instrumen &amp; Sinkronisasi</string>
+    <string name="settings_celsius">Tampilkan Celsius (°C)</string>
+    <string name="settings_metric">Berat Metrik (kg)</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_cloud_section">Sinkronisasi Cloud Multi-Perangkat Pro</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Memasak &amp; Cure Sekarang</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="dialog_probe_title">Catat Titik Pemeriksaan Probe Manual</string>
+    <string name="dialog_probe_temp">Suhu Internal Probe (°F)</string>
+    <string name="dialog_probe_note">Catatan pengamatan</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="dialog_pit_title">Profil Smoker Baru</string>
+    <string name="dialog_pit_name">Nama Smoker</string>
+    <string name="dialog_pit_fuel">Bahan Bakar Utama</string>
+</resources>

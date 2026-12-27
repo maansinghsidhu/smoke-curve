@@ -1,0 +1,17 @@
+Planifiez votre barbecue de compétition à rebours depuis l'heure du dîner sans coupure Bluetooth ni décharge de batterie. SmokeCurve combine une courbe thermique interactive à double axe, un calculateur de salaison par équilibre sécurisé par l'USDA et une matrice d'association de bois dans un seul instrument tactile.
+
+FONCTIONNALITÉS CLÉS
+• Chronologie de Cuisson Planifiée : Saisissez le poids, le type de fumoir (Offset, Pellet, Kamado, Kettle/WSM), la température du pit (225–300°F), la méthode d'emballage (Papier Boucher, Alu, Sans Emballage) et l'heure de service pour calculer les jalons du foyer, mise en grille, entrée en plateau, emballage, retrait et repos.
+• Courbe Thermique Interactive à Double Axe : Glissez les poignées de température du pit et du point d'emballage directement sur la courbe et observez la durée du plateau et l'ETA de mise à feu se mettre à jour en direct.
+• Lab de Salaison par Équilibre : Calculs exacts du % de sel Kasher, du % de sucre et du sel de curing #1 / #2 respectant le plafond de sécurité USDA de 156 ppm de nitrite de sodium, plus les jours d'équilibre par épaisseur.
+• Matrice de Bois : Classez chêne, hickory, mesquite, pacane, cerisier, pommier et aulne pour le brisket, le porc, les côtes, la volaille et le saumon.
+• Superpouvoirs Android : Notification persistante de l'étape de cuisson avec actions rapides et widget Glance sur l'écran d'accueil.
+• Sauvegarde CSV et JSON.
+
+SMOKECURVE PRO PITMASTER
+• Conseiller IA Croûte & Plateau propulsé par Gemini 2.5 Flash — joignez une photo de la croûte et la température actuelle de la sonde pour l'optimisation de l'emballage.
+• Synchronisation Cloud multi-appareil via Google Sign-In optionnel.
+• Rapport PDF de cuisson avec courbe thermique intégrée.
+
+100% HORS-LIGNE ET SANS PUB
+La planification de base, les mathématiques des courbes, les calculs de salaison et l'association des bois fonctionnent à 100% hors-ligne sans publicité ni inscription obligatoire.
