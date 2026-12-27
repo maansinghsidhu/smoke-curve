@@ -62,7 +62,7 @@ fun SmokeCurveRoot(viewModel: SmokeCurveViewModel) {
     LaunchedEffect(state.bannerMessage) {
         state.bannerMessage?.let { msg ->
             snackbarHostState.showSnackbar(msg)
-            viewModel.updateUiFlags(clearBanner = true)
+            viewModel.clearBanner()
         }
     }
 
@@ -79,8 +79,8 @@ fun SmokeCurveRoot(viewModel: SmokeCurveViewModel) {
                     PinnedTelemetryHeader(
                         plan = state.plan,
                         isProUnlocked = state.billingState.isProUnlocked,
-                        onOpenPaywall = { viewModel.updateUiFlags(showPaywall = true) },
-                        onOpenSettings = { viewModel.updateUiFlags(showSettings = true) },
+                        onOpenPaywall = { viewModel.setOverlay(SmokeCurveOverlay.PAYWALL) },
+                        onOpenSettings = { viewModel.setOverlay(SmokeCurveOverlay.SETTINGS) },
                     )
                     InstrumentModeRail(selectedTab = state.selectedTab, onSelectTab = viewModel::selectTab)
                 }
@@ -129,16 +129,16 @@ private fun SmokeCurveActiveTabContent(
                     viewModel.toggleLiveNotification(wantEnable)
                 }
             },
-            onOpenProbeDialog = { viewModel.updateUiFlags(showProbeDialog = true) },
+            onOpenProbeDialog = { viewModel.setOverlay(SmokeCurveOverlay.PROBE_DIALOG) },
             onSaveCook = viewModel::saveCurrentCookToJournal,
-            onExportCsv = { viewModel.shareCookScheduleCsv(context) },
-            onExportPdf = { viewModel.shareProPdfReport(context) },
+            onExportCsv = { viewModel.shareExport(context, "schedule_csv") },
+            onExportPdf = { viewModel.shareExport(context, "pdf") },
         )
         InstrumentTab.CURE_LAB -> CureLabScreen(
             cureResult = state.cureResult,
             onUpdateInput = viewModel::updateCureInput,
             onSaveBatch = viewModel::saveCureBatch,
-            onShareCureCsv = { viewModel.shareCureCsv(context) },
+            onShareCureCsv = { viewModel.shareExport(context, "cure_csv") },
         )
         InstrumentTab.WOOD_AI -> WoodAndAiScreen(
             selectedProtein = state.selectedProtein,
@@ -153,14 +153,14 @@ private fun SmokeCurveActiveTabContent(
             onPickPhoto = viewModel::setAiPhotoUri,
             onUpdateAiFields = viewModel::updateAiFields,
             onRunAiAnalysis = viewModel::runBarkAiAnalysis,
-            onOpenPaywall = { viewModel.updateUiFlags(showPaywall = true) },
+            onOpenPaywall = { viewModel.setOverlay(SmokeCurveOverlay.PAYWALL) },
         )
         InstrumentTab.HISTORY -> HistoryAndPitsScreen(
             savedCooks = state.savedCooks,
             savedCures = state.savedCures,
             pitProfiles = state.pitProfiles,
-            onOpenAddPitDialog = { viewModel.updateUiFlags(showAddPitDialog = true) },
-            onExportBackupJson = { viewModel.shareBackupJson(context) },
+            onOpenAddPitDialog = { viewModel.setOverlay(SmokeCurveOverlay.ADD_PIT_DIALOG) },
+            onExportBackupJson = { viewModel.shareExport(context, "backup_json") },
             onImportBackupJson = viewModel::importBackupJson,
         )
     }
@@ -171,31 +171,25 @@ private fun SmokeCurveOverlays(
     state: SmokeCurveUiState,
     viewModel: SmokeCurveViewModel,
 ) {
-    if (state.showProbeDialog) {
-        LogProbeDialog(
+    when (state.activeOverlay) {
+        SmokeCurveOverlay.PROBE_DIALOG -> LogProbeDialog(
             defaultTempF = state.plan.input.wrapTempF,
             onSave = viewModel::logProbeCheckpoint,
-            onDismiss = { viewModel.updateUiFlags(showProbeDialog = false) },
+            onDismiss = { viewModel.setOverlay(null) },
         )
-    }
-    if (state.showAddPitDialog) {
-        AddPitProfileDialog(
+        SmokeCurveOverlay.ADD_PIT_DIALOG -> AddPitProfileDialog(
             onSave = viewModel::addPitProfile,
-            onDismiss = { viewModel.updateUiFlags(showAddPitDialog = false) },
+            onDismiss = { viewModel.setOverlay(null) },
         )
-    }
-    if (state.showPaywallSheet) {
-        ProPaywallSheet(
+        SmokeCurveOverlay.PAYWALL -> ProPaywallSheet(
             billingState = state.billingState,
             debugPreviewEnabled = state.preferences.debugProPreview,
             onSelectProduct = viewModel::launchPurchase,
             onRestorePurchases = viewModel::restorePurchases,
             onToggleDebugPreview = { viewModel.setPreferenceToggle(PrefToggle.DEBUG_PRO_PREVIEW, it) },
-            onDismiss = { viewModel.updateUiFlags(showPaywall = false) },
+            onDismiss = { viewModel.setOverlay(null) },
         )
-    }
-    if (state.showSettingsSheet) {
-        SettingsSheet(
+        SmokeCurveOverlay.SETTINGS -> SettingsSheet(
             preferences = state.preferences,
             cloudAuthState = state.cloudAuthState,
             onToggleCelsius = { viewModel.setPreferenceToggle(PrefToggle.CELSIUS, it) },
@@ -204,8 +198,9 @@ private fun SmokeCurveOverlays(
             onGoogleSignIn = viewModel::signInWithGoogle,
             onSignOut = viewModel::signOutGoogle,
             onSyncNow = viewModel::syncCloudNow,
-            onDismiss = { viewModel.updateUiFlags(showSettings = false) },
+            onDismiss = { viewModel.setOverlay(null) },
         )
+        null -> Unit
     }
 }
 

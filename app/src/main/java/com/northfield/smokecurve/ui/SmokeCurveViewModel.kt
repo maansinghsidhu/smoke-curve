@@ -59,6 +59,13 @@ enum class InstrumentTab {
     HISTORY,
 }
 
+enum class SmokeCurveOverlay {
+    PAYWALL,
+    SETTINGS,
+    PROBE_DIALOG,
+    ADD_PIT_DIALOG,
+}
+
 data class SmokeCurveUiState(
     val selectedTab: InstrumentTab = InstrumentTab.TIMELINE,
     val preferences: AppPreferences = AppPreferences(),
@@ -78,10 +85,7 @@ data class SmokeCurveUiState(
     val pitProfiles: List<PitProfileEntity> = emptyList(),
     val billingState: BillingState = BillingState(),
     val cloudAuthState: CloudAuthState = CloudAuthState(),
-    val showPaywallSheet: Boolean = false,
-    val showSettingsSheet: Boolean = false,
-    val showProbeDialog: Boolean = false,
-    val showAddPitDialog: Boolean = false,
+    val activeOverlay: SmokeCurveOverlay? = null,
     val bannerMessage: String? = null,
 )
 
@@ -191,6 +195,14 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         _uiState.update { it.copy(selectedTab = tab) }
     }
 
+    fun setOverlay(overlay: SmokeCurveOverlay?) {
+        _uiState.update { it.copy(activeOverlay = overlay) }
+    }
+
+    fun clearBanner() {
+        _uiState.update { it.copy(bannerMessage = null) }
+    }
+
     fun reconcileBillingOnResume() {
         billingRepo.reconcileOnResume()
         cloudSyncRepo.refreshAuthState()
@@ -238,25 +250,6 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         runCatching { SmokeCurveGlanceWidget().updateAll(appContext) }
     }
 
-    fun updateUiFlags(
-        showPaywall: Boolean? = null,
-        showSettings: Boolean? = null,
-        showProbeDialog: Boolean? = null,
-        showAddPitDialog: Boolean? = null,
-        bannerMessage: String? = null,
-        clearBanner: Boolean = false,
-    ) {
-        _uiState.update {
-            it.copy(
-                showPaywallSheet = showPaywall ?: it.showPaywallSheet,
-                showSettingsSheet = showSettings ?: it.showSettingsSheet,
-                showProbeDialog = showProbeDialog ?: it.showProbeDialog,
-                showAddPitDialog = showAddPitDialog ?: it.showAddPitDialog,
-                bannerMessage = if (clearBanner) null else (bannerMessage ?: it.bannerMessage),
-            )
-        }
-    }
-
     fun logProbeCheckpoint(tempF: Double, note: String) {
         val state = _uiState.value
         val now = System.currentTimeMillis()
@@ -277,10 +270,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
             )
         }
         _uiState.update {
-            it.copy(
-                showProbeDialog = false,
-                bannerMessage = "Probe checkpoint ${tempF.toInt()}°F logged.",
-            )
+            it.copy(activeOverlay = null, bannerMessage = "Probe checkpoint ${tempF.toInt()}°F logged.")
         }
     }
 
@@ -319,19 +309,12 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun updateCureInput(next: CureInput) {
-        _uiState.update {
-            it.copy(
-                cureInput = next,
-                cureResult = CureCalculator.calculate(next),
-            )
-        }
+        _uiState.update { it.copy(cureInput = next, cureResult = CureCalculator.calculate(next)) }
     }
 
     fun saveCureBatch(label: String) {
         val res = _uiState.value.cureResult
-        val cleanLabel = label.ifBlank {
-            "${res.input.cureType.name} (${res.input.meatWeightGrams.toInt()}g)"
-        }
+        val cleanLabel = label.ifBlank { "${res.input.cureType.name} (${res.input.meatWeightGrams.toInt()}g)" }
         viewModelScope.launch(Dispatchers.IO) {
             db.cureBatchDao().upsert(
                 CureBatchEntity(
@@ -374,7 +357,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     fun runBarkAiAnalysis() {
         val state = _uiState.value
         if (!state.billingState.isProUnlocked) {
-            _uiState.update { it.copy(showPaywallSheet = true) }
+            _uiState.update { it.copy(activeOverlay = SmokeCurveOverlay.PAYWALL) }
             return
         }
         val currentTemp = state.aiCurrentTempText.toIntOrNull()?.coerceIn(40, 215) ?: 162
@@ -413,45 +396,43 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
                 ),
             )
         }
-        _uiState.update { it.copy(showAddPitDialog = false, bannerMessage = "Added pit profile: $cleanName") }
+        _uiState.update { it.copy(activeOverlay = null, bannerMessage = "Added pit profile: $cleanName") }
     }
 
-    fun shareCookScheduleCsv(context: Context) {
-        shareTextFile(
-            context,
-            "smokecurve-schedule.csv",
-            "text/csv",
-            ExportSanitizer.formatCsvCookSchedule(_uiState.value.plan),
-        )
-    }
-
-    fun shareCureCsv(context: Context) {
-        shareTextFile(
-            context,
-            "smokecurve-cure-batch.csv",
-            "text/csv",
-            ExportSanitizer.formatCsvCureBatch(_uiState.value.cureResult),
-        )
-    }
-
-    fun shareProPdfReport(context: Context) {
+    fun shareExport(context: Context, kind: String) {
         val state = _uiState.value
-        if (!state.billingState.isProUnlocked) {
-            _uiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        viewModelScope.launch {
-            val pdfFile = withContext(Dispatchers.IO) {
-                CookPdfReportBuilder.generateCookReportPdf(context, state.plan, state.cureResult)
+        when (kind) {
+            "schedule_csv" -> shareTextFile(
+                context,
+                "smokecurve-schedule.csv",
+                "text/csv",
+                ExportSanitizer.formatCsvCookSchedule(state.plan),
+            )
+            "cure_csv" -> shareTextFile(
+                context,
+                "smokecurve-cure-batch.csv",
+                "text/csv",
+                ExportSanitizer.formatCsvCureBatch(state.cureResult),
+            )
+            "backup_json" -> shareTextFile(
+                context,
+                "smokecurve-backup.json",
+                "application/json",
+                SmokeCurveBackupCodec.encode(state.savedCooks, state.savedCures),
+            )
+            "pdf" -> {
+                if (!state.billingState.isProUnlocked) {
+                    _uiState.update { it.copy(activeOverlay = SmokeCurveOverlay.PAYWALL) }
+                    return
+                }
+                viewModelScope.launch {
+                    val pdfFile = withContext(Dispatchers.IO) {
+                        CookPdfReportBuilder.generateCookReportPdf(context, state.plan, state.cureResult)
+                    }
+                    shareFile(context, pdfFile, "application/pdf")
+                }
             }
-            shareFile(context, pdfFile, "application/pdf")
         }
-    }
-
-    fun shareBackupJson(context: Context) {
-        val state = _uiState.value
-        val payload = SmokeCurveBackupCodec.encode(state.savedCooks, state.savedCures)
-        shareTextFile(context, "smokecurve-backup.json", "application/json", payload)
     }
 
     fun importBackupJson(uri: Uri) {
@@ -462,15 +443,11 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
                 return@launch
             }
             val validated = ExportSanitizer.validateImportPayload(bytes)
-            if (validated.isFailure) {
-                _uiState.update {
-                    it.copy(bannerMessage = validated.exceptionOrNull()?.message ?: "Invalid file.")
-                }
-                return@launch
-            }
-            val parsed = SmokeCurveBackupCodec.decode(validated.getOrThrow())
+            val parsed = validated.getOrNull()?.let { SmokeCurveBackupCodec.decode(it) }
             if (parsed == null) {
-                _uiState.update { it.copy(bannerMessage = "Unrecognized SmokeCurve JSON backup.") }
+                _uiState.update {
+                    it.copy(bannerMessage = validated.exceptionOrNull()?.message ?: "Invalid backup JSON.")
+                }
                 return@launch
             }
             val (cooks, cures) = SmokeCurveBackupCodec.toEntities(parsed, System.currentTimeMillis())
@@ -516,7 +493,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     fun syncCloudNow() {
         val state = _uiState.value
         if (!state.billingState.isProUnlocked) {
-            _uiState.update { it.copy(showPaywallSheet = true) }
+            _uiState.update { it.copy(activeOverlay = SmokeCurveOverlay.PAYWALL) }
             return
         }
         viewModelScope.launch {

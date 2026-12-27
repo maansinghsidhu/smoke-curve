@@ -12,7 +12,8 @@ enum class CurePowderType(val nitriteFraction: Double, val minDryCureDays: Int) 
 
 @Serializable
 data class CureInput(
-    val meatWeightGrams: Double = 2268.0, // 5.0 lbs pork belly
+    // 5.0 lbs pork belly
+    val meatWeightGrams: Double = 2268.0,
     val saltPercent: Double = 2.25,
     val sugarPercent: Double = 1.0,
     val targetNitritePpm: Int = 156,

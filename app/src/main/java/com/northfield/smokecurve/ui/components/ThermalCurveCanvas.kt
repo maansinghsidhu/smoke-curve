@@ -71,11 +71,13 @@ private enum class DragHandleTarget {
     WRAP_TEMP,
 }
 
-private data class CurvePlotBounds(
+private data class CanvasGeometry(
     val padL: Float = 44f,
     val padR: Float = 44f,
     val padT: Float = 18f,
     val padB: Float = 26f,
+    val plotW: Float = 1f,
+    val plotH: Float = 1f,
 )
 
 private data class CurvePalette(
@@ -200,27 +202,32 @@ private fun ThermalCurvePlotBox(
                         onDragCancel = { activeHandle = DragHandleTarget.NONE },
                         onDrag = { change, _ ->
                             change.consume()
-                            applyDragAdjustment(
+                            val adjusted = computeDragValue(
                                 posY = change.position.y,
                                 height = size.height.toFloat(),
                                 activeHandle = activeHandle,
                                 currentPlan = currentPlan,
-                                onTick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                },
-                                onPit = latestPitCallback,
-                                onWrap = latestWrapCallback,
                             )
+                            if (adjusted != null) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                if (activeHandle == DragHandleTarget.PIT_TEMP) {
+                                    latestPitCallback(adjusted)
+                                } else {
+                                    latestWrapCallback(adjusted)
+                                }
+                            }
                         },
                     )
                 },
         ) {
-            val bounds = CurvePlotBounds()
-            val plotW = (size.width - bounds.padL - bounds.padR).coerceAtLeast(1f)
-            val plotH = (size.height - bounds.padT - bounds.padB).coerceAtLeast(1f)
-            drawThermalGrid(bounds, plotW, plotH, plan, useCelsius, palette, textMeasurer)
-            drawThermalPathAndLogs(bounds, plotW, plotH, plan, probeLogs, palette)
-            drawThermalHandles(bounds, plotW, plotH, plan, activeHandle, palette, textMeasurer)
+            val base = CanvasGeometry()
+            val geom = base.copy(
+                plotW = (size.width - base.padL - base.padR).coerceAtLeast(1f),
+                plotH = (size.height - base.padT - base.padB).coerceAtLeast(1f),
+            )
+            drawThermalGrid(geom, plan, useCelsius, palette, textMeasurer)
+            drawThermalPathAndLogs(geom, plan, probeLogs, palette)
+            drawThermalHandles(geom, plan, activeHandle, palette, textMeasurer)
         }
     }
 }
@@ -231,100 +238,87 @@ private fun pickClosestHandle(
     width: Float,
     height: Float,
 ): DragHandleTarget {
-    val bounds = CurvePlotBounds()
-    val plotW = (width - bounds.padL - bounds.padR).coerceAtLeast(1f)
-    val plotH = (height - bounds.padT - bounds.padB).coerceAtLeast(1f)
-    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
-    val pitX = bounds.padL + plotW * 0.86f
+    val base = CanvasGeometry()
+    val plotW = (width - base.padL - base.padR).coerceAtLeast(1f)
+    val plotH = (height - base.padT - base.padB).coerceAtLeast(1f)
+    val pitY = pitTempToY(plan.input.pitTempF, base.padT, plotH)
+    val pitX = base.padL + plotW * 0.86f
     val totalMin = plan.curvePoints.lastOrNull()?.elapsedMinutes?.coerceAtLeast(1) ?: 1
     val wrapMin = plan.preStallMinutes + plan.stallMinutes
-    val wrapX = bounds.padL + (wrapMin.toFloat() / totalMin) * plotW
-    val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), bounds.padT, plotH)
+    val wrapX = base.padL + (wrapMin.toFloat() / totalMin) * plotW
+    val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), base.padT, plotH)
     val dPit = abs(offset.y - pitY) + abs(offset.x - pitX) * 0.4f
     val dWrap = abs(offset.y - wrapY) + abs(offset.x - wrapX) * 0.6f
     return if (dPit < dWrap && dPit < 110f) DragHandleTarget.PIT_TEMP else DragHandleTarget.WRAP_TEMP
 }
 
-private fun applyDragAdjustment(
+private fun computeDragValue(
     posY: Float,
     height: Float,
     activeHandle: DragHandleTarget,
     currentPlan: CookPlanResult,
-    onTick: () -> Unit,
-    onPit: (Int) -> Unit,
-    onWrap: (Int) -> Unit,
-) {
-    val bounds = CurvePlotBounds()
-    val plotH = (height - bounds.padT - bounds.padB).coerceAtLeast(1f)
-    val normY = (1f - ((posY - bounds.padT) / plotH)).coerceIn(0f, 1f)
-    when (activeHandle) {
+): Int? {
+    val base = CanvasGeometry()
+    val plotH = (height - base.padT - base.padB).coerceAtLeast(1f)
+    val normY = (1f - ((posY - base.padT) / plotH)).coerceIn(0f, 1f)
+    return when (activeHandle) {
         DragHandleTarget.PIT_TEMP -> {
             val snapped = (((200f + normY * 125f).roundToInt() + 2) / 5) * 5
             val clamped = snapped.coerceIn(225, 300)
-            if (clamped != currentPlan.input.pitTempF) {
-                onTick()
-                onPit(clamped)
-            }
+            clamped.takeIf { it != currentPlan.input.pitTempF }
         }
         DragHandleTarget.WRAP_TEMP -> {
             val snapped = (((40f + normY * 180f).roundToInt() + 1) / 2) * 2
             val clamped = snapped.coerceIn(150, 180)
-            if (clamped != currentPlan.input.wrapTempF) {
-                onTick()
-                onWrap(clamped)
-            }
+            clamped.takeIf { it != currentPlan.input.wrapTempF }
         }
-        DragHandleTarget.NONE -> Unit
+        DragHandleTarget.NONE -> null
     }
 }
 
 private fun DrawScope.drawThermalGrid(
-    bounds: CurvePlotBounds,
-    plotW: Float,
-    plotH: Float,
+    geom: CanvasGeometry,
     plan: CookPlanResult,
     useCelsius: Boolean,
     palette: CurvePalette,
     measurer: TextMeasurer,
 ) {
-    val stallTopY = internalTempToY(175f, bounds.padT, plotH)
-    val stallBottomY = internalTempToY(150f, bounds.padT, plotH)
+    val stallTopY = internalTempToY(175f, geom.padT, geom.plotH)
+    val stallBottomY = internalTempToY(150f, geom.padT, geom.plotH)
     drawRect(
         color = palette.stallTint,
-        topLeft = Offset(bounds.padL, stallTopY),
-        size = Size(plotW, (stallBottomY - stallTopY).coerceAtLeast(2f)),
+        topLeft = Offset(geom.padL, stallTopY),
+        size = Size(geom.plotW, (stallBottomY - stallTopY).coerceAtLeast(2f)),
     )
     listOf(50, 100, 150, 200).forEach { tempF ->
-        val gy = internalTempToY(tempF.toFloat(), bounds.padT, plotH)
+        val gy = internalTempToY(tempF.toFloat(), geom.padT, geom.plotH)
         drawLine(
             color = palette.outlineVariant,
-            start = Offset(bounds.padL, gy),
-            end = Offset(bounds.padL + plotW, gy),
+            start = Offset(geom.padL, gy),
+            end = Offset(geom.padL + geom.plotW, gy),
             strokeWidth = 1f,
         )
         drawAxisLabel(measurer, formatShortTemp(tempF, useCelsius), 2f, gy - 14f, palette.onSurfaceVariant)
     }
-    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
+    val pitY = pitTempToY(plan.input.pitTempF, geom.padT, geom.plotH)
     drawLine(
         color = palette.secondary,
-        start = Offset(bounds.padL, pitY),
-        end = Offset(bounds.padL + plotW, pitY),
+        start = Offset(geom.padL, pitY),
+        end = Offset(geom.padL + geom.plotW, pitY),
         strokeWidth = 3f,
         pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 8f), 0f),
     )
     drawAxisLabel(
         measurer,
         formatShortTemp(plan.input.pitTempF, useCelsius),
-        bounds.padL + plotW + 6f,
+        geom.padL + geom.plotW + 6f,
         pitY - 14f,
         palette.secondary,
     )
 }
 
 private fun DrawScope.drawThermalPathAndLogs(
-    bounds: CurvePlotBounds,
-    plotW: Float,
-    plotH: Float,
+    geom: CanvasGeometry,
     plan: CookPlanResult,
     probeLogs: List<ProbeCheckpoint>,
     palette: CurvePalette,
@@ -336,18 +330,18 @@ private fun DrawScope.drawThermalPathAndLogs(
     val fillPath = Path()
 
     points.forEachIndexed { idx, pt ->
-        val x = bounds.padL + (pt.elapsedMinutes / totalMin) * plotW
-        val y = internalTempToY(pt.internalTempF.toFloat(), bounds.padT, plotH)
+        val x = geom.padL + (pt.elapsedMinutes / totalMin) * geom.plotW
+        val y = internalTempToY(pt.internalTempF.toFloat(), geom.padT, geom.plotH)
         if (idx == 0) {
             curvePath.moveTo(x, y)
-            fillPath.moveTo(x, bounds.padT + plotH)
+            fillPath.moveTo(x, geom.padT + geom.plotH)
             fillPath.lineTo(x, y)
         } else {
             curvePath.lineTo(x, y)
             fillPath.lineTo(x, y)
         }
         if (idx == points.lastIndex) {
-            fillPath.lineTo(x, bounds.padT + plotH)
+            fillPath.lineTo(x, geom.padT + geom.plotH)
             fillPath.close()
         }
     }
@@ -356,8 +350,8 @@ private fun DrawScope.drawThermalPathAndLogs(
         path = fillPath,
         brush = Brush.verticalGradient(
             colors = listOf(palette.primary.copy(alpha = 0.22f), Color.Transparent),
-            startY = bounds.padT,
-            endY = bounds.padT + plotH,
+            startY = geom.padT,
+            endY = geom.padT + geom.plotH,
         ),
     )
     drawPath(
@@ -367,17 +361,15 @@ private fun DrawScope.drawThermalPathAndLogs(
     )
 
     probeLogs.forEach { log ->
-        val px = bounds.padL + (log.elapsedMinutes.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
-        val py = internalTempToY(log.internalTempF.toFloat(), bounds.padT, plotH)
+        val px = geom.padL + (log.elapsedMinutes.toFloat() / totalMin).coerceIn(0f, 1f) * geom.plotW
+        val py = internalTempToY(log.internalTempF.toFloat(), geom.padT, geom.plotH)
         drawCircle(color = palette.tertiary, radius = 8f, center = Offset(px, py))
         drawCircle(color = Color.White, radius = 3.5f, center = Offset(px, py))
     }
 }
 
 private fun DrawScope.drawThermalHandles(
-    bounds: CurvePlotBounds,
-    plotW: Float,
-    plotH: Float,
+    geom: CanvasGeometry,
     plan: CookPlanResult,
     activeHandle: DragHandleTarget,
     palette: CurvePalette,
@@ -387,28 +379,28 @@ private fun DrawScope.drawThermalHandles(
     if (points.size >= 2) {
         val totalMin = points.last().elapsedMinutes.coerceAtLeast(1).toFloat()
         val wrapMin = plan.preStallMinutes + plan.stallMinutes
-        val wrapX = bounds.padL + (wrapMin.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
-        val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), bounds.padT, plotH)
+        val wrapX = geom.padL + (wrapMin.toFloat() / totalMin).coerceIn(0f, 1f) * geom.plotW
+        val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), geom.padT, geom.plotH)
         val wrapHalo = if (activeHandle == DragHandleTarget.WRAP_TEMP) 22f else 17f
         drawCircle(color = palette.primary.copy(alpha = 0.24f), radius = wrapHalo, center = Offset(wrapX, wrapY))
         drawCircle(color = palette.primary, radius = 10f, center = Offset(wrapX, wrapY))
         drawCircle(color = Color.White, radius = 4f, center = Offset(wrapX, wrapY))
     }
 
-    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
-    val pitHandleX = bounds.padL + plotW * 0.86f
+    val pitY = pitTempToY(plan.input.pitTempF, geom.padT, geom.plotH)
+    val pitHandleX = geom.padL + geom.plotW * 0.86f
     val pitHalo = if (activeHandle == DragHandleTarget.PIT_TEMP) 22f else 17f
     drawCircle(color = palette.secondary.copy(alpha = 0.24f), radius = pitHalo, center = Offset(pitHandleX, pitY))
     drawCircle(color = palette.secondary, radius = 10f, center = Offset(pitHandleX, pitY))
     drawCircle(color = Color.White, radius = 4f, center = Offset(pitHandleX, pitY))
 
     val totalHrs = (plan.totalCookMinutes + plan.restMinutes) / 60f
-    drawAxisLabel(measurer, "0h", bounds.padL, bounds.padT + plotH + 4f, palette.onSurfaceVariant)
+    drawAxisLabel(measurer, "0h", geom.padL, geom.padT + geom.plotH + 4f, palette.onSurfaceVariant)
     drawAxisLabel(
         measurer,
         String.format(Locale.US, "%.1fh", totalHrs),
-        bounds.padL + plotW - 36f,
-        bounds.padT + plotH + 4f,
+        geom.padL + geom.plotW - 36f,
+        geom.padT + geom.plotH + 4f,
         palette.onSurfaceVariant,
     )
 }

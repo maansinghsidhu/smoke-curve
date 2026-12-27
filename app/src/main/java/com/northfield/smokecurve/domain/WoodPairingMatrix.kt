@@ -17,7 +17,8 @@ enum class PairingMatch {
 data class SmokeWoodProfile(
     val id: String,
     val name: String,
-    val intensityLevel: Int, // 1..5
+    // 1..5
+    val intensityLevel: Int,
     val burnRateNote: String,
     val flavorProfile: String,
     val recommendedBlend: String,

@@ -258,45 +258,55 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         }
     }
 
+    private data class ParsedPurchaseSummary(
+        val foundPurchased: Boolean,
+        val foundPending: Boolean,
+        val foundSub: Boolean,
+        val foundLifetime: Boolean,
+    )
+
     private fun handlePurchases(
         purchases: List<Purchase>,
         isSub: Boolean,
         updateBoth: Boolean,
     ) {
+        val summary = summarizePurchases(purchases)
+        _billingState.update { current ->
+            when {
+                updateBoth -> current.copy(
+                    hasActiveSub = current.hasActiveSub || summary.foundSub,
+                    hasLifetime = current.hasLifetime || summary.foundLifetime,
+                    hasPendingPurchase = summary.foundPending,
+                )
+                isSub -> current.copy(
+                    hasActiveSub = summary.foundSub && summary.foundPurchased,
+                    hasPendingPurchase = current.hasPendingPurchase || summary.foundPending,
+                )
+                else -> current.copy(
+                    hasLifetime = summary.foundLifetime && summary.foundPurchased,
+                    hasPendingPurchase = current.hasPendingPurchase || summary.foundPending,
+                )
+            }
+        }
+    }
+
+    private fun summarizePurchases(purchases: List<Purchase>): ParsedPurchaseSummary {
         var foundPurchased = false
         var foundPending = false
         var foundSub = false
         var foundLifetime = false
 
         purchases.forEach { purchase ->
-            when (purchase.purchaseState) {
-                Purchase.PurchaseState.PURCHASED -> {
-                    foundPurchased = true
-                    if (isSubscriptionPurchase(purchase)) foundSub = true
-                    if (purchase.products.contains(ProProduct.LIFETIME.productId)) foundLifetime = true
-                    acknowledgeIfNeeded(purchase)
-                }
-                Purchase.PurchaseState.PENDING -> foundPending = true
+            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                foundPurchased = true
+                if (isSubscriptionPurchase(purchase)) foundSub = true
+                if (purchase.products.contains(ProProduct.LIFETIME.productId)) foundLifetime = true
+                acknowledgeIfNeeded(purchase)
+            } else if (purchase.purchaseState == Purchase.PurchaseState.PENDING) {
+                foundPending = true
             }
         }
-
-        _billingState.update { current ->
-            when {
-                updateBoth -> current.copy(
-                    hasActiveSub = current.hasActiveSub || foundSub,
-                    hasLifetime = current.hasLifetime || foundLifetime,
-                    hasPendingPurchase = foundPending,
-                )
-                isSub -> current.copy(
-                    hasActiveSub = foundSub && foundPurchased,
-                    hasPendingPurchase = current.hasPendingPurchase || foundPending,
-                )
-                else -> current.copy(
-                    hasLifetime = foundLifetime && foundPurchased,
-                    hasPendingPurchase = current.hasPendingPurchase || foundPending,
-                )
-            }
-        }
+        return ParsedPurchaseSummary(foundPurchased, foundPending, foundSub, foundLifetime)
     }
 
     private fun isSubscriptionPurchase(purchase: Purchase): Boolean {
