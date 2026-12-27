@@ -1,0 +1,7 @@
+Premier lancement v1.0.0 :
+- Moteur de chronologie de cuisson BBQ planifié à rebours
+- Écran de courbe thermique interactive à double axe
+- Calculateur de salaison #1/#2 avec plafond de sécurité à 156 ppm
+- Matrice d'association des bois et notification persistante
+- Widget de compte à rebours Jetpack Glance
+- Pro : IA Gemini pour la croûte, synchro cloud et rapport PDF

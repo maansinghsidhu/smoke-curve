@@ -1,0 +1,17 @@
+Bluetooth kopmaları veya pil derdi olmadan akşam yemeği saatinden geriye doğru şampiyonluk BBQ'nuzu planlayın. SmokeCurve, interaktif çift eksenli termal duraklama & sarma eğrisini, USDA güvenli denge tuzlama hesaplayıcısını ve duman odunu eşleştirme matrisini tek bir hassas enstrümanda birleştirir.
+
+TEMEL ÖZELLİKLER
+• Geriye Planlı Pişirme Zaman Çizelgesi: Et ağırlığı, smoker türü (Offset, Pellet, Kamado, Kettle/WSM), pit sıcaklığı (225–300°F), sarma yöntemi (kasap kağıdı, alüminyum folyo, sarmasız) ve servis saatini girerek ateş çukuru, et ızgarada, duraklama girişi, sarma, alma ve dinlenme aşamalarını hesaplayın.
+• İnteraktif Çift Eksenli Termal Eğri: Pit Sıcaklığı ve Sarma Noktası tutamaçlarını doğrudan eğri üzerinde sürükleyin, duraklama süresi ve tahmini varış süresinin canlı güncellenmesini izleyin.
+• Denge Tuzlama Laboratuvarı: USDA 156 ppm sodyum nitrit güvenlik sınırını ve et kalınlığına göre minimum denge günlerini zorunlu kılan kesin Kosher tuzu %, şeker % ve Cure #1 / Cure #2 hesaplamaları.
+• Duman Odunu Eşleştirme Matrisi: Meşe, ceviz, mesquite, pekan, kiraz, elma ve kızılağacı brisket, domuz, kaburga, kümes hayvanı ve somon üzerinde sıralayın.
+• Yerel Android Süper Güçleri: Sarma / Prob / Dinlenme hızlı eylemlerine sahip Kalıcı Pişirme Aşaması Bildirimi ve Jetpack Glance Akşam Yemeği ETA ana ekran widget'ı.
+• CSV & JSON Yedekleme: Zaman çizelgelerini ve tuzlama partilerini e-tablo güvenli formatta dışa aktarın.
+
+SMOKECURVE PRO PİTMASTER
+• Gemini 2.5 Flash tarafından desteklenen Yapay Zeka Kabuk & Duraklama Danışmanı — sarma zamanlaması ve spritz rehberliği için kabuk veya etiket fotoğrafı ile canlı prob sıcaklığı ekleyin.
+• İsteğe bağlı Google ile Oturum Açma via Çoklu Cihaz Bulut Eşitleme.
+• Gömülü sıcaklık eğrisine sahip Markalı Pitmaster Pişirme Günlüğü PDF Raporu.
+
+ÇEVRİMİÇİ ÖNCELİKLİ & REKLAMSIZ
+Temel planlama, eğri matematiği, tuzlama hesaplamaları ve odun eşleştirme, sıfır reklam ve sıfır zorunlu kayıt ile %100 çevrimdışı çalışır.

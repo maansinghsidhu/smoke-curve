@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve Akşam Yemeği ETA</string>
+    <string name="widget_description">Canlı BBQ akşam yemeği geri sayımı ve sarma hedefi</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Sar @ %1$s</string>
+    <string name="shortcut_timeline_short">Pişirme Eğrisi</string>
+    <string name="shortcut_cure_short">Tuzlama Laboratuvarı</string>
+
+    <string name="notif_channel_name">Canlı Pişirme Telemetrisi</string>
+    <string name="notif_channel_desc">Sar, prob ve dinlenme eylemleriyle kalıcı aşama geri sayımı</string>
+    <string name="notif_cook_title">%1$s • Servis @ %2$s</string>
+    <string name="notif_cook_body">Aşama: %1$s | Pit %2$d°F | Sar @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Şimdi Sar</string>
+    <string name="notif_action_probe">Prob Kaydet</string>
+    <string name="notif_action_rest">Dinlenmeyi Başlat</string>
+
+    <string name="tab_timeline">Zaman Çizelgesi</string>
+    <string name="tab_cure">Tuzlama Lab</string>
+    <string name="tab_wood_ai">Odun &amp; Yapay Zeka</string>
+    <string name="tab_history">Geçmiş</string>
+
+    <string name="header_serve_eta">AKŞAM YEMEĞİ ETA</string>
+    <string name="header_fire_pit">PİT ODASI</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO LAB</string>
+    <string name="cd_settings">Ayarları ve Bulut Eşitlemeyi Aç</string>
+    <string name="cd_thermal_curve">İnteraktif termal duraklama ve sarma eğrisi. Pit %1$s, Sar %2$s</string>
+    <string name="cd_decrease">%1$s azalt</string>
+    <string name="cd_increase">%1$s artır</string>
+
+    <string name="curve_card_title">Çift Eksenli Duraklama &amp; Sarma Eğrisi</string>
+    <string name="curve_drag_hint">Tutamaçları sürükleyin veya +/- dokunun</string>
+    <string name="label_pit_temp">Pit Sıcaklığı</string>
+    <string name="label_wrap_temp">Sarma Sıcaklığı</string>
+
+    <string name="section_cut_pit_setup">Et &amp; Smoker Kurulumu</string>
+    <string name="label_cut">Et Kesimi</string>
+    <string name="label_weight">Et Ağırlığı</string>
+    <string name="label_pit_type">Smoker Türü</string>
+    <string name="label_wrap_method">Sarma Yöntemi</string>
+    <string name="label_rest_window">İstirahat / Dinlenme</string>
+    <string name="label_serve_target">Servis Hedefi</string>
+    <string name="btn_shift_serve_minus">-30d</string>
+    <string name="btn_shift_serve_plus">+30d</string>
+
+    <string name="cut_brisket">Brisket (Döş)</string>
+    <string name="cut_pork_butt">Pork Butt (Domuz Omuz)</string>
+    <string name="cut_beef_ribs">Dana Kaburga</string>
+    <string name="cut_pork_ribs">Domuz Kaburga</string>
+    <string name="cut_turkey_breast">Hindi Göğsü</string>
+    <string name="cut_chuck_roast">Dana Bonfile / Yahnilik Et</string>
+
+    <string name="pit_offset">Offset Stick</string>
+    <string name="pit_pellet">Pellet</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Kasap Kağıdı</string>
+    <string name="wrap_foil">Alüminyum Folyo</string>
+    <string name="wrap_unwrapped">Sarımsız (Açık)</string>
+
+    <string name="section_milestones">Geriye Planlı Pişirme Zaman Çizelgesi</string>
+    <string name="stage_fire_pit">Ateş Çukuru &amp; Kömür Yatağı</string>
+    <string name="stage_meat_on">Et Izgarada</string>
+    <string name="stage_stall_watch">Buharlaşma Duraklama Bölgesi</string>
+    <string name="stage_wrapped">Sar &amp; Kabuk Kilidi</string>
+    <string name="stage_resting">Dinlendir &amp; Pişmeye Devam</string>
+    <string name="stage_ready">Dilimle &amp; Servis Et</string>
+
+    <string name="btn_live_notification">Canlı Pit Bildirimi</string>
+    <string name="btn_live_notification_active">Bildirim Aktif</string>
+    <string name="btn_log_probe">Prob Kaydet</string>
+    <string name="btn_save_cook">Pişirmeyi Kaydet</string>
+    <string name="btn_export_csv">CSV Dışa Aktar</string>
+    <string name="btn_export_pdf">PDF Raporu (Pro)</string>
+
+    <string name="cure_title">Denge Tuzlama Laboratuvarı</string>
+    <string name="cure_subtitle">USDA 156 ppm sodyum nitrit güvenlik sınırı</string>
+    <string name="cure_label_weight">Et Ağırlığı (g)</string>
+    <string name="cure_label_salt" formatted="false">Kosher Tuzu %</string>
+    <string name="cure_label_sugar" formatted="false">Şeker %</string>
+    <string name="cure_label_ppm">Hedef Nitrit (ppm)</string>
+    <string name="cure_label_thickness">Kalınlık (mm)</string>
+    <string name="cure_type_1" formatted="false">Cure #1 (%6.25 Nitrit)</string>
+    <string name="cure_type_2">Cure #2 (Kuru Tuzlama)</string>
+    <string name="cure_result_powder">Tuzlama Tozu</string>
+    <string name="cure_result_salt">Kosher Tuzu</string>
+    <string name="cure_result_sugar">Şeker</string>
+    <string name="cure_result_days">Min. Denge Günü</string>
+    <string name="cure_safety_ok">Güvenli: %1$d ppm (USDA 156 ppm sınırı içinde)</string>
+    <string name="cure_safety_clamped">USDA 156 ppm güvenlik sınırına sabitlendi</string>
+    <string name="cure_btn_save">Tuzlama Partisini Kaydet</string>
+    <string name="cure_btn_csv">Tuzlama CSV Paylaş</string>
+
+    <string name="wood_title">Duman Odunu Eşleştirme Matrisi</string>
+    <string name="wood_intensity">Yoğunluk %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Domuz</string>
+    <string name="protein_ribs">Kaburga</string>
+    <string name="protein_poultry">Kümes Hayvanı</string>
+    <string name="protein_fish">Somon</string>
+
+    <string name="ai_title">Yapay Zeka Kabuk &amp; Duraklama Danışmanı</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash kabuk ve etiket kontrolü</string>
+    <string name="ai_pick_photo">Kabuk Fotoğrafı Ekle</string>
+    <string name="ai_photo_attached">Fotoğraf Eklendi</string>
+    <string name="ai_current_temp">Mevcut Et Sıcaklığı (°F)</string>
+    <string name="ai_hours_elapsed">Geçen Saat</string>
+    <string name="ai_notes_hint">Kabuk rengi, kuru kenarlar veya ateş kutusu durumu</string>
+    <string name="ai_run_analysis">Duraklama &amp; Kabuğu Analiz Et</string>
+    <string name="ai_unlock_pro">Pro AI Danışmanının Kilidini Aç</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Çevrimdışı Pitmaster Tahmini</string>
+    <string name="ai_metrics_fmt">Kalan duraklama: ~%1$d dk • Kabuk Skoru: %2$d/100</string>
+
+    <string name="settings_signed_out">Oturum kapatıldı (çevrimdışı mod)</string>
+
+    <string name="history_title">Pişirme Günlüğü &amp; Pit Profilleri</string>
+    <string name="history_cooks_section">Kaydedilen Pişirmeler</string>
+    <string name="history_cures_section">Kaydedilen Tuzlama Partileri</string>
+    <string name="history_pits_section">Çoklu Smoker Profilleri</string>
+    <string name="history_empty_cooks">Henüz kayıtlı pişirme yok. İlk oturumunuzu kaydetmek için Zaman Çizelgesinde Pişirmeyi Kaydet\'e dokunun.</string>
+    <string name="history_empty_cures">Henüz kayıtlı tuzlama partisi yok. Tuzlama Lab\'da bir tarif kaydedin.</string>
+    <string name="btn_add_pit">Pit Profili Ekle</string>
+    <string name="btn_export_json">JSON Yedeği Dışa Aktar</string>
+    <string name="btn_import_json">JSON İçe Aktar</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Gemini Kabuk AI, Bulut Eşitleme, Markalı PDF Raporları ve Çoklu Smoker Matrisinin Kilidini Açın</string>
+    <string name="paywall_monthly">Aylık Kart</string>
+    <string name="paywall_yearly">Yıllık Kart (En İyi Değer)</string>
+    <string name="paywall_lifetime">Yaşam Boyu Pitmaster</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_debug_preview">Çevrimdışı Test Pro Önizlemesi (Hata Ayıklama)</string>
+    <string name="btn_close">Kapat</string>
+
+    <string name="settings_title">Enstrüman Ayarları &amp; Eşitleme</string>
+    <string name="settings_celsius">Celsius Göster (°C)</string>
+    <string name="settings_metric">Metrik Ağırlık (kg)</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_cloud_section">Pro Çoklu Cihaz Bulut Eşitleme</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sync_now">Pişirmeleri &amp; Tuzlamaları Şimdi Eşitle</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="dialog_probe_title">Manuel Prob Kontrolü Kaydet</string>
+    <string name="dialog_probe_temp">Prob İç Sıcaklığı (°F)</string>
+    <string name="dialog_probe_note">Gözlem notu</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="dialog_pit_title">Yeni Smoker Profili</string>
+    <string name="dialog_pit_name">Smoker Adı</string>
+    <string name="dialog_pit_fuel">Ana Yakıt</string>
+</resources>

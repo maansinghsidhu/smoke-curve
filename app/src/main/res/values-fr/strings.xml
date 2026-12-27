@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve Dîner ETA</string>
+    <string name="widget_description">Compte à rebours du dîner BBQ en direct et cible d\'enveloppement</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Emballer @ %1$s</string>
+    <string name="shortcut_timeline_short">Courbe de Cuisson</string>
+    <string name="shortcut_cure_short">Lab de Salaison</string>
+
+    <string name="notif_channel_name">Télémétrie de Cuisson en Direct</string>
+    <string name="notif_channel_desc">Compte à rebours persistant avec actions d\'emballage, sonde et repos</string>
+    <string name="notif_cook_title">%1$s • Servir @ %2$s</string>
+    <string name="notif_cook_body">Étape : %1$s | Pit %2$d°F | Emballer @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Emballer Maintenant</string>
+    <string name="notif_action_probe">Enregistrer Sonde</string>
+    <string name="notif_action_rest">Commencer Repos</string>
+
+    <string name="tab_timeline">Chronologie</string>
+    <string name="tab_cure">Lab de Salaison</string>
+    <string name="tab_wood_ai">Bois &amp; IA</string>
+    <string name="tab_history">Historique</string>
+
+    <string name="header_serve_eta">ETA DÎNER</string>
+    <string name="header_fire_pit">FOYER</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">LAB PRO</string>
+    <string name="cd_settings">Ouvrir les Paramètres et la Synchronisation Cloud</string>
+    <string name="cd_thermal_curve">Courbe thermique interactive de plateau et d\'emballage. Pit %1$s, Emballage %2$s</string>
+    <string name="cd_decrease">Diminuer %1$s</string>
+    <string name="cd_increase">Augmenter %1$s</string>
+
+    <string name="curve_card_title">Courbe de Plateau et d\'Emballage à Double Axe</string>
+    <string name="curve_drag_hint">Glissez les poignées ou touchez +/-</string>
+    <string name="label_pit_temp">Temp du Pit</string>
+    <string name="label_wrap_temp">Temp d\'Emballage</string>
+
+    <string name="section_cut_pit_setup">Découpe et Configuration du Fumoir</string>
+    <string name="label_cut">Morceau de Viande</string>
+    <string name="label_weight">Poids du Morceau</string>
+    <string name="label_pit_type">Type de Fumoir</string>
+    <string name="label_wrap_method">Méthode d\'Emballage</string>
+    <string name="label_rest_window">Repos Post-Cuisson</string>
+    <string name="label_serve_target">Cible de Service</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket (Poitrine)</string>
+    <string name="cut_pork_butt">Pork Butt (Épaule)</string>
+    <string name="cut_beef_ribs">Côtes de Bœuf</string>
+    <string name="cut_pork_ribs">Côtes de Porc</string>
+    <string name="cut_turkey_breast">Poitrine de Dinde</string>
+    <string name="cut_chuck_roast">Chuck Roast (Macreuse)</string>
+
+    <string name="pit_offset">Offset à Bois</string>
+    <string name="pit_pellet">Pellets</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Papier Boucher</string>
+    <string name="wrap_foil">Papier Aluminium</string>
+    <string name="wrap_unwrapped">Sans Emballage</string>
+
+    <string name="section_milestones">Chronologie de Cuisson Planifiée à Rebours</string>
+    <string name="stage_fire_pit">Foyer et Lit de Charbon</string>
+    <string name="stage_meat_on">Viande sur la Grille</string>
+    <string name="stage_stall_watch">Zone de Plateau Évaporatif</string>
+    <string name="stage_wrapped">Emballage &amp; Croûte</string>
+    <string name="stage_resting">Repos &amp; Compensations</string>
+    <string name="stage_ready">Trancher &amp; Servir</string>
+
+    <string name="btn_live_notification">Notification Pit en Direct</string>
+    <string name="btn_live_notification_active">Notification Active</string>
+    <string name="btn_log_probe">Enregistrer Sonde</string>
+    <string name="btn_save_cook">Enregistrer la Cuisson</string>
+    <string name="btn_export_csv">Exporter CSV</string>
+    <string name="btn_export_pdf">Rapport PDF (Pro)</string>
+
+    <string name="cure_title">Lab de Salaison par Équilibre</string>
+    <string name="cure_subtitle">Plafond de sécurité USDA de 156 ppm de nitrite de sodium</string>
+    <string name="cure_label_weight">Poids de Viande (g)</string>
+    <string name="cure_label_salt" formatted="false">Sel Kasher %</string>
+    <string name="cure_label_sugar" formatted="false">Sucre %</string>
+    <string name="cure_label_ppm">Nitrite Cible (ppm)</string>
+    <string name="cure_label_thickness">Épaisseur (mm)</string>
+    <string name="cure_type_1" formatted="false">Sel de Curing #1 (Nitrite 6,25%)</string>
+    <string name="cure_type_2">Sel de Curing #2 (Salaison Sèche)</string>
+    <string name="cure_result_powder">Poudre de Salaison</string>
+    <string name="cure_result_salt">Sel Kasher</string>
+    <string name="cure_result_sugar">Sucre</string>
+    <string name="cure_result_days">Jours Min d\'Équilibre</string>
+    <string name="cure_safety_ok">Sûr : %1$d ppm (dans la limite USDA de 156 ppm)</string>
+    <string name="cure_safety_clamped">Limité au plafond de sécurité USDA de 156 ppm</string>
+    <string name="cure_btn_save">Enregistrer le Lot de Salaison</string>
+    <string name="cure_btn_csv">Partager CSV de Salaison</string>
+
+    <string name="wood_title">Matrice d\'Association des Bois de Fumé</string>
+    <string name="wood_intensity">Intensité %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Porc</string>
+    <string name="protein_ribs">Côtes</string>
+    <string name="protein_poultry">Volaille</string>
+    <string name="protein_fish">Saumon</string>
+
+    <string name="ai_title">Conseiller IA Croûte &amp; Plateau</string>
+    <string name="ai_subtitle">Vérification de croûte et d\'étiquette par Gemini 2.5 Flash</string>
+    <string name="ai_pick_photo">Joindre une Photo de la Croûte</string>
+    <string name="ai_photo_attached">Photo Jointe</string>
+    <string name="ai_current_temp">Temp Actuelle de la Viande (°F)</string>
+    <string name="ai_hours_elapsed">Heuresécoulées</string>
+    <string name="ai_notes_hint">Couleur de croûte, bords secs ou comportement du foyer</string>
+    <string name="ai_run_analysis">Analyser Plateau &amp; Croûte</string>
+    <string name="ai_unlock_pro">Débloquer le Conseiller IA Pro</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Estimation Pitmaster Hors-ligne</string>
+    <string name="ai_metrics_fmt">Plateau restant : ~%1$d min • Score de Croûte : %2$d/100</string>
+
+    <string name="settings_signed_out">Déconnecté (mode local)</string>
+
+    <string name="history_title">Journal de Cuisson &amp; Profils de Pit</string>
+    <string name="history_cooks_section">Cuissons Enregistrées</string>
+    <string name="history_cures_section">Lots de Salaison Enregistrés</string>
+    <string name="history_pits_section">Profils Multi-Fumoir</string>
+    <string name="history_empty_cooks">Aucune cuisson enregistrée. Touchez Enregistrer la Cuisson pour consigner votre première session.</string>
+    <string name="history_empty_cures">Aucun lot de salaison enregistré. Enregistrez une recette dans le Lab de Salaison.</string>
+    <string name="btn_add_pit">Ajouter un Profil de Pit</string>
+    <string name="btn_export_json">Exporter Sauvegarde JSON</string>
+    <string name="btn_import_json">Importer JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Débloquez l\'IA Gemini, la synchro Cloud, les rapports PDF &amp; la matrice multi-fumoir</string>
+    <string name="paywall_monthly">Pass Mensuel</string>
+    <string name="paywall_yearly">Pass Annuel (Meilleure Valeur)</string>
+    <string name="paywall_lifetime">Pitmaster à Vie</string>
+    <string name="paywall_restore">Restaurer les Achats</string>
+    <string name="paywall_debug_preview">Aperçu Pro Hors-ligne (Débogage)</string>
+    <string name="btn_close">Fermer</string>
+
+    <string name="settings_title">Paramètres d\'Instruments &amp; Synchro</string>
+    <string name="settings_celsius">Afficher Celsius (°C)</string>
+    <string name="settings_metric">Poids Métrique (kg)</string>
+    <string name="settings_dynamic_color">Couleur Dynamique Material You</string>
+    <string name="settings_cloud_section">Synchronisation Cloud Pro Multi-Appareil</string>
+    <string name="settings_sign_in_google">Se connecter avec Google</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sync_now">Synchroniser Cuissons &amp; Salaisons Maintenant</string>
+    <string name="settings_privacy_policy">Politique de Confidentialité</string>
+    <string name="dialog_probe_title">Enregistrer un Point de Contrôle Manuel</string>
+    <string name="dialog_probe_temp">Temp Interne de la Sonde (°F)</string>
+    <string name="dialog_probe_note">Note d\'observation</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="dialog_pit_title">Nouveau Profil de Fumoir</string>
+    <string name="dialog_pit_name">Nom du Fumoir</string>
+    <string name="dialog_pit_fuel">Combustible Principal</string>
+</resources>

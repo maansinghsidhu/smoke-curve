@@ -1,0 +1,11 @@
+SmokeCurve adalah pendamping utama offline-first untuk pitmaster barbekyu serius dan perokok rumahan. Tingkatkan merokok dan pengawetan Anda ke level berikutnya dengan presisi dan desain intuitif.
+
+Fitur Utama:
+• Kurva Stall & Bungkus Termal Sumbu Ganda: Perkirakan suhu daging secara langsung dengan suhu pit dan bungkus yang tepat.
+• Linimasa Memasak Terencana: Hitung dengan tepat kapan harus menyalakan perapian, memasukkan daging, dan menyajikan hidangan tepat saat tamu tiba.
+• Lab Pengawetan Ekuilibrium: Hitung garam, gula, dan cure yang tepat untuk bacon, pastrami, dan sosis dengan batas pengaman natrium nitrit USDA 156 ppm.
+• Matriks Pasangan Kayu Asap: Pilih kayu yang sempurna untuk brisket, babi, dan unggas.
+• Penasihat AI Bark & Stall Gemini 2.5 Flash: Unggah foto daging Anda dan dapatkan analisis mendalam tentang pembentukan bark dan waktu stall.
+• Sinkronisasi Cloud Pro & Laporan PDF: Simpan semua catatan memasak dan resep pengawetan dengan aman.
+
+Unduh SmokeCurve sekarang dan hasilkan BBQ sempurna setiap saat!

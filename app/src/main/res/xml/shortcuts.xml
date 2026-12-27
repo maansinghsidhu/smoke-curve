@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_flame"
+        android:shortcutId="shortcut_timeline"
+        android:shortcutShortLabel="@string/shortcut_timeline_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="smokecurve://timeline"
+            android:targetClass="com.northfield.smokecurve.MainActivity"
+            android:targetPackage="com.northfield.smokecurve" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_flame"
+        android:shortcutId="shortcut_cure"
+        android:shortcutShortLabel="@string/shortcut_cure_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="smokecurve://cure"
+            android:targetClass="com.northfield.smokecurve.MainActivity"
+            android:targetPackage="com.northfield.smokecurve" />
+    </shortcut>
+</shortcuts>

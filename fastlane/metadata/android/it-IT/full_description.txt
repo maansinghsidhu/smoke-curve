@@ -1,0 +1,17 @@
+Pianifica il tuo BBQ da champion a ritroso dall'orario di cena senza problemi di disconnessione Bluetooth o batteria scarica. SmokeCurve unisce una curva termica interattiva a doppio asse per lo stallo, un calcolatore di salagione sicura USDA e una matrice di abbinamento legni in un unico strumento di precisione.
+
+CARATTERISTICHE PRINCIPALI
+• Timeline a ritroso: Inserisci peso, tipo di smoker (Offset, Pellet, Kamado, Kettle/WSM), temp. pit (225–300°F), metodo di avvolgimento (carta da macellaio, alluminio, senza) e ora di servizio per calcolare accensione, carne in griglia, stallo, avvolgimento, rimozione e riposo.
+• Curva termica interattiva a doppio asse: Trascina i cursori della temperatura del pit e del punto di avvolgimento direttamente sulla curva per aggiornare in tempo reale la durata dello stallo e l'ETA.
+• Laboratorio di salagione d'equilibrio: Calcoli esatti di sale Kosher %, zucchero % e Cure #1 / Cure #2 nel rispetto del limite di sicurezza USDA di 156 ppm di nitrito, più giorni minimi in base allo spessore.
+• Matrice legni da fumo: Classifica quercia, hickory, mesquite, pecan, ciliegio, melo e ontano per brisket, maiale, costine, pollame e salmone.
+• Superpoteri Android nativi: Notifica persistente con azioni rapide (avvolgi, sonda, riposo) e widget Glance per la schermata Home con ETA cena.
+• Backup CSV e JSON: Esporta tabelle di marcia e lotti di salagione in formato compatibile con i fogli di calcolo.
+
+SMOKECURVE PRO PITMASTER
+• Consulente IA Bark & Stall con Gemini 2.5 Flash — allega una foto del bark o dell'etichetta e la temp. della sonda per i tempi di avvolgimento e spritz.
+• Sincronizzazione Cloud multi-dispositivo tramite accesso Google opzionale.
+• Report PDF personalizzato del registro di cottura con curva termica incorporata.
+
+OFFLINE-FIRST E ZERO PUBBLICITÀ
+La pianificazione offline, la matematica delle curve, i calcoli di salagione e l'abbinamento dei legni funzionano al 100% offline senza pubblicità e senza registrazione obbligatoria.

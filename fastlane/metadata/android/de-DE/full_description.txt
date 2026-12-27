@@ -1,0 +1,17 @@
+Plane Championship-BBQ rückwärts von der Essenzeit – ganz ohne Bluetooth-Abbrüche oder leere Akkus. SmokeCurve kombiniert eine interaktive zweiachsige thermische Stall- & Einwickelkurve, einen USDA-sicheren Equilibrium-Pökelrechner und eine Rauchholz-Paarungsmatrix in einem präzisen Instrument.
+
+HAUPTMERKMALE
+• Rückwärts geplanter Garzeitplan: Gib Fleischgewicht, Smoker-Typ (Offset, Pellet, Kamado, Kugelgrill/WSM), Pit-Temperatur (225–300°F), Einwickelmethode (Metzgerpapier, Alufolie, unverpackt) und Servierzeit ein, um Glutbett, Fleisch-auf-Rost, Stall-Eintritt, Einwickeln, Herausnehmen und Ruhephase zu berechnen.
+• Interaktive zweiachsige thermische Kurve: Ziehe Pit-Temperatur- und Einwickelpunkt-Regler direkt auf der Kurve und verfolge, wie sich Stall-Dauer und ETA live aktualisieren.
+• Equilibrium-Pökellabor: Genaue Berechnungen für Koschersalz %, Zucker % und Pökelsalz Nr. 1 / Nr. 2 unter Einhaltung des USDA-Sicherheitslimits von 156 ppm Natriumnitrit sowie Mindest-Pökeltage nach Fleischdicke.
+• Rauchholz-Paarungsmatrix: Ordne Eiche, Hickory, Mesquite, Pekannuss, Kirsche, Apfel und Erle Brisket, Schwein, Rippchen, Geflügel und Lachs zu.
+• Native Android-Superkräfte: Dauerhafte Garphasen-Benachrichtigung mit Schnellaktionen (Einwickeln, Fühler, Ruhen) sowie Jetpack Glance Dinner-ETA-Startbildschirm-Widget.
+• CSV- & JSON-Backup: Exportiere Zeitpläne und Pökelchargen tabellenkalkulationssicher.
+
+SMOKECURVE PRO PITMASTER
+• KI-Krusten- & Stall-Berater angetrieben von Gemini 2.5 Flash – hänge ein Krusten- oder Etikettenfoto sowie die Live-Fühlertemperatur für Einwickel- und Spritz-Tipps an.
+• Multi-Device Cloud-Sync über optionale Google-Anmeldung.
+• Markenbezogener Pitmaster-Garprotokoll-PDF-Bericht mit eingebetteter Temperaturkurve.
+
+OFFLINE-FIRST & KEINE WERBUNG
+Kernplanung, Kurvenberechnung, Pökelmathematik und Holzpaarung funktionieren zu 100 % offline – ganz ohne Werbung und ohne obligatorische Registrierung.

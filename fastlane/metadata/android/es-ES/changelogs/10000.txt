@@ -1,0 +1,7 @@
+Lanzamiento inicial v1.0.0:
+- Motor de cronograma de cocción BBQ planificado hacia atrás
+- Lienzo de curva térmica interactiva de doble eje
+- Calculadora de curas #1/#2 con límite de 156 ppm
+- Matriz de emparejamiento de maderas y notificación persistente
+- Widget de cuenta regresiva Jetpack Glance
+- Pro: IA Gemini para costra, sincronización cloud y reportes PDF

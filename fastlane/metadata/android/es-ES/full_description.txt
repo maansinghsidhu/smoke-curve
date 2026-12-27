@@ -1,0 +1,17 @@
+Planifica tu barbacoa estilo championship hacia atrás desde la hora de cenar sin cortes de Bluetooth ni consumo de batería. SmokeCurve combina una curva térmica interactiva de doble eje, calculadora de curado por equilibrio segura según USDA y matriz de maderas en un solo instrumento táctil.
+
+CARACTERÍSTICAS PRINCIPALES
+• Cronograma de Cocción Planificado: Ingresa peso, tipo de ahumador (Offset, Pellet, Kamado, Kettle/WSM), temperatura del pit (225–300°F), método de envoltura (Papel Carnicero, Aluminio, Sin Envolver) y hora de servir para calcular los hitos de fogón, carne en parrilla, entrada en estancamiento, envoltura, retiro y reposo.
+• Curva Térmica Interactiva de Doble Eje: Arrastra los tiradores de temperatura del pit y punto de envoltura directamente en la curva y observa cómo se actualizan en vivo el tiempo de estancamiento y la hora de inicio.
+• Lab de Curado por Equilibrio: Cálculos exactos de sal Kosher %, azúcar % y cura #1 / #2 aplicando el límite de seguridad USDA de 156 ppm de nitrito de sodio, además de días de curado según el espesor.
+• Matriz de Maderas: Clasifica roble, nogal, mezquite, pacana, cerezo, manzano y aliso para brisket, cerdo, costillas, ave y salmón.
+• Superpoderes Android: Notificación persistente de etapa de cocción con acciones rápidas y widget Glance de cuenta regresiva en la pantalla de inicio.
+• Resguardo CSV y JSON.
+
+SMOKECURVE PRO PITMASTER
+• Asesor IA de Costra y Estancamiento impulsado por Gemini 2.5 Flash — adjunta una foto de la costra y la temperatura actual de la sonda para recibir orientación de envoltura y rociado.
+• Sincronización en la nube multi-dispositivo mediante Google Sign-In opcional.
+• Reporte PDF de cocción con curva térmica integrada.
+
+100% OFFLINE Y SIN ANUNCIOS
+La planificación básica, las matemáticas de curado y el emparejamiento de maderas funcionan totalmente offline sin anuncios ni registros obligatorios.

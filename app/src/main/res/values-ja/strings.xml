@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve ディナーETA</string>
+    <string name="widget_description">BBQディナーのライブカウントダウンと包み込みターゲット</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">包み込み @ %1$s</string>
+    <string name="shortcut_timeline_short">クック曲線</string>
+    <string name="shortcut_cure_short">ソルト・キュア</string>
+
+    <string name="notif_channel_name">ライブクック・テレメトリー</string>
+    <string name="notif_channel_desc">包み込み、プローブ、レスト操作付きの永続ステージカウントダウン</string>
+    <string name="notif_cook_title">%1$s • 提供 @ %2$s</string>
+    <string name="notif_cook_body">ステージ: %1$s | ピット %2$d°F | 包み込み @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">今すぐ包む</string>
+    <string name="notif_action_probe">プローブ記録</string>
+    <string name="notif_action_rest">レスト開始</string>
+
+    <string name="tab_timeline">タイムライン</string>
+    <string name="tab_cure">キュアラボ</string>
+    <string name="tab_wood_ai">ウッド &amp; AI</string>
+    <string name="tab_history">履歴</string>
+
+    <string name="header_serve_eta">ディナー ETA</string>
+    <string name="header_fire_pit">ファイヤーピット</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO ラボ</string>
+    <string name="cd_settings">設定とクラウド同期を開く</string>
+    <string name="cd_thermal_curve">インタラクティブなサーマルストールおよび包み込み曲線。ピット %1$s、包み込み %2$s</string>
+    <string name="cd_decrease">%1$s を減少</string>
+    <string name="cd_increase">%1$s を増加</string>
+
+    <string name="curve_card_title">二軸ストール &amp; 包み込み曲線</string>
+    <string name="curve_drag_hint">ハンドルをドラッグするか +/- をタップ</string>
+    <string name="label_pit_temp">ピット温度</string>
+    <string name="label_wrap_temp">包み込み温度</string>
+
+    <string name="section_cut_pit_setup">カット &amp; スモーカー設定</string>
+    <string name="label_cut">肉のカット</string>
+    <string name="label_weight">カット重量</string>
+    <string name="label_pit_type">スモーカーの種類</string>
+    <string name="label_wrap_method">包み込み方法</string>
+    <string name="label_rest_window">予熱レスト</string>
+    <string name="label_serve_target">提供ターゲット</string>
+    <string name="btn_shift_serve_minus">-30分</string>
+    <string name="btn_shift_serve_plus">+30分</string>
+
+    <string name="cut_brisket">ブリスケット</string>
+    <string name="cut_pork_butt">ポークバット</string>
+    <string name="cut_beef_ribs">ビーフリブ</string>
+    <string name="cut_pork_ribs">ポークリブ</string>
+    <string name="cut_turkey_breast">ターキーブレスト</string>
+    <string name="cut_chuck_roast">チャックロースト</string>
+
+    <string name="pit_offset">オフセット・スティック</string>
+    <string name="pit_pellet">ペレット</string>
+    <string name="pit_kamado">カマド</string>
+    <string name="pit_kettle">ケトル / WSM</string>
+
+    <string name="wrap_butcher_paper">ブッチャーペーパー</string>
+    <string name="wrap_foil">アルミホイル包み</string>
+    <string name="wrap_unwrapped">包まない</string>
+
+    <string name="section_milestones">逆算クックタイムライン</string>
+    <string name="stage_fire_pit">ファイヤーピット &amp; 炭床</string>
+    <string name="stage_meat_on">肉の網焼き</string>
+    <string name="stage_stall_watch">蒸発ストールゾーン</string>
+    <string name="stage_wrapped">包み込み &amp; バークロック</string>
+    <string name="stage_resting">引き上げ &amp; 余熱レスト</string>
+    <string name="stage_ready">スライス &amp; 提供</string>
+
+    <string name="btn_live_notification">ライブピット通知</string>
+    <string name="btn_live_notification_active">通知アクティブ</string>
+    <string name="btn_log_probe">プローブ記録</string>
+    <string name="btn_save_cook">クックを保存</string>
+    <string name="btn_export_csv">CSV エクスポート</string>
+    <string name="btn_export_pdf">PDF レポート (Pro)</string>
+
+    <string name="cure_title">平衡塩漬けキュアラボ</string>
+    <string name="cure_subtitle">USDA 156 ppm 亜硝酸ナトリウム安全ガードレール</string>
+    <string name="cure_label_weight" formatted="false">肉重量 (g)</string>
+    <string name="cure_label_salt" formatted="false">コーシャソルト %</string>
+    <string name="cure_label_sugar" formatted="false">砂糖 %</string>
+    <string name="cure_label_ppm">ターゲット亜硝酸塩 (ppm)</string>
+    <string name="cure_label_thickness">厚さ (mm)</string>
+    <string name="cure_type_1" formatted="false">キュア #1 (亜硝酸塩 6.25%)</string>
+    <string name="cure_type_2">キュア #2 (ドライキュア)</string>
+    <string name="cure_result_powder">キュアパウダー</string>
+    <string name="cure_result_salt">コーシャソルト</string>
+    <string name="cure_result_sugar">砂糖</string>
+    <string name="cure_result_days">最小平衡日数</string>
+    <string name="cure_safety_ok">安全: %1$d ppm (USDA 上限 156 ppm 以内)</string>
+    <string name="cure_safety_clamped">USDA 安全上限 156 ppm にクランプされました</string>
+    <string name="cure_btn_save">キュアバッチを保存</string>
+    <string name="cure_btn_csv">キュア CSV を共有</string>
+
+    <string name="wood_title">スモークウッド・ペアリングマトリックス</string>
+    <string name="wood_intensity">強度 %1$d/5</string>
+    <string name="protein_brisket">ブリスケット</string>
+    <string name="protein_pork">豚肉</string>
+    <string name="protein_ribs">スペアリブ</string>
+    <string name="protein_poultry">家禽肉</string>
+    <string name="protein_fish">サーモン</string>
+
+    <string name="ai_title">AI バーク &amp; ストールアドバイザー</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash ラベル &amp; バークチェック</string>
+    <string name="ai_pick_photo">バーク写真を添付</string>
+    <string name="ai_photo_attached">写真添付済み</string>
+    <string name="ai_current_temp">現在のお肉温度 (°F)</string>
+    <string name="ai_hours_elapsed">経過時間 (時間)</string>
+    <string name="ai_notes_hint">バークの色、乾燥した端、または火室の挙動</string>
+    <string name="ai_run_analysis">ストールとバークを分析</string>
+    <string name="ai_unlock_pro">Pro AI アドバイザーのロック解除</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">オフライン・ピットマスター推定</string>
+    <string name="ai_metrics_fmt">残りストール: 約 %1$d 分 • バークスコア: %2$d/100</string>
+
+    <string name="settings_signed_out">サインアウト中 (ローカルモード)</string>
+
+    <string name="history_title">クックジャーナル &amp; ピットプロファイル</string>
+    <string name="history_cooks_section">保存されたクック</string>
+    <string name="history_cures_section">保存されたキュアバッチ</string>
+    <string name="history_pits_section">マルチスモーカープロファイル</string>
+    <string name="history_empty_cooks">まだ保存されたクックはありません。タイムラインで「クックを保存」をタップして最初のセッションを記録してください。</string>
+    <string name="history_empty_cures">まだ保存されたキュアバッチはありません。キュアラボでレシピを保存してください。</string>
+    <string name="btn_add_pit">ピットプロファイルを追加</string>
+    <string name="btn_export_json">JSON バックアップをエクスポート</string>
+    <string name="btn_import_json">JSON インポート</string>
+
+    <string name="paywall_title">SmokeCurve Pro ピットマスター</string>
+    <string name="paywall_subtitle">Gemini バーク AI、クラウド同期、ブランド付き PDF レポート &amp; マルチスモーカーマトリックスのロック解除</string>
+    <string name="paywall_monthly">月額パス</string>
+    <string name="paywall_yearly">年間パス (ベストバリュー)</string>
+    <string name="paywall_lifetime">ライフタイム・ピットマスター</string>
+    <string name="paywall_restore">購入の復元</string>
+    <string name="paywall_debug_preview">オフラインテスト Pro プレビュー (デバッグ)</string>
+    <string name="btn_close">閉じる</string>
+
+    <string name="settings_title">機器の設定 &amp; 同期</string>
+    <string name="settings_celsius">摂氏 (°C) で表示</string>
+    <string name="settings_metric">メートル法重量 (kg)</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_cloud_section">Pro マルチデバイス・クラウド同期</string>
+    <string name="settings_sign_in_google">Google でサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">クックとキュアを今すぐ同期</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="dialog_probe_title">手動プローブチェックポイントの記録</string>
+    <string name="dialog_probe_temp">プローブ内部温度 (°F)</string>
+    <string name="dialog_probe_note">観察メモ</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="dialog_pit_title">新しいスモーカープロファイル</string>
+    <string name="dialog_pit_name">スモーカー名</string>
+    <string name="dialog_pit_fuel">主要燃料</string>
+</resources>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve ETA Cena</string>
+    <string name="widget_description">Countdown cena BBQ live e obiettivo di avvolgimento</string>
+    <string name="widget_eta_fmt">ETA %1$s</string>
+    <string name="widget_wrap_fmt">Avvolgi @ %1$s</string>
+    <string name="shortcut_timeline_short">Curva di Cottura</string>
+    <string name="shortcut_cure_short">Lab Salagione</string>
+
+    <string name="notif_channel_name">Telemetria Cottura Live</string>
+    <string name="notif_channel_desc">Countdown fase persistente con azioni di avvolgimento, sonda e riposo</string>
+    <string name="notif_cook_title">%1$s • Servire @ %2$s</string>
+    <string name="notif_cook_body">Fase: %1$s | Pit %2$d°F | Avvolgi @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">Avvolgi Ora</string>
+    <string name="notif_action_probe">Registra Sonda</string>
+    <string name="notif_action_rest">Avvia Riposo</string>
+
+    <string name="tab_timeline">Timeline</string>
+    <string name="tab_cure">Salagione</string>
+    <string name="tab_wood_ai">Legno &amp; AI</string>
+    <string name="tab_history">Cronologia</string>
+
+    <string name="header_serve_eta">ETA CENA</string>
+    <string name="header_fire_pit">CAMERA DI COTTURA</string>
+    <string name="header_pro_active">PRO</string>
+    <string name="header_go_pro">PRO LAB</string>
+    <string name="cd_settings">Apri Impostazioni e Sincronizzazione Cloud</string>
+    <string name="cd_thermal_curve">Curva termica interattiva di stall e avvolgimento. Pit %1$s, Avvolgi %2$s</string>
+    <string name="cd_decrease">Diminuisci %1$s</string>
+    <string name="cd_increase">Aumenta %1$s</string>
+
+    <string name="curve_card_title">Curva Stall &amp; Avvolgimento a Doppio Asse</string>
+    <string name="curve_drag_hint">Trascina i cursori o tocca +/-</string>
+    <string name="label_pit_temp">Temp. Pit</string>
+    <string name="label_wrap_temp">Temp. Avvolgimento</string>
+
+    <string name="section_cut_pit_setup">Configurazione Taglio &amp; Smoker</string>
+    <string name="label_cut">Taglio di Carne</string>
+    <string name="label_weight">Peso Taglio</string>
+    <string name="label_pit_type">Tipo di Smoker</string>
+    <string name="label_wrap_method">Metodo di Avvolgimento</string>
+    <string name="label_rest_window">Riposo e Post-cottura</string>
+    <string name="label_serve_target">Obiettivo di Servizio</string>
+    <string name="btn_shift_serve_minus">-30m</string>
+    <string name="btn_shift_serve_plus">+30m</string>
+
+    <string name="cut_brisket">Brisket (Punta di petto)</string>
+    <string name="cut_pork_butt">Pork Butt (Spalla di maiale)</string>
+    <string name="cut_beef_ribs">Costine di Manzo</string>
+    <string name="cut_pork_ribs">Costine di Maiale</string>
+    <string name="cut_turkey_breast">Petto di Tacchino</string>
+    <string name="cut_chuck_roast">Cappello del Prete (Manzo)</string>
+
+    <string name="pit_offset">Offset Stick</string>
+    <string name="pit_pellet">Pellet</string>
+    <string name="pit_kamado">Kamado</string>
+    <string name="pit_kettle">Kettle / WSM</string>
+
+    <string name="wrap_butcher_paper">Carta da Macellaio</string>
+    <string name="wrap_foil">Alluminio (Foil Crutch)</string>
+    <string name="wrap_unwrapped">Senza avvolgimento</string>
+
+    <string name="section_milestones">Timeline di Cottura Pianificata a Ritroso</string>
+    <string name="stage_fire_pit">Accensione Brace &amp; Pit</string>
+    <string name="stage_meat_on">Carne sulla Griglia</string>
+    <string name="stage_stall_watch">Zona di Stallo Evaporativo</string>
+    <string name="stage_wrapped">Avvolgi &amp; Sigilla Crosta</string>
+    <string name="stage_resting">Riposo &amp; Post-cottura</string>
+    <string name="stage_ready">Taglia &amp; Serví</string>
+
+    <string name="btn_live_notification">Notifica Pit Live</string>
+    <string name="btn_live_notification_active">Notifica Attiva</string>
+    <string name="btn_log_probe">Registra Sonda</string>
+    <string name="btn_save_cook">Salva Cottura</string>
+    <string name="btn_export_csv">Esporta CSV</string>
+    <string name="btn_export_pdf">Report PDF (Pro)</string>
+
+    <string name="cure_title">Laboratorio Salagione di Equilibrio</string>
+    <string name="cure_subtitle">Soglia di sicurezza USDA 156 ppm di nitrito di sodio</string>
+    <string name="cure_label_weight">Peso Carne (g)</string>
+    <string name="cure_label_salt" formatted="false">Sale Kosher %</string>
+    <string name="cure_label_sugar" formatted="false">Zucchero %</string>
+    <string name="cure_label_ppm">Nitrito Obiettivo (ppm)</string>
+    <string name="cure_label_thickness">Spessore (mm)</string>
+    <string name="cure_type_1" formatted="false">Cure #1 (Nitrito 6.25%)</string>
+    <string name="cure_type_2">Cure #2 (Salagione secca)</string>
+    <string name="cure_result_powder">Polvere Curativa</string>
+    <string name="cure_result_salt">Sale Kosher</string>
+    <string name="cure_result_sugar">Zucchero</string>
+    <string name="cure_result_days">Giorni Minimi di Equilibrio</string>
+    <string name="cure_safety_ok">Sicuro: %1$d ppm (entro il limite USDA di 156 ppm)</string>
+    <string name="cure_safety_clamped">Limitato al tetto di sicurezza USDA di 156 ppm</string>
+    <string name="cure_btn_save">Salva Lotto di Salagione</string>
+    <string name="cure_btn_csv">Condividi CSV Salagione</string>
+
+    <string name="wood_title">Matrice Abbinamento Legno &amp; Fumo</string>
+    <string name="wood_intensity">Intensità %1$d/5</string>
+    <string name="protein_brisket">Brisket</string>
+    <string name="protein_pork">Maiale</string>
+    <string name="protein_ribs">Costine</string>
+    <string name="protein_poultry">Pollame</string>
+    <string name="protein_fish">Salmone</string>
+
+    <string name="ai_title">Consulente IA Bark &amp; Stall</string>
+    <string name="ai_subtitle">Controllo bark ed etichetta con Gemini 2.5 Flash</string>
+    <string name="ai_pick_photo">Allega Foto Bark</string>
+    <string name="ai_photo_attached">Foto Allegata</string>
+    <string name="ai_current_temp">Temp. Carne Attuale (°F)</string>
+    <string name="ai_hours_elapsed">Ore Trascorse</string>
+    <string name="ai_notes_hint">Colore del bark, bordi asciutti o comportamento del focolare</string>
+    <string name="ai_run_analysis">Analizza Stall &amp; Bark</string>
+    <string name="ai_unlock_pro">Sblocca Consulente IA Pro</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">Stima Pitmaster Offline</string>
+    <string name="ai_metrics_fmt">Stall rimanente: ~%1$d min • Punteggio Bark: %2$d/100</string>
+
+    <string name="settings_signed_out">Disconnesso (modalità locale)</string>
+
+    <string name="history_title">Diario Cotture &amp; Profili Pit</string>
+    <string name="history_cooks_section">Cotture Salvate</string>
+    <string name="history_cures_section">Lotti di Salagione Salvati</string>
+    <string name="history_pits_section">Profili Multi-Smoker</string>
+    <string name="history_empty_cooks">Nessuna cottura salvata. Tocca Salva Cottura sulla Timeline per registrare la tua prima sessione.</string>
+    <string name="history_empty_cures">Nessun lotto salvato. Salva una ricetta nel Lab Salagione.</string>
+    <string name="btn_add_pit">Aggiungi Profilo Pit</string>
+    <string name="btn_export_json">Esporta Backup JSON</string>
+    <string name="btn_import_json">Importa JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">Sblocca IA Bark Gemini, Sync Cloud, Report PDF &amp; Matrice Multi-Smoker</string>
+    <string name="paywall_monthly">Pass Mensile</string>
+    <string name="paywall_yearly">Pass Annuale (Miglior Valore)</string>
+    <string name="paywall_lifetime">Pitmaster a Vita</string>
+    <string name="paywall_restore">Ripristina Acquisti</string>
+    <string name="paywall_debug_preview">Anteprima Pro Test Offline (Debug)</string>
+    <string name="btn_close">Chiudi</string>
+
+    <string name="settings_title">Impostazioni Strumento &amp; Sync</string>
+    <string name="settings_celsius">Mostra Celsius (°C)</string>
+    <string name="settings_metric">Peso Metrico (kg)</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_cloud_section">Sync Cloud Pro Multi-Dispositivo</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_sync_now">Sincronizza Cotture &amp; Salagioni Ora</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy</string>
+    <string name="dialog_probe_title">Registra Controllo Sonda Manuale</string>
+    <string name="dialog_probe_temp">Temp. Interna Sonda (°F)</string>
+    <string name="dialog_probe_note">Nota di osservazione</string>
+    <string name="btn_save">Salva</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="dialog_pit_title">Nuovo Profilo Smoker</string>
+    <string name="dialog_pit_name">Nome Smoker</string>
+    <string name="dialog_pit_fuel">Combustibile Principale</string>
+</resources>

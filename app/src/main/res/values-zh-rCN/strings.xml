@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">SmokeCurve 晚餐倒计时</string>
+    <string name="widget_description">烧烤晚餐实时倒计时与包裹目标</string>
+    <string name="widget_eta_fmt">预计送达 %1$s</string>
+    <string name="widget_wrap_fmt">包裹 @ %1$s</string>
+    <string name="shortcut_timeline_short">烹饪曲线</string>
+    <string name="shortcut_cure_short">腌制实验室</string>
+
+    <string name="notif_channel_name">实时烹饪遥测</string>
+    <string name="notif_channel_desc">带包裹、探针和静置操作的持续阶段倒计时</string>
+    <string name="notif_cook_title">%1$s • 供应 @ %2$s</string>
+    <string name="notif_cook_body">阶段: %1$s | 炉温 %2$d°F | 包裹 @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">立即包裹</string>
+    <string name="notif_action_probe">记录探针</string>
+    <string name="notif_action_rest">开始静置</string>
+
+    <string name="tab_timeline">时间轴</string>
+    <string name="tab_cure">腌制实验室</string>
+    <string name="tab_wood_ai">烟熏木 &amp; AI</string>
+    <string name="tab_history">历史记录</string>
+
+    <string name="header_serve_eta">晚餐预计时间</string>
+    <string name="header_fire_pit">火坑</string>
+    <string name="header_pro_active">专业版</string>
+    <string name="header_go_pro">专业实验室</string>
+    <string name="cd_settings">打开设置与云同步</string>
+    <string name="cd_thermal_curve">交互式热平台滞留与包裹曲线。炉温 %1$s，包裹 %2$s</string>
+    <string name="cd_decrease">减少 %1$s</string>
+    <string name="cd_increase">增加 %1$s</string>
+
+    <string name="curve_card_title">双轴平台滞留 &amp; 包裹曲线</string>
+    <string name="curve_drag_hint">拖动把手或点击 +/-</string>
+    <string name="label_pit_temp">炉温</string>
+    <string name="label_wrap_temp">包裹温度</string>
+
+    <string name="section_cut_pit_setup">肉类分割 &amp; 熏炉设置</string>
+    <string name="label_cut">肉类部位</string>
+    <string name="label_weight">部位重量</string>
+    <string name="label_pit_type">熏炉类型</string>
+    <string name="label_wrap_method">包裹方式</string>
+    <string name="label_rest_window">余热静置</string>
+    <string name="label_serve_target">供应目标</string>
+    <string name="btn_shift_serve_minus">-30分钟</string>
+    <string name="btn_shift_serve_plus">+30分钟</string>
+
+    <string name="cut_brisket">牛胸肉 (Brisket)</string>
+    <string name="cut_pork_butt">猪肩肉 (Pork Butt)</string>
+    <string name="cut_beef_ribs">牛排骨 (Beef Ribs)</string>
+    <string name="cut_pork_ribs">猪排骨 (Pork Ribs)</string>
+    <string name="cut_turkey_breast">火鸡胸肉 (Turkey)</string>
+    <string name="cut_chuck_roast">牛肩肉块 (Chuck)</string>
+
+    <string name="pit_offset">侧挂式木柴炉</string>
+    <string name="pit_pellet">颗粒熏炉</string>
+    <string name="pit_kamado">陶瓷蛋炉 (Kamado)</string>
+    <string name="pit_kettle">凯特尔 / WSM 炉</string>
+
+    <string name="wrap_butcher_paper">肉类专用纸</string>
+    <string name="wrap_foil">铝箔纸包裹</string>
+    <string name="wrap_unwrapped">不包裹</string>
+
+    <string name="section_milestones">倒排烹饪时间轴</string>
+    <string name="stage_fire_pit">火坑与煤床</string>
+    <string name="stage_meat_on">肉上烤网</string>
+    <string name="stage_stall_watch">蒸发平台滞留区</string>
+    <string name="stage_wrapped">包裹与烟熏层锁定</string>
+    <string name="stage_resting">出炉与余热静置</string>
+    <string name="stage_ready">切片与供应</string>
+
+    <string name="btn_live_notification">实时炉温通知</string>
+    <string name="btn_live_notification_active">通知已激活</string>
+    <string name="btn_log_probe">记录探针</string>
+    <string name="btn_save_cook">保存烹饪</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="btn_export_pdf">PDF 报告 (专业版)</string>
+
+    <string name="cure_title">平衡腌制实验室</string>
+    <string name="cure_subtitle">美国农业部 (USDA) 156 ppm 亚硝酸钠安全上限</string>
+    <string name="cure_label_weight" formatted="false">肉重量 (g)</string>
+    <string name="cure_label_salt" formatted="false">犹太盐 %</string>
+    <string name="cure_label_sugar" formatted="false">糖 %</string>
+    <string name="cure_label_ppm">目标亚硝酸盐 (ppm)</string>
+    <string name="cure_label_thickness">厚度 (mm)</string>
+    <string name="cure_type_1" formatted="false">1号腌制盐 (6.25% 亚硝酸盐)</string>
+    <string name="cure_type_2">2号腌制盐 (干腌)</string>
+    <string name="cure_result_powder">腌制粉</string>
+    <string name="cure_result_salt">犹太盐</string>
+    <string name="cure_result_sugar">糖</string>
+    <string name="cure_result_days">最小平衡天数</string>
+    <string name="cure_safety_ok">安全: %1$d ppm (在 USDA 156 ppm 上限内)</string>
+    <string name="cure_safety_clamped">已限制至 USDA 安全上限 156 ppm</string>
+    <string name="cure_btn_save">保存腌制批次</string>
+    <string name="cure_btn_csv">分享腌制 CSV</string>
+
+    <string name="wood_title">烟熏木搭配矩阵</string>
+    <string name="wood_intensity">强度 %1$d/5</string>
+    <string name="protein_brisket">牛胸肉</string>
+    <string name="protein_pork">猪肉</string>
+    <string name="protein_ribs">排骨</string>
+    <string name="protein_poultry">禽肉</string>
+    <string name="protein_fish">三文鱼</string>
+
+    <string name="ai_title">AI 烟熏层与滞留顾问</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash 标签与烟熏层检查</string>
+    <string name="ai_pick_photo">添加烟熏层照片</string>
+    <string name="ai_photo_attached">照片已添加</string>
+    <string name="ai_current_temp">当前肉温 (°F)</string>
+    <string name="ai_hours_elapsed">已耗时 (小时)</string>
+    <string name="ai_notes_hint">烟熏层颜色、边缘干燥情况或火箱状态</string>
+    <string name="ai_run_analysis">分析滞留与烟熏层</string>
+    <string name="ai_unlock_pro">解锁专业版 AI 顾问</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">离线烤肉大师估算</string>
+    <string name="ai_metrics_fmt">剩余滞留: ~%1$d 分钟 • 烟熏层得分: %2$d/100</string>
+
+    <string name="settings_signed_out">已登出 (本地模式)</string>
+
+    <string name="history_title">烹饪日志 &amp; 熏炉配置文件</string>
+    <string name="history_cooks_section">已保存的烹饪</string>
+    <string name="history_cures_section">已保存的腌制批次</string>
+    <string name="history_pits_section">多熏炉配置文件</string>
+    <string name="history_empty_cooks">暂无保存的烹饪。请点击时间轴上的“保存烹饪”以记录您的第一场烧烤。</string>
+    <string name="history_empty_cures">暂无保存的腌制批次。请在腌制实验室中保存配方。</string>
+    <string name="btn_add_pit">添加熏炉配置</string>
+    <string name="btn_export_json">导出 JSON 备份</string>
+    <string name="btn_import_json">导入 JSON</string>
+
+    <string name="paywall_title">SmokeCurve 专业烤肉大师</string>
+    <string name="paywall_subtitle">解锁 Gemini 烟熏 AI、云同步、品牌 PDF 报告与多熏炉矩阵</string>
+    <string name="paywall_monthly">月度通行证</string>
+    <string name="paywall_yearly">年度通行证 (超值推荐)</string>
+    <string name="paywall_lifetime">终身烤肉大师</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_debug_preview">离线测试专业版预览 (调试)</string>
+    <string name="btn_close">关闭</string>
+
+    <string name="settings_title">仪器设置与同步</string>
+    <string name="settings_celsius">显示摄氏度 (°C)</string>
+    <string name="settings_metric">公制重量 (kg)</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_cloud_section">专业版多设备云同步</string>
+    <string name="settings_sign_in_google">使用 Google 登录</string>
+    <string name="settings_sign_out">登出</string>
+    <string name="settings_sync_now">立即同步烹饪与腌制数据</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="dialog_probe_title">记录手动探针检查点</string>
+    <string name="dialog_probe_temp">探针内部温度 (°F)</string>
+    <string name="dialog_probe_note">观察备注</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+    <string name="dialog_pit_title">新建熏炉配置文件</string>
+    <string name="dialog_pit_name">熏炉名称</string>
+    <string name="dialog_pit_fuel">主要燃料</string>
+</resources>

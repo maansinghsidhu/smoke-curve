@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmokeCurve</string>
+    <string name="widget_name">موعد العشاء SmokeCurve</string>
+    <string name="widget_description">عد تنازلي مباشر لعشاء الشواء وهدف التلفيف</string>
+    <string name="widget_eta_fmt">الوصول المتوقع %1$s</string>
+    <string name="widget_wrap_fmt">التلفيف @ %1$s</string>
+    <string name="shortcut_timeline_short">منحنى الطهي</string>
+    <string name="shortcut_cure_short">مختبر التمليح</string>
+
+    <string name="notif_channel_name">قياسات الطهي المباشر</string>
+    <string name="notif_channel_desc">عد تنازلي مستمر للمراحل مع إجراءات التلفيف والمسبار والراحة</string>
+    <string name="notif_cook_title">%1$s • التقديم @ %2$s</string>
+    <string name="notif_cook_body">المرحلة: %1$s | الفرن %2$d°F | التلفيف @ %3$s (%4$d°F)</string>
+    <string name="notif_action_wrap">لف الآن</string>
+    <string name="notif_action_probe">تسجيل المسبار</string>
+    <string name="notif_action_rest">بدء الراحة</string>
+
+    <string name="tab_timeline">الخط الزمني</string>
+    <string name="tab_cure">مختبر التمليح</string>
+    <string name="tab_wood_ai">الأخشاب والذكاء الاصطناعي</string>
+    <string name="tab_history">السجل</string>
+
+    <string name="header_serve_eta">موعد العشاء</string>
+    <string name="header_fire_pit">حفرة النار</string>
+    <string name="header_pro_active">احترافي</string>
+    <string name="header_go_pro">مختبر المحترفين</string>
+    <string name="cd_settings">فتح الإعدادات ومزامنة السحابة</string>
+    <string name="cd_thermal_curve">منحنى الثبات الحراري والتلفيف التفاعلي. الفرن %1$s، التلفيف %2$s</string>
+    <string name="cd_decrease">تقليل %1$s</string>
+    <string name="cd_increase">زيادة %1$s</string>
+
+    <string name="curve_card_title">منحنى الثبات والتلفيف ثنائي المحور</string>
+    <string name="curve_drag_hint">اسحب المقابض أو اضغط +/-</string>
+    <string name="label_pit_temp">حرارة الفرن</string>
+    <string name="label_wrap_temp">حرارة التلفيف</string>
+
+    <string name="section_cut_pit_setup">إعداد القطعة والمدخن</string>
+    <string name="label_cut">قطعة اللحم</string>
+    <string name="label_weight">وزن القطعة</string>
+    <string name="label_pit_type">نوع المدخن</string>
+    <string name="label_wrap_method">طريقة التلفيف</string>
+    <string name="label_rest_window">راحة الحرارة المتبقية</string>
+    <string name="label_serve_target">هدف التقديم</string>
+    <string name="btn_shift_serve_minus">-30 دقيقة</string>
+    <string name="btn_shift_serve_plus">+30 دقيقة</string>
+
+    <string name="cut_brisket">بريسكت (صدر البقر)</string>
+    <string name="cut_pork_butt">پورك بوت (كتف الخنزير)</string>
+    <string name="cut_beef_ribs">ضلوع البقر</string>
+    <string name="cut_pork_ribs">ضلوع الخنزير</string>
+    <string name="cut_turkey_breast">صدر الديك الرومي</string>
+    <string name="cut_chuck_roast">شاك روست (لحم بقر)</string>
+
+    <string name="pit_offset">أوفست ستيك (حطب)</string>
+    <string name="pit_pellet">بليت (حبيبات خشبية)</string>
+    <string name="pit_kamado">كامايدو</string>
+    <string name="pit_kettle">كتل / WSM</string>
+
+    <string name="wrap_butcher_paper">ورق الجزار</string>
+    <string name="wrap_foil">قصدير الألمنيوم</string>
+    <string name="wrap_unwrapped">بدون تلفيف</string>
+
+    <string name="section_milestones">الخط الزمني للطهي المخطط عكسياً</string>
+    <string name="stage_fire_pit">حفرة النار وفراش الفحم</string>
+    <string name="stage_meat_on">اللحم على الشواية</string>
+    <string name="stage_stall_watch">منطقة الثبات الحراري</string>
+    <string name="stage_wrapped">التلفيف وقفل القشرة</string>
+    <string name="stage_resting">التقطيع وراحة الحرارة</string>
+    <string name="stage_ready">التصطيع والتقديم</string>
+
+    <string name="btn_live_notification">إشعار الفرن المباشر</string>
+    <string name="btn_live_notification_active">الإشعار نشط</string>
+    <string name="btn_log_probe">تسجيل المسبار</string>
+    <string name="btn_save_cook">حفظ الطهي</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="btn_export_pdf">تقرير PDF (احترافي)</string>
+
+    <string name="cure_title">مختبر التمليح المتوازن</string>
+    <string name="cure_subtitle">معيار الأمان لنتريت الصوديوم من وزارة الزراعة الأمريكية 156 جزء في المليون</string>
+    <string name="cure_label_weight">وزن اللحم (غرام)</string>
+    <string formatted="false" name="cure_label_salt">نسبة ملح كوشير %</string>
+    <string formatted="false" name="cure_label_sugar">نسبة السكر %</string>
+    <string name="cure_label_ppm">النتريت المستهدف (ppm)</string>
+    <string name="cure_label_thickness">السُمك (مم)</string>
+    <string name="cure_type_1" formatted="false">ملح التمليح #1 (6.25% نتريت)</string>
+    <string name="cure_type_2">ملح التمليح #2 (جاف)</string>
+    <string name="cure_result_powder">مسحوق التمليح</string>
+    <string name="cure_result_salt">ملح كوشير</string>
+    <string name="cure_result_sugar">السكر</string>
+    <string name="cure_result_days">أيام التوازن الأدنى</string>
+    <string name="cure_safety_ok">آمن: %1$d ppm (ضمن حد 156 ppm للوزارة)</string>
+    <string name="cure_safety_clamped">تم ضبطه على حد الأمان 156 ppm للوزارة</string>
+    <string name="cure_btn_save">حفظ دفعة التمليح</string>
+    <string name="cure_btn_csv">مشاركة CSV التمليح</string>
+
+    <string name="wood_title">مصفوفة مطابقة خشب التدخين</string>
+    <string name="wood_intensity">الشدة %1$d/5</string>
+    <string name="protein_brisket">بريسكت</string>
+    <string name="protein_pork">لحم خنزير</string>
+    <string name="protein_ribs">ضلوع</string>
+    <string name="protein_poultry">دواجن</string>
+    <string name="protein_fish">سلمون</string>
+
+    <string name="ai_title">مستشار الذكاء الاصطناعي للقشرة والثبات</string>
+    <string name="ai_subtitle">فحص القشرة بواسطة Gemini 2.5 Flash</string>
+    <string name="ai_pick_photo">إرفاق صورة القشرة</string>
+    <string name="ai_photo_attached">تم إرفاق الصورة</string>
+    <string name="ai_current_temp">حرارة اللحم الحالية (°F)</string>
+    <string name="ai_hours_elapsed">الساعات المنقضية</string>
+    <string name="ai_notes_hint">لون القشرة، الحواف الجافة، أو سلوك موقد النار</string>
+    <string name="ai_run_analysis">تحليل الثبات والقشرة</string>
+    <string name="ai_unlock_pro">فتح مستشار الذكاء الاصطناعي الاحترافي</string>
+    <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
+    <string name="ai_badge_offline">تقدير المدخن بدون إنترنت</string>
+    <string name="ai_metrics_fmt">الثبات المتبقي: ~%1$d دقيقة • تقييم القشرة: %2$d/100</string>
+
+    <string name="settings_signed_out">تم تسجيل الخروج (وضع محلي)</string>
+
+    <string name="history_title">سجل الطهي وملفات الفرن</string>
+    <string name="history_cooks_section">عمليات الطهي المحفوظة</string>
+    <string name="history_cures_section">دفعات التمليح المحفوظة</string>
+    <string name="history_pits_section">ملفات تعريف المداخن المتعددة</string>
+    <string name="history_empty_cooks">لا توجد عمليات طهي محفوظة بعد. انقر فوق حفظ الطهي في الخط الزمني لتسجيل جلستك الأولى.</string>
+    <string name="history_empty_cures">لا توجد دفعات تمليح محفوظة. احفظ وصفة في مختبر التمليح.</string>
+    <string name="btn_add_pit">إضافة ملف تعريف الفرن</string>
+    <string name="btn_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="btn_import_json">استيراد JSON</string>
+
+    <string name="paywall_title">SmokeCurve Pro Pitmaster</string>
+    <string name="paywall_subtitle">فتح ذكاء الاصطناعي للقشرة، مزامنة السحابة، تقارير PDF ومصفوفة المداخن</string>
+    <string name="paywall_monthly">تصريح شهري</string>
+    <string name="paywall_yearly">تصريح سنوي (أفضل قيمة)</string>
+    <string name="paywall_lifetime">مدخن محترف مدى الحياة</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_debug_preview">معاينة اختبار الإصدار الاحترافي (تصحيح الأخطاء)</string>
+    <string name="btn_close">إغلاق</string>
+
+    <string name="settings_title">إعدادات الجهاز والمزامنة</string>
+    <string name="settings_celsius">عرض بالسيليسيوس (°C)</string>
+    <string name="settings_metric">الوزن المتري (كجم)</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_cloud_section">مزامنة سحابية احترافية للأجهزة المتعددة</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام جوجل</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الطهي والتمليح الآن</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="dialog_probe_title">تسجيل نقطة فحص المسبار اليدوية</string>
+    <string name="dialog_probe_temp">حرارة المسبار الداخلية (°F)</string>
+    <string name="dialog_probe_note">ملاحظة المراقبة</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="dialog_pit_title">ملف تعريف مدخن جديد</string>
+    <string name="dialog_pit_name">اسم المدخن</string>
+    <string name="dialog_pit_fuel">الوقود الأساسي</string>
+</resources>

@@ -1,0 +1,7 @@
+Lançamento inicial v1.0.0:
+- Motor de cronograma de assado BBQ planejado de trás para frente
+- Tela de curva térmica interativa de eixo duplo
+- Calculadora de curas #1/#2 com teto de segurança de 156 ppm
+- Matriz de harmonização de madeiras e notificação persistente
+- Widget de contagem regressiva Jetpack Glance
+- Pro: IA Gemini para crosta, sincronização em nuvem e relatório PDF
