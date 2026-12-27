@@ -178,7 +178,7 @@ private fun ThermalCurvePlotBox(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(228.dp)
+            .height(188.dp)
             .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
             .border(1.dp, palette.outlineVariant, RoundedCornerShape(12.dp))
             .padding(8.dp),
