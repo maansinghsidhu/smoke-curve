@@ -89,13 +89,13 @@
     <string name="cure_result_salt">コーシャソルト</string>
     <string name="cure_result_sugar">砂糖</string>
     <string name="cure_result_days">最小平衡日数</string>
-    <string name="cure_safety_ok" formatted="false">安全: %1$d ppm (USDA 上限 156 ppm 以内)</string>
+    <string name="cure_safety_ok">安全: %1$d ppm (USDA 上限 156 ppm 以内)</string>
     <string name="cure_safety_clamped">USDA 安全上限 156 ppm にクランプされました</string>
     <string name="cure_btn_save">キュアバッチを保存</string>
     <string name="cure_btn_csv">キュア CSV を共有</string>
 
     <string name="wood_title">スモークウッド・ペアリングマトリックス</string>
-    <string name="wood_intensity" formatted="false">強度 %1$d/5</string>
+    <string name="wood_intensity">強度 %1$d/5</string>
     <string name="protein_brisket">ブリスケット</string>
     <string name="protein_pork">豚肉</string>
     <string name="protein_ribs">スペアリブ</string>
@@ -113,7 +113,7 @@
     <string name="ai_unlock_pro">Pro AI アドバイザーのロック解除</string>
     <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
     <string name="ai_badge_offline">オフライン・ピットマスター推定</string>
-    <string name="ai_metrics_fmt" formatted="false">残りストール: 約 %1$d 分 • バークスコア: %2$d/100</string>
+    <string name="ai_metrics_fmt">残りストール: 約 %1$d 分 • バークスコア: %2$d/100</string>
 
     <string name="settings_signed_out">サインアウト中 (ローカルモード)</string>
 

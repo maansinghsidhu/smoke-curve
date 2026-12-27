@@ -89,13 +89,13 @@
     <string name="cure_result_salt">犹太盐</string>
     <string name="cure_result_sugar">糖</string>
     <string name="cure_result_days">最小平衡天数</string>
-    <string name="cure_safety_ok" formatted="false">安全: %1$d ppm (在 USDA 156 ppm 上限内)</string>
+    <string name="cure_safety_ok">安全: %1$d ppm (在 USDA 156 ppm 上限内)</string>
     <string name="cure_safety_clamped">已限制至 USDA 安全上限 156 ppm</string>
     <string name="cure_btn_save">保存腌制批次</string>
     <string name="cure_btn_csv">分享腌制 CSV</string>
 
     <string name="wood_title">烟熏木搭配矩阵</string>
-    <string name="wood_intensity" formatted="false">强度 %1$d/5</string>
+    <string name="wood_intensity">强度 %1$d/5</string>
     <string name="protein_brisket">牛胸肉</string>
     <string name="protein_pork">猪肉</string>
     <string name="protein_ribs">排骨</string>
@@ -113,7 +113,7 @@
     <string name="ai_unlock_pro">解锁专业版 AI 顾问</string>
     <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
     <string name="ai_badge_offline">离线烤肉大师估算</string>
-    <string name="ai_metrics_fmt" formatted="false">剩余滞留: ~%1$d 分钟 • 烟熏层得分: %2$d/100</string>
+    <string name="ai_metrics_fmt">剩余滞留: ~%1$d 分钟 • 烟熏层得分: %2$d/100</string>
 
     <string name="settings_signed_out">已登出 (本地模式)</string>
 

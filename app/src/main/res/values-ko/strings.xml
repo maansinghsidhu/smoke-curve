@@ -89,13 +89,13 @@
     <string name="cure_result_salt">코셔 소금</string>
     <string name="cure_result_sugar">설탕</string>
     <string name="cure_result_days">최소 평형 일수</string>
-    <string name="cure_safety_ok" formatted="false">안전: %1$d ppm (USDA 156 ppm 상한선 이내)</string>
+    <string name="cure_safety_ok">안전: %1$d ppm (USDA 156 ppm 상한선 이내)</string>
     <string name="cure_safety_clamped">USDA 안전 상한선 156 ppm으로 제한됨</string>
     <string name="cure_btn_save">염지 배치 저장</string>
     <string name="cure_btn_csv">염지 CSV 공유</string>
 
     <string name="wood_title">스모크 우드 페어링 매트릭스</string>
-    <string name="wood_intensity" formatted="false">강도 %1$d/5</string>
+    <string name="wood_intensity">강도 %1$d/5</string>
     <string name="protein_brisket">브리스킷</string>
     <string name="protein_pork">돼지고기</string>
     <string name="protein_ribs">갈비</string>
@@ -113,7 +113,7 @@
     <string name="ai_unlock_pro">Pro AI 어드바이저 잠금 해제</string>
     <string name="ai_badge_gemini">Gemini 2.5 Flash</string>
     <string name="ai_badge_offline">오프라인 핏마스터 추정</string>
-    <string name="ai_metrics_fmt" formatted="false">잔여 스톨: ~%1$d 분 • 바크 점수: %2$d/100</string>
+    <string name="ai_metrics_fmt">잔여 스톨: ~%1$d 분 • 바크 점수: %2$d/100</string>
 
     <string name="settings_signed_out">로그아웃됨 (로컬 모드)</string>
 
