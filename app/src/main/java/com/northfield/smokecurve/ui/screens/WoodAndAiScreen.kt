@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -47,6 +48,7 @@ import com.northfield.smokecurve.domain.SmokeWoodProfile
 import com.northfield.smokecurve.domain.WoodPairingMatrix
 import com.northfield.smokecurve.domain.WoodProtein
 import com.northfield.smokecurve.ui.theme.SafetyGreen
+import com.northfield.smokecurve.ui.theme.SafetyGreenDark
 import com.northfield.smokecurve.ui.theme.TabularTelemetryStyle
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -270,11 +272,15 @@ private fun AiAdviceResultCard(aiAdvice: BarkAiAdvice) {
             .testTag("card_ai_result"),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(
                     text = aiAdvice.headline,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = if (aiAdvice.isLiveGemini) {
@@ -306,9 +312,10 @@ private fun AiAdviceResultCard(aiAdvice: BarkAiAdvice) {
 
 @Composable
 private fun WoodProfileCard(wood: SmokeWoodProfile, protein: WoodProtein) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val match = wood.pairings[protein] ?: PairingMatch.BALANCED
     val matchColor = when (match) {
-        PairingMatch.IDEAL -> SafetyGreen
+        PairingMatch.IDEAL -> if (isDark) SafetyGreenDark else SafetyGreen
         PairingMatch.BALANCED -> MaterialTheme.colorScheme.secondary
         PairingMatch.OVERPOWERING -> MaterialTheme.colorScheme.error
     }
@@ -326,10 +333,14 @@ private fun WoodProfileCard(wood: SmokeWoodProfile, protein: WoodProtein) {
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = wood.name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = wood.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
                 Text(
                     text = "${match.name} • ${stringResource(R.string.wood_intensity, wood.intensityLevel)}",
                     style = MaterialTheme.typography.labelMedium,

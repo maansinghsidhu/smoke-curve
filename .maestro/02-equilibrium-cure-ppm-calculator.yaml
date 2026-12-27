@@ -1,0 +1,38 @@
+appId: com.northfield.smokecurve
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "tab_cure"
+- assertVisible:
+    id: "txt_cure_powder_grams"
+- assertVisible:
+    id: "txt_cure_safety_status"
+- tapOn:
+    id: "input_cure_weight"
+- eraseText: 6
+- inputText: "3000"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_cure_ppm"
+    direction: DOWN
+- tapOn:
+    id: "input_cure_ppm"
+- eraseText: 6
+- inputText: "200"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "txt_cure_safety_status"
+    direction: UP
+- assertVisible: "Clamped to 156 ppm USDA safety ceiling"
+- tapOn:
+    id: "chip_cure_2"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_cure_batch"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_cure_batch"
+- takeScreenshot: "02-cure-lab-156ppm-guardrail"

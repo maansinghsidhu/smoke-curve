@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.glance.appwidget.updateAll
+import com.northfield.smokecurve.data.local.CookSessionEntity
 import com.northfield.smokecurve.data.local.PreferencesStore
 import com.northfield.smokecurve.data.local.ProbeLogEntity
 import com.northfield.smokecurve.data.local.SmokeCurveDatabase
@@ -40,6 +41,24 @@ class CookStageActionReceiver : BroadcastReceiver() {
                     }
                     CookNotificationManager.ACTION_LOG_PROBE -> {
                         val db = SmokeCurveDatabase.getInstance(appContext)
+                        val now = System.currentTimeMillis()
+                        db.cookSessionDao().upsert(
+                            CookSessionEntity(
+                                cookId = snapshot.activeCookId,
+                                title = "${snapshot.activePlan.cut.name.replace('_', ' ')} " +
+                                    "${snapshot.activePlan.weightLbs}lb",
+                                cutName = snapshot.activePlan.cut.name,
+                                weightLbs = snapshot.activePlan.weightLbs,
+                                pitTempF = snapshot.activePlan.pitTempF,
+                                wrapTempF = snapshot.activePlan.wrapTempF,
+                                wrapMethod = snapshot.activePlan.wrapMethod.name,
+                                pitType = snapshot.activePlan.pitType.name,
+                                restMinutes = snapshot.activePlan.restMinutes,
+                                serveEpochMillis = snapshot.activePlan.serveEpochMillis,
+                                currentStage = nextStage.name,
+                                updatedAtMillis = now,
+                            ),
+                        )
                         db.probeLogDao().upsert(
                             ProbeLogEntity(
                                 logId = UUID.randomUUID().toString(),
@@ -48,7 +67,7 @@ class CookStageActionReceiver : BroadcastReceiver() {
                                 internalTempF = snapshot.activePlan.wrapTempF.toDouble(),
                                 pitTempF = snapshot.activePlan.pitTempF.toDouble(),
                                 note = "Notification quick probe check",
-                                recordedAtMillis = System.currentTimeMillis(),
+                                recordedAtMillis = now,
                             ),
                         )
                     }

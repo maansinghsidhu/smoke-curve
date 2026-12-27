@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -32,10 +33,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,6 +47,7 @@ import com.northfield.smokecurve.domain.CureInput
 import com.northfield.smokecurve.domain.CurePowderType
 import com.northfield.smokecurve.domain.CureResult
 import com.northfield.smokecurve.ui.theme.SafetyGreen
+import com.northfield.smokecurve.ui.theme.SafetyGreenDark
 import com.northfield.smokecurve.ui.theme.TabularTelemetryStyle
 import java.util.Locale
 
@@ -110,13 +113,13 @@ private fun CureParameterFields(
     input: CureInput,
     onUpdateInput: (CureInput) -> Unit,
 ) {
-    var weightText by remember(input.meatWeightGrams) {
+    var weightText by rememberSaveable {
         mutableStateOf(input.meatWeightGrams.toInt().toString())
     }
-    var saltText by remember { mutableStateOf(input.saltPercent.toString()) }
-    var sugarText by remember { mutableStateOf(input.sugarPercent.toString()) }
-    var ppmText by remember { mutableStateOf(input.targetNitritePpm.toString()) }
-    var thicknessText by remember { mutableStateOf(input.cutThicknessMm.toString()) }
+    var saltText by rememberSaveable { mutableStateOf(input.saltPercent.toString()) }
+    var sugarText by rememberSaveable { mutableStateOf(input.sugarPercent.toString()) }
+    var ppmText by rememberSaveable { mutableStateOf(input.targetNitritePpm.toString()) }
+    var thicknessText by rememberSaveable { mutableStateOf(input.cutThicknessMm.toString()) }
 
     OutlinedTextField(
         value = weightText,
@@ -179,10 +182,14 @@ private fun CureParameterFields(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CureReadoutCard(cureResult: CureResult) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val safetyColor = if (cureResult.exceedsUsdaLimit) {
         MaterialTheme.colorScheme.error
+    } else if (isDark) {
+        SafetyGreenDark
     } else {
         SafetyGreen
     }
@@ -197,26 +204,34 @@ private fun CureReadoutCard(cureResult: CureResult) {
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 MetricReadout(
                     label = stringResource(R.string.cure_result_powder),
                     value = String.format(Locale.US, "%.2f g", cureResult.cureGrams),
                     valueTag = "txt_cure_powder_grams",
+                    modifier = Modifier.weight(1f).widthIn(min = 112.dp),
                 )
                 MetricReadout(
                     label = stringResource(R.string.cure_result_salt),
                     value = String.format(Locale.US, "%.1f g", cureResult.saltGrams),
                     valueTag = "txt_cure_salt_grams",
+                    modifier = Modifier.weight(1f).widthIn(min = 112.dp),
                 )
                 MetricReadout(
                     label = stringResource(R.string.cure_result_sugar),
                     value = String.format(Locale.US, "%.1f g", cureResult.sugarGrams),
                     valueTag = "txt_cure_sugar_grams",
+                    modifier = Modifier.weight(1f).widthIn(min = 112.dp),
                 )
                 MetricReadout(
                     label = stringResource(R.string.cure_result_days),
                     value = "${cureResult.estimatedCureDays}d",
                     valueTag = "txt_cure_days",
+                    modifier = Modifier.weight(1f).widthIn(min = 112.dp),
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -227,6 +227,22 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
     }
 
     private fun queryActivePurchases(userInitiated: Boolean = false) {
+        val pendingQueries = java.util.concurrent.atomic.AtomicInteger(2)
+        val finishUserQuery = {
+            if (userInitiated && pendingQueries.decrementAndGet() == 0) {
+                val unlocked = _billingState.value.isProUnlocked
+                _billingState.update {
+                    it.copy(
+                        statusMessage = if (unlocked) {
+                            "Pro entitlement restored."
+                        } else {
+                            "No active Play purchases found for this account."
+                        },
+                    )
+                }
+            }
+        }
+
         val subsParams = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.SUBS)
             .build()
@@ -234,6 +250,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 handlePurchases(purchases, isSub = true, updateBoth = false)
             }
+            finishUserQuery()
         }
 
         val inappParams = QueryPurchasesParams.newBuilder()
@@ -242,19 +259,8 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         billingClient.queryPurchasesAsync(inappParams) { result, purchases ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 handlePurchases(purchases, isSub = false, updateBoth = false)
-                if (userInitiated) {
-                    val unlocked = _billingState.value.isProUnlocked
-                    _billingState.update {
-                        it.copy(
-                            statusMessage = if (unlocked) {
-                                "Pro entitlement restored."
-                            } else {
-                                "No active Play purchases found for this account."
-                            },
-                        )
-                    }
-                }
             }
+            finishUserQuery()
         }
     }
 

@@ -1,0 +1,46 @@
+appId: com.northfield.smokecurve
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "txt_fire_pit"
+- assertVisible:
+    id: "thermal_curve_canvas"
+- tapOn:
+    id: "btn_pit_temp_plus"
+- assertVisible: "255°F"
+- tapOn:
+    id: "btn_wrap_temp_minus"
+- assertVisible: "163°F"
+- scrollUntilVisible:
+    element:
+      id: "btn_weight_plus"
+    direction: DOWN
+- tapOn:
+    id: "btn_weight_plus"
+- assertVisible: "12.5 lb"
+- tapOn:
+    id: "chip_wrap_FOIL_CRUTCH"
+- scrollUntilVisible:
+    element:
+      id: "btn_log_probe"
+    direction: DOWN
+- tapOn:
+    id: "btn_log_probe"
+- assertVisible:
+    id: "dialog_probe_root"
+- tapOn:
+    id: "input_probe_temp"
+- eraseText: 5
+- inputText: "164"
+- hideKeyboard
+- tapOn:
+    id: "btn_probe_save"
+- assertVisible: "Probe checkpoint 164°F logged."
+- scrollUntilVisible:
+    element:
+      id: "btn_save_cook"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_cook"
+- takeScreenshot: "01-brisket-timeline-saved"
