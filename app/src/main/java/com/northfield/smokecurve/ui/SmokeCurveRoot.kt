@@ -121,7 +121,8 @@ private fun SmokeCurveActiveTabContent(
             onUpdatePlan = viewModel::updatePlan,
             onSelectStage = viewModel::selectCookStage,
             onToggleNotification = { wantEnable ->
-                if (wantEnable && !CookNotificationManager.hasNotificationPermission(context) &&
+                if (wantEnable &&
+                    !CookNotificationManager.hasNotificationPermission(context) &&
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 ) {
                     onRequestNotificationPermission()

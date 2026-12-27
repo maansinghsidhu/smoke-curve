@@ -522,7 +522,7 @@ fun formatTempValue(tempF: Int, useCelsius: Boolean): String {
     return if (useCelsius) {
         "${CookTimelineEngine.fahrenheitToCelsius(tempF.toDouble()).roundToInt()}°C"
     } else {
-        "${tempF}°F"
+        "$tempF°F"
     }
 }
 
@@ -530,6 +530,6 @@ private fun formatShortTemp(tempF: Int, useCelsius: Boolean): String {
     return if (useCelsius) {
         "${CookTimelineEngine.fahrenheitToCelsius(tempF.toDouble()).roundToInt()}°"
     } else {
-        "${tempF}°"
+        "$tempF°"
     }
 }
