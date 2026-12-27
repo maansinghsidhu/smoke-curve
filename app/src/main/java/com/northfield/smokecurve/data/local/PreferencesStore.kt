@@ -22,6 +22,14 @@ private val Context.smokeCurveDataStore: DataStore<Preferences> by preferencesDa
     name = "smoke_curve_prefs",
 )
 
+enum class PrefToggle {
+    CELSIUS,
+    METRIC_WEIGHT,
+    DYNAMIC_COLOR,
+    LIVE_NOTIFICATION,
+    DEBUG_PRO_PREVIEW,
+}
+
 data class AppPreferences(
     val useCelsius: Boolean = false,
     val useMetricWeight: Boolean = false,
@@ -72,38 +80,19 @@ class PreferencesStore(private val context: Context) {
         }
     }
 
-    suspend fun updateActiveCookId(cookId: String) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { prefs ->
-            prefs[Keys.ACTIVE_COOK_ID] = cookId
+    suspend fun setToggle(toggle: PrefToggle, enabled: Boolean) = withContext(Dispatchers.IO) {
+        val key = when (toggle) {
+            PrefToggle.CELSIUS -> Keys.USE_CELSIUS
+            PrefToggle.METRIC_WEIGHT -> Keys.USE_METRIC_WEIGHT
+            PrefToggle.DYNAMIC_COLOR -> Keys.USE_DYNAMIC_COLOR
+            PrefToggle.LIVE_NOTIFICATION -> Keys.LIVE_NOTIFICATION
+            PrefToggle.DEBUG_PRO_PREVIEW -> Keys.DEBUG_PRO_PREVIEW
         }
-    }
-
-    suspend fun setUseCelsius(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.USE_CELSIUS] = enabled }
-    }
-
-    suspend fun setUseMetricWeight(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.USE_METRIC_WEIGHT] = enabled }
-    }
-
-    suspend fun setUseDynamicColor(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.USE_DYNAMIC_COLOR] = enabled }
-    }
-
-    suspend fun setLiveNotification(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.LIVE_NOTIFICATION] = enabled }
-    }
-
-    suspend fun setDebugProPreview(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
+        context.smokeCurveDataStore.edit { it[key] = enabled }
     }
 
     suspend fun setLastSyncMillis(epochMillis: Long) = withContext(Dispatchers.IO) {
         context.smokeCurveDataStore.edit { it[Keys.LAST_SYNC_MILLIS] = epochMillis }
-    }
-
-    suspend fun setRubPreset(preset: String) = withContext(Dispatchers.IO) {
-        context.smokeCurveDataStore.edit { it[Keys.RUB_PRESET] = preset }
     }
 
     private fun parsePreferences(prefs: Preferences): AppPreferences {

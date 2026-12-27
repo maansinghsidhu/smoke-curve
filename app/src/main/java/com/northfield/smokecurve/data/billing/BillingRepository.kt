@@ -272,25 +272,11 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
                     foundPurchased = true
-                    if (purchase.products.any {
-                            it == ProProduct.MONTHLY.productId || it == ProProduct.YEARLY.productId
-                        }
-                    ) {
-                        foundSub = true
-                    }
-                    if (purchase.products.contains(ProProduct.LIFETIME.productId)) {
-                        foundLifetime = true
-                    }
-                    if (!purchase.isAcknowledged) {
-                        val ack = AcknowledgePurchaseParams.newBuilder()
-                            .setPurchaseToken(purchase.purchaseToken)
-                            .build()
-                        billingClient.acknowledgePurchase(ack) { }
-                    }
+                    if (isSubscriptionPurchase(purchase)) foundSub = true
+                    if (purchase.products.contains(ProProduct.LIFETIME.productId)) foundLifetime = true
+                    acknowledgeIfNeeded(purchase)
                 }
-                Purchase.PurchaseState.PENDING -> {
-                    foundPending = true
-                }
+                Purchase.PurchaseState.PENDING -> foundPending = true
             }
         }
 
@@ -311,5 +297,19 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                 )
             }
         }
+    }
+
+    private fun isSubscriptionPurchase(purchase: Purchase): Boolean {
+        return purchase.products.any {
+            it == ProProduct.MONTHLY.productId || it == ProProduct.YEARLY.productId
+        }
+    }
+
+    private fun acknowledgeIfNeeded(purchase: Purchase) {
+        if (purchase.isAcknowledged) return
+        val ack = AcknowledgePurchaseParams.newBuilder()
+            .setPurchaseToken(purchase.purchaseToken)
+            .build()
+        billingClient.acknowledgePurchase(ack) { }
     }
 }

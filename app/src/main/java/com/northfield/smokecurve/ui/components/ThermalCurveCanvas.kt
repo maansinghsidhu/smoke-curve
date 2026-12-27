@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -50,15 +51,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.northfield.smokecurve.R
 import com.northfield.smokecurve.domain.CookPlanResult
 import com.northfield.smokecurve.domain.CookTimelineEngine
 import com.northfield.smokecurve.domain.ProbeCheckpoint
-import com.northfield.smokecurve.domain.ThermalPhase
 import com.northfield.smokecurve.ui.theme.StallZoneTintDark
 import com.northfield.smokecurve.ui.theme.StallZoneTintLight
 import com.northfield.smokecurve.ui.theme.TabularTelemetryStyle
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -68,7 +71,22 @@ private enum class DragHandleTarget {
     WRAP_TEMP,
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+private data class CurvePlotBounds(
+    val padL: Float = 44f,
+    val padR: Float = 44f,
+    val padT: Float = 18f,
+    val padB: Float = 26f,
+)
+
+private data class CurvePalette(
+    val primary: Color,
+    val secondary: Color,
+    val tertiary: Color,
+    val outlineVariant: Color,
+    val onSurfaceVariant: Color,
+    val stallTint: Color,
+)
+
 @Composable
 fun ThermalCurveCard(
     plan: CookPlanResult,
@@ -78,40 +96,16 @@ fun ThermalCurveCard(
     onWrapTempChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = LocalHapticFeedback.current
-    val textMeasurer = rememberTextMeasurer()
-    val darkTheme = isSystemInDarkTheme()
-
-    val currentPlan by rememberUpdatedState(plan)
-    val latestPitCallback by rememberUpdatedState(onPitTempChange)
-    val latestWrapCallback by rememberUpdatedState(onWrapTempChange)
-    var activeHandle by remember { mutableStateOf(DragHandleTarget.NONE) }
-
-    val primary = MaterialTheme.colorScheme.primary
-    val secondary = MaterialTheme.colorScheme.secondary
-    val tertiary = MaterialTheme.colorScheme.tertiary
-    val surfaceContainer = MaterialTheme.colorScheme.surfaceContainerLow
-    val outlineVariant = MaterialTheme.colorScheme.outlineVariant
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
-    val stallTint = if (darkTheme) StallZoneTintDark else StallZoneTintLight
-
-    val canvasCd = stringResource(
-        R.string.cd_thermal_curve,
-        formatTempValue(plan.input.pitTempF, useCelsius),
-        formatTempValue(plan.input.wrapTempF, useCelsius),
-    )
-
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        color = surfaceContainer,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, outlineVariant, RoundedCornerShape(18.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp))
                 .padding(14.dp),
         ) {
             Row(
@@ -122,266 +116,338 @@ fun ThermalCurveCard(
                 Text(
                     text = stringResource(R.string.curve_card_title),
                     style = MaterialTheme.typography.titleMedium,
-                    color = onSurface,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
                     text = stringResource(R.string.curve_drag_hint),
                     style = MaterialTheme.typography.labelSmall,
-                    color = onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-
             Spacer(modifier = Modifier.height(10.dp))
+            ThermalCurvePlotBox(
+                plan = plan,
+                probeLogs = probeLogs,
+                useCelsius = useCelsius,
+                onPitTempChange = onPitTempChange,
+                onWrapTempChange = onWrapTempChange,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            ThermalCurveSteppers(
+                plan = plan,
+                useCelsius = useCelsius,
+                onPitTempChange = onPitTempChange,
+                onWrapTempChange = onWrapTempChange,
+            )
+        }
+    }
+}
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(228.dp)
-                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
-                    .border(1.dp, outlineVariant, RoundedCornerShape(12.dp))
-                    .padding(8.dp),
-            ) {
-                Canvas(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .testTag("thermal_curve_canvas")
-                        .semantics { contentDescription = canvasCd }
-                        .pointerInput(Unit) {
-                            detectDragGestures(
-                                onDragStart = { offset ->
-                                    val c = currentPlan
-                                    val w = size.width.toFloat()
-                                    val h = size.height.toFloat()
-                                    val padL = 44f
-                                    val padR = 44f
-                                    val padT = 18f
-                                    val padB = 26f
-                                    val plotW = (w - padL - padR).coerceAtLeast(1f)
-                                    val plotH = (h - padT - padB).coerceAtLeast(1f)
+@Composable
+private fun ThermalCurvePlotBox(
+    plan: CookPlanResult,
+    probeLogs: List<ProbeCheckpoint>,
+    useCelsius: Boolean,
+    onPitTempChange: (Int) -> Unit,
+    onWrapTempChange: (Int) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val textMeasurer = rememberTextMeasurer()
+    val darkTheme = isSystemInDarkTheme()
+    val currentPlan by rememberUpdatedState(plan)
+    val latestPitCallback by rememberUpdatedState(onPitTempChange)
+    val latestWrapCallback by rememberUpdatedState(onWrapTempChange)
+    var activeHandle by remember { mutableStateOf(DragHandleTarget.NONE) }
 
-                                    val pitY = pitTempToY(c.input.pitTempF, padT, plotH)
-                                    val pitX = padL + plotW * 0.86f
+    val palette = CurvePalette(
+        primary = MaterialTheme.colorScheme.primary,
+        secondary = MaterialTheme.colorScheme.secondary,
+        tertiary = MaterialTheme.colorScheme.tertiary,
+        outlineVariant = MaterialTheme.colorScheme.outlineVariant,
+        onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant,
+        stallTint = if (darkTheme) StallZoneTintDark else StallZoneTintLight,
+    )
+    val canvasCd = stringResource(
+        R.string.cd_thermal_curve,
+        formatTempValue(plan.input.pitTempF, useCelsius),
+        formatTempValue(plan.input.wrapTempF, useCelsius),
+    )
 
-                                    val totalMin = c.curvePoints.lastOrNull()?.elapsedMinutes?.coerceAtLeast(1) ?: 1
-                                    val wrapMin = c.preStallMinutes + c.stallMinutes
-                                    val wrapX = padL + (wrapMin.toFloat() / totalMin) * plotW
-                                    val wrapY = internalTempToY(c.input.wrapTempF.toFloat(), padT, plotH)
-
-                                    val dPit = abs(offset.y - pitY) + abs(offset.x - pitX) * 0.4f
-                                    val dWrap = abs(offset.y - wrapY) + abs(offset.x - wrapX) * 0.6f
-                                    activeHandle = if (dPit < dWrap && dPit < 110f) {
-                                        DragHandleTarget.PIT_TEMP
-                                    } else {
-                                        DragHandleTarget.WRAP_TEMP
-                                    }
-                                },
-                                onDragEnd = { activeHandle = DragHandleTarget.NONE },
-                                onDragCancel = { activeHandle = DragHandleTarget.NONE },
-                                onDrag = { change, _ ->
-                                    change.consume()
-                                    val h = size.height.toFloat()
-                                    val padT = 18f
-                                    val padB = 26f
-                                    val plotH = (h - padT - padB).coerceAtLeast(1f)
-                                    val normY = (1f - ((change.position.y - padT) / plotH)).coerceIn(0f, 1f)
-
-                                    when (activeHandle) {
-                                        DragHandleTarget.PIT_TEMP -> {
-                                            val rawPit = (200f + normY * 125f).roundToInt()
-                                            val snapped = ((rawPit + 2) / 5) * 5
-                                            val clamped = snapped.coerceIn(225, 300)
-                                            if (clamped != currentPlan.input.pitTempF) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                latestPitCallback(clamped)
-                                            }
-                                        }
-                                        DragHandleTarget.WRAP_TEMP -> {
-                                            val rawWrap = (40f + normY * 180f).roundToInt()
-                                            val snapped = ((rawWrap + 1) / 2) * 2
-                                            val clamped = snapped.coerceIn(150, 180)
-                                            if (clamped != currentPlan.input.wrapTempF) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                latestWrapCallback(clamped)
-                                            }
-                                        }
-                                        DragHandleTarget.NONE -> Unit
-                                    }
-                                },
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(228.dp)
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
+            .border(1.dp, palette.outlineVariant, RoundedCornerShape(12.dp))
+            .padding(8.dp),
+    ) {
+        Canvas(
+            modifier = Modifier
+                .matchParentSize()
+                .testTag("thermal_curve_canvas")
+                .semantics { contentDescription = canvasCd }
+                .pointerInput(Unit) {
+                    detectDragGestures(
+                        onDragStart = { offset ->
+                            activeHandle = pickClosestHandle(
+                                offset = offset,
+                                plan = currentPlan,
+                                width = size.width.toFloat(),
+                                height = size.height.toFloat(),
                             )
                         },
-                ) {
-                    val padL = 44f
-                    val padR = 44f
-                    val padT = 18f
-                    val padB = 26f
-                    val plotW = (size.width - padL - padR).coerceAtLeast(1f)
-                    val plotH = (size.height - padT - padB).coerceAtLeast(1f)
-
-                    // Evaporative stall plateau band (150F - 175F)
-                    val stallTopY = internalTempToY(175f, padT, plotH)
-                    val stallBottomY = internalTempToY(150f, padT, plotH)
-                    drawRect(
-                        color = stallTint,
-                        topLeft = Offset(padL, stallTopY),
-                        size = Size(plotW, (stallBottomY - stallTopY).coerceAtLeast(2f)),
+                        onDragEnd = { activeHandle = DragHandleTarget.NONE },
+                        onDragCancel = { activeHandle = DragHandleTarget.NONE },
+                        onDrag = { change, _ ->
+                            change.consume()
+                            applyDragAdjustment(
+                                posY = change.position.y,
+                                height = size.height.toFloat(),
+                                activeHandle = activeHandle,
+                                currentPlan = currentPlan,
+                                onTick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                },
+                                onPit = latestPitCallback,
+                                onWrap = latestWrapCallback,
+                            )
+                        },
                     )
+                },
+        ) {
+            val bounds = CurvePlotBounds()
+            val plotW = (size.width - bounds.padL - bounds.padR).coerceAtLeast(1f)
+            val plotH = (size.height - bounds.padT - bounds.padB).coerceAtLeast(1f)
+            drawThermalGrid(bounds, plotW, plotH, plan, useCelsius, palette, textMeasurer)
+            drawThermalPathAndLogs(bounds, plotW, plotH, plan, probeLogs, palette)
+            drawThermalHandles(bounds, plotW, plotH, plan, activeHandle, palette, textMeasurer)
+        }
+    }
+}
 
-                    // Grid lines
-                    listOf(50, 100, 150, 200).forEach { tempF ->
-                        val gy = internalTempToY(tempF.toFloat(), padT, plotH)
-                        drawLine(
-                            color = outlineVariant,
-                            start = Offset(padL, gy),
-                            end = Offset(padL + plotW, gy),
-                            strokeWidth = 1f,
-                        )
-                        drawAxisLabel(
-                            measurer = textMeasurer,
-                            text = formatShortTemp(tempF, useCelsius),
-                            x = 2f,
-                            y = gy - 14f,
-                            color = onSurfaceVariant,
-                        )
-                    }
+private fun pickClosestHandle(
+    offset: Offset,
+    plan: CookPlanResult,
+    width: Float,
+    height: Float,
+): DragHandleTarget {
+    val bounds = CurvePlotBounds()
+    val plotW = (width - bounds.padL - bounds.padR).coerceAtLeast(1f)
+    val plotH = (height - bounds.padT - bounds.padB).coerceAtLeast(1f)
+    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
+    val pitX = bounds.padL + plotW * 0.86f
+    val totalMin = plan.curvePoints.lastOrNull()?.elapsedMinutes?.coerceAtLeast(1) ?: 1
+    val wrapMin = plan.preStallMinutes + plan.stallMinutes
+    val wrapX = bounds.padL + (wrapMin.toFloat() / totalMin) * plotW
+    val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), bounds.padT, plotH)
+    val dPit = abs(offset.y - pitY) + abs(offset.x - pitX) * 0.4f
+    val dWrap = abs(offset.y - wrapY) + abs(offset.x - wrapX) * 0.6f
+    return if (dPit < dWrap && dPit < 110f) DragHandleTarget.PIT_TEMP else DragHandleTarget.WRAP_TEMP
+}
 
-                    // Pit target horizontal dashed line
-                    val pitY = pitTempToY(plan.input.pitTempF, padT, plotH)
-                    drawLine(
-                        color = secondary,
-                        start = Offset(padL, pitY),
-                        end = Offset(padL + plotW, pitY),
-                        strokeWidth = 3f,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 8f), 0f),
-                    )
-                    drawAxisLabel(
-                        measurer = textMeasurer,
-                        text = formatShortTemp(plan.input.pitTempF, useCelsius),
-                        x = padL + plotW + 6f,
-                        y = pitY - 14f,
-                        color = secondary,
-                    )
-
-                    // Thermal internal curve path
-                    val points = plan.curvePoints
-                    if (points.size >= 2) {
-                        val totalMin = points.last().elapsedMinutes.coerceAtLeast(1).toFloat()
-                        val curvePath = Path()
-                        val fillPath = Path()
-
-                        points.forEachIndexed { idx, pt ->
-                            val x = padL + (pt.elapsedMinutes / totalMin) * plotW
-                            val y = internalTempToY(pt.internalTempF.toFloat(), padT, plotH)
-                            if (idx == 0) {
-                                curvePath.moveTo(x, y)
-                                fillPath.moveTo(x, padT + plotH)
-                                fillPath.lineTo(x, y)
-                            } else {
-                                curvePath.lineTo(x, y)
-                                fillPath.lineTo(x, y)
-                            }
-                            if (idx == points.lastIndex) {
-                                fillPath.lineTo(x, padT + plotH)
-                                fillPath.close()
-                            }
-                        }
-
-                        drawPath(
-                            path = fillPath,
-                            brush = Brush.verticalGradient(
-                                colors = listOf(primary.copy(alpha = 0.22f), Color.Transparent),
-                                startY = padT,
-                                endY = padT + plotH,
-                            ),
-                        )
-
-                        drawPath(
-                            path = curvePath,
-                            color = primary,
-                            style = Stroke(width = 5f, cap = StrokeCap.Round),
-                        )
-
-                        // Manual probe log dots
-                        probeLogs.forEach { log ->
-                            val px = padL + (log.elapsedMinutes.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
-                            val py = internalTempToY(log.internalTempF.toFloat(), padT, plotH)
-                            drawCircle(color = tertiary, radius = 8f, center = Offset(px, py))
-                            drawCircle(color = Color.White, radius = 3.5f, center = Offset(px, py))
-                        }
-
-                        // Wrap handle node
-                        val wrapMin = plan.preStallMinutes + plan.stallMinutes
-                        val wrapX = padL + (wrapMin.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
-                        val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), padT, plotH)
-                        drawCircle(
-                            color = primary.copy(alpha = 0.24f),
-                            radius = if (activeHandle == DragHandleTarget.WRAP_TEMP) 22f else 17f,
-                            center = Offset(wrapX, wrapY),
-                        )
-                        drawCircle(color = primary, radius = 10f, center = Offset(wrapX, wrapY))
-                        drawCircle(color = Color.White, radius = 4f, center = Offset(wrapX, wrapY))
-                    }
-
-                    // Pit handle node
-                    val pitHandleX = padL + plotW * 0.86f
-                    drawCircle(
-                        color = secondary.copy(alpha = 0.24f),
-                        radius = if (activeHandle == DragHandleTarget.PIT_TEMP) 22f else 17f,
-                        center = Offset(pitHandleX, pitY),
-                    )
-                    drawCircle(color = secondary, radius = 10f, center = Offset(pitHandleX, pitY))
-                    drawCircle(color = Color.White, radius = 4f, center = Offset(pitHandleX, pitY))
-
-                    // Phase legend at bottom
-                    val totalHrs = (plan.totalCookMinutes + plan.restMinutes) / 60f
-                    drawAxisLabel(
-                        measurer = textMeasurer,
-                        text = "0h",
-                        x = padL,
-                        y = padT + plotH + 4f,
-                        color = onSurfaceVariant,
-                    )
-                    drawAxisLabel(
-                        measurer = textMeasurer,
-                        text = String.format("%.1fh", totalHrs),
-                        x = padL + plotW - 36f,
-                        y = padT + plotH + 4f,
-                        color = onSurfaceVariant,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Accessible tactile steppers synchronized with canvas handles
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                InstrumentStepperChip(
-                    label = stringResource(R.string.label_pit_temp),
-                    valueText = formatTempValue(plan.input.pitTempF, useCelsius),
-                    accentColor = secondary,
-                    minusTag = "btn_pit_temp_minus",
-                    plusTag = "btn_pit_temp_plus",
-                    valueTag = "txt_pit_temp_value",
-                    onMinus = { onPitTempChange((plan.input.pitTempF - 5).coerceIn(225, 300)) },
-                    onPlus = { onPitTempChange((plan.input.pitTempF + 5).coerceIn(225, 300)) },
-                    modifier = Modifier.weight(1f, fill = true),
-                )
-                InstrumentStepperChip(
-                    label = stringResource(R.string.label_wrap_temp),
-                    valueText = formatTempValue(plan.input.wrapTempF, useCelsius),
-                    accentColor = primary,
-                    minusTag = "btn_wrap_temp_minus",
-                    plusTag = "btn_wrap_temp_plus",
-                    valueTag = "txt_wrap_temp_value",
-                    onMinus = { onWrapTempChange((plan.input.wrapTempF - 2).coerceIn(150, 180)) },
-                    onPlus = { onWrapTempChange((plan.input.wrapTempF + 2).coerceIn(150, 180)) },
-                    modifier = Modifier.weight(1f, fill = true),
-                )
+private fun applyDragAdjustment(
+    posY: Float,
+    height: Float,
+    activeHandle: DragHandleTarget,
+    currentPlan: CookPlanResult,
+    onTick: () -> Unit,
+    onPit: (Int) -> Unit,
+    onWrap: (Int) -> Unit,
+) {
+    val bounds = CurvePlotBounds()
+    val plotH = (height - bounds.padT - bounds.padB).coerceAtLeast(1f)
+    val normY = (1f - ((posY - bounds.padT) / plotH)).coerceIn(0f, 1f)
+    when (activeHandle) {
+        DragHandleTarget.PIT_TEMP -> {
+            val snapped = (((200f + normY * 125f).roundToInt() + 2) / 5) * 5
+            val clamped = snapped.coerceIn(225, 300)
+            if (clamped != currentPlan.input.pitTempF) {
+                onTick()
+                onPit(clamped)
             }
         }
+        DragHandleTarget.WRAP_TEMP -> {
+            val snapped = (((40f + normY * 180f).roundToInt() + 1) / 2) * 2
+            val clamped = snapped.coerceIn(150, 180)
+            if (clamped != currentPlan.input.wrapTempF) {
+                onTick()
+                onWrap(clamped)
+            }
+        }
+        DragHandleTarget.NONE -> Unit
+    }
+}
+
+private fun DrawScope.drawThermalGrid(
+    bounds: CurvePlotBounds,
+    plotW: Float,
+    plotH: Float,
+    plan: CookPlanResult,
+    useCelsius: Boolean,
+    palette: CurvePalette,
+    measurer: TextMeasurer,
+) {
+    val stallTopY = internalTempToY(175f, bounds.padT, plotH)
+    val stallBottomY = internalTempToY(150f, bounds.padT, plotH)
+    drawRect(
+        color = palette.stallTint,
+        topLeft = Offset(bounds.padL, stallTopY),
+        size = Size(plotW, (stallBottomY - stallTopY).coerceAtLeast(2f)),
+    )
+    listOf(50, 100, 150, 200).forEach { tempF ->
+        val gy = internalTempToY(tempF.toFloat(), bounds.padT, plotH)
+        drawLine(
+            color = palette.outlineVariant,
+            start = Offset(bounds.padL, gy),
+            end = Offset(bounds.padL + plotW, gy),
+            strokeWidth = 1f,
+        )
+        drawAxisLabel(measurer, formatShortTemp(tempF, useCelsius), 2f, gy - 14f, palette.onSurfaceVariant)
+    }
+    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
+    drawLine(
+        color = palette.secondary,
+        start = Offset(bounds.padL, pitY),
+        end = Offset(bounds.padL + plotW, pitY),
+        strokeWidth = 3f,
+        pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 8f), 0f),
+    )
+    drawAxisLabel(
+        measurer,
+        formatShortTemp(plan.input.pitTempF, useCelsius),
+        bounds.padL + plotW + 6f,
+        pitY - 14f,
+        palette.secondary,
+    )
+}
+
+private fun DrawScope.drawThermalPathAndLogs(
+    bounds: CurvePlotBounds,
+    plotW: Float,
+    plotH: Float,
+    plan: CookPlanResult,
+    probeLogs: List<ProbeCheckpoint>,
+    palette: CurvePalette,
+) {
+    val points = plan.curvePoints
+    if (points.size < 2) return
+    val totalMin = points.last().elapsedMinutes.coerceAtLeast(1).toFloat()
+    val curvePath = Path()
+    val fillPath = Path()
+
+    points.forEachIndexed { idx, pt ->
+        val x = bounds.padL + (pt.elapsedMinutes / totalMin) * plotW
+        val y = internalTempToY(pt.internalTempF.toFloat(), bounds.padT, plotH)
+        if (idx == 0) {
+            curvePath.moveTo(x, y)
+            fillPath.moveTo(x, bounds.padT + plotH)
+            fillPath.lineTo(x, y)
+        } else {
+            curvePath.lineTo(x, y)
+            fillPath.lineTo(x, y)
+        }
+        if (idx == points.lastIndex) {
+            fillPath.lineTo(x, bounds.padT + plotH)
+            fillPath.close()
+        }
+    }
+
+    drawPath(
+        path = fillPath,
+        brush = Brush.verticalGradient(
+            colors = listOf(palette.primary.copy(alpha = 0.22f), Color.Transparent),
+            startY = bounds.padT,
+            endY = bounds.padT + plotH,
+        ),
+    )
+    drawPath(
+        path = curvePath,
+        color = palette.primary,
+        style = Stroke(width = 5f, cap = StrokeCap.Round),
+    )
+
+    probeLogs.forEach { log ->
+        val px = bounds.padL + (log.elapsedMinutes.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
+        val py = internalTempToY(log.internalTempF.toFloat(), bounds.padT, plotH)
+        drawCircle(color = palette.tertiary, radius = 8f, center = Offset(px, py))
+        drawCircle(color = Color.White, radius = 3.5f, center = Offset(px, py))
+    }
+}
+
+private fun DrawScope.drawThermalHandles(
+    bounds: CurvePlotBounds,
+    plotW: Float,
+    plotH: Float,
+    plan: CookPlanResult,
+    activeHandle: DragHandleTarget,
+    palette: CurvePalette,
+    measurer: TextMeasurer,
+) {
+    val points = plan.curvePoints
+    if (points.size >= 2) {
+        val totalMin = points.last().elapsedMinutes.coerceAtLeast(1).toFloat()
+        val wrapMin = plan.preStallMinutes + plan.stallMinutes
+        val wrapX = bounds.padL + (wrapMin.toFloat() / totalMin).coerceIn(0f, 1f) * plotW
+        val wrapY = internalTempToY(plan.input.wrapTempF.toFloat(), bounds.padT, plotH)
+        val wrapHalo = if (activeHandle == DragHandleTarget.WRAP_TEMP) 22f else 17f
+        drawCircle(color = palette.primary.copy(alpha = 0.24f), radius = wrapHalo, center = Offset(wrapX, wrapY))
+        drawCircle(color = palette.primary, radius = 10f, center = Offset(wrapX, wrapY))
+        drawCircle(color = Color.White, radius = 4f, center = Offset(wrapX, wrapY))
+    }
+
+    val pitY = pitTempToY(plan.input.pitTempF, bounds.padT, plotH)
+    val pitHandleX = bounds.padL + plotW * 0.86f
+    val pitHalo = if (activeHandle == DragHandleTarget.PIT_TEMP) 22f else 17f
+    drawCircle(color = palette.secondary.copy(alpha = 0.24f), radius = pitHalo, center = Offset(pitHandleX, pitY))
+    drawCircle(color = palette.secondary, radius = 10f, center = Offset(pitHandleX, pitY))
+    drawCircle(color = Color.White, radius = 4f, center = Offset(pitHandleX, pitY))
+
+    val totalHrs = (plan.totalCookMinutes + plan.restMinutes) / 60f
+    drawAxisLabel(measurer, "0h", bounds.padL, bounds.padT + plotH + 4f, palette.onSurfaceVariant)
+    drawAxisLabel(
+        measurer,
+        String.format(Locale.US, "%.1fh", totalHrs),
+        bounds.padL + plotW - 36f,
+        bounds.padT + plotH + 4f,
+        palette.onSurfaceVariant,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ThermalCurveSteppers(
+    plan: CookPlanResult,
+    useCelsius: Boolean,
+    onPitTempChange: (Int) -> Unit,
+    onWrapTempChange: (Int) -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        InstrumentStepperChip(
+            label = stringResource(R.string.label_pit_temp),
+            valueText = formatTempValue(plan.input.pitTempF, useCelsius),
+            accentColor = MaterialTheme.colorScheme.secondary,
+            minusTag = "btn_pit_temp_minus",
+            plusTag = "btn_pit_temp_plus",
+            valueTag = "txt_pit_temp_value",
+            onMinus = { onPitTempChange((plan.input.pitTempF - 5).coerceIn(225, 300)) },
+            onPlus = { onPitTempChange((plan.input.pitTempF + 5).coerceIn(225, 300)) },
+            modifier = Modifier.weight(1f, fill = true),
+        )
+        InstrumentStepperChip(
+            label = stringResource(R.string.label_wrap_temp),
+            valueText = formatTempValue(plan.input.wrapTempF, useCelsius),
+            accentColor = MaterialTheme.colorScheme.primary,
+            minusTag = "btn_wrap_temp_minus",
+            plusTag = "btn_wrap_temp_plus",
+            valueTag = "txt_wrap_temp_value",
+            onMinus = { onWrapTempChange((plan.input.wrapTempF - 2).coerceIn(150, 180)) },
+            onPlus = { onWrapTempChange((plan.input.wrapTempF + 2).coerceIn(150, 180)) },
+            modifier = Modifier.weight(1f, fill = true),
+        )
     }
 }
 
@@ -409,14 +475,8 @@ private fun InstrumentStepperChip(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            FilledTonalIconButton(
-                onClick = onMinus,
-                modifier = Modifier.testTag(minusTag),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Remove,
-                    contentDescription = stringResource(R.string.cd_decrease, label),
-                )
+            FilledTonalIconButton(onClick = onMinus, modifier = Modifier.testTag(minusTag)) {
+                Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.cd_decrease, label))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
@@ -426,21 +486,13 @@ private fun InstrumentStepperChip(
                 )
                 Text(
                     text = valueText,
-                    style = TabularTelemetryStyle.copy(
-                        fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                    ),
+                    style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
                     color = accentColor,
                     modifier = Modifier.testTag(valueTag),
                 )
             }
-            FilledTonalIconButton(
-                onClick = onPlus,
-                modifier = Modifier.testTag(plusTag),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.cd_increase, label),
-                )
+            FilledTonalIconButton(onClick = onPlus, modifier = Modifier.testTag(plusTag)) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_increase, label))
             }
         }
     }
@@ -456,7 +508,7 @@ private fun pitTempToY(pitTempF: Int, padT: Float, plotH: Float): Float {
     return padT + (1f - norm) * plotH
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAxisLabel(
+private fun DrawScope.drawAxisLabel(
     measurer: TextMeasurer,
     text: String,
     x: Float,
@@ -465,9 +517,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAxisLabel(
 ) {
     val measured = measurer.measure(
         text = text,
-        style = TabularTelemetryStyle.copy(
-            fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp),
-        ),
+        style = TabularTelemetryStyle.copy(fontSize = TextUnit(10f, TextUnitType.Sp)),
     )
     drawText(
         textLayoutResult = measured,
@@ -478,8 +528,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAxisLabel(
 
 fun formatTempValue(tempF: Int, useCelsius: Boolean): String {
     return if (useCelsius) {
-        val c = CookTimelineEngine.fahrenheitToCelsius(tempF.toDouble()).roundToInt()
-        "${c}°C"
+        "${CookTimelineEngine.fahrenheitToCelsius(tempF.toDouble()).roundToInt()}°C"
     } else {
         "${tempF}°F"
     }
@@ -492,6 +541,3 @@ private fun formatShortTemp(tempF: Int, useCelsius: Boolean): String {
         "${tempF}°"
     }
 }
-
-@Suppress("unused")
-private fun phaseLabel(phase: ThermalPhase): String = phase.name

@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.smokecurve.R
+import com.northfield.smokecurve.domain.CureInput
 import com.northfield.smokecurve.domain.CurePowderType
 import com.northfield.smokecurve.domain.CureResult
 import com.northfield.smokecurve.ui.theme.SafetyGreen
@@ -51,26 +52,11 @@ import java.util.Locale
 @Composable
 fun CureLabScreen(
     cureResult: CureResult,
-    onUpdateInputs: (
-        weightGrams: Double?,
-        saltPercent: Double?,
-        sugarPercent: Double?,
-        targetPpm: Int?,
-        cureType: CurePowderType?,
-        thicknessMm: Int?,
-    ) -> Unit,
+    onUpdateInput: (CureInput) -> Unit,
     onSaveBatch: (String) -> Unit,
     onShareCureCsv: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var weightText by remember(cureResult.input.meatWeightGrams) {
-        mutableStateOf(cureResult.input.meatWeightGrams.toInt().toString())
-    }
-    var saltText by remember { mutableStateOf(cureResult.input.saltPercent.toString()) }
-    var sugarText by remember { mutableStateOf(cureResult.input.sugarPercent.toString()) }
-    var ppmText by remember { mutableStateOf(cureResult.input.targetNitritePpm.toString()) }
-    var thicknessText by remember { mutableStateOf(cureResult.input.cutThicknessMm.toString()) }
-
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -78,133 +64,118 @@ fun CureLabScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            text = stringResource(R.string.cure_title),
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        Text(text = stringResource(R.string.cure_title), style = MaterialTheme.typography.headlineSmall)
         Text(
             text = stringResource(R.string.cure_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = cureResult.input.cureType == CurePowderType.PRAGUE_NO_1,
-                onClick = { onUpdateInputs(null, null, null, null, CurePowderType.PRAGUE_NO_1, null) },
+                onClick = { onUpdateInput(cureResult.input.copy(cureType = CurePowderType.PRAGUE_NO_1)) },
                 label = { Text(stringResource(R.string.cure_type_1)) },
                 modifier = Modifier.testTag("chip_cure_1"),
             )
             FilterChip(
                 selected = cureResult.input.cureType == CurePowderType.PRAGUE_NO_2,
-                onClick = { onUpdateInputs(null, null, null, null, CurePowderType.PRAGUE_NO_2, null) },
+                onClick = { onUpdateInput(cureResult.input.copy(cureType = CurePowderType.PRAGUE_NO_2)) },
                 label = { Text(stringResource(R.string.cure_type_2)) },
                 modifier = Modifier.testTag("chip_cure_2"),
             )
         }
-
         CureReadoutCard(cureResult = cureResult)
-
-        OutlinedTextField(
-            value = weightText,
-            onValueChange = { raw ->
-                weightText = raw
-                raw.toDoubleOrNull()?.let { onUpdateInputs(it, null, null, null, null, null) }
-            },
-            label = { Text(stringResource(R.string.cure_label_weight)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("input_cure_weight"),
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            OutlinedTextField(
-                value = saltText,
-                onValueChange = { raw ->
-                    saltText = raw
-                    raw.toDoubleOrNull()?.let { onUpdateInputs(null, it, null, null, null, null) }
-                },
-                label = { Text(stringResource(R.string.cure_label_salt)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_cure_salt"),
-            )
-            OutlinedTextField(
-                value = sugarText,
-                onValueChange = { raw ->
-                    sugarText = raw
-                    raw.toDoubleOrNull()?.let { onUpdateInputs(null, null, it, null, null, null) }
-                },
-                label = { Text(stringResource(R.string.cure_label_sugar)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_cure_sugar"),
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            OutlinedTextField(
-                value = ppmText,
-                onValueChange = { raw ->
-                    ppmText = raw
-                    raw.toIntOrNull()?.let { onUpdateInputs(null, null, null, it, null, null) }
-                },
-                label = { Text(stringResource(R.string.cure_label_ppm)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_cure_ppm"),
-            )
-            OutlinedTextField(
-                value = thicknessText,
-                onValueChange = { raw ->
-                    thicknessText = raw
-                    raw.toIntOrNull()?.let { onUpdateInputs(null, null, null, null, null, it) }
-                },
-                label = { Text(stringResource(R.string.cure_label_thickness)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_cure_thickness"),
-            )
-        }
-
+        CureParameterFields(input = cureResult.input, onUpdateInput = onUpdateInput)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Button(
-                onClick = { onSaveBatch("") },
-                modifier = Modifier.testTag("btn_save_cure_batch"),
-            ) {
+            Button(onClick = { onSaveBatch("") }, modifier = Modifier.testTag("btn_save_cure_batch")) {
                 Icon(Icons.Default.BookmarkAdd, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.cure_btn_save))
             }
-            OutlinedButton(
-                onClick = onShareCureCsv,
-                modifier = Modifier.testTag("btn_share_cure_csv"),
-            ) {
+            OutlinedButton(onClick = onShareCureCsv, modifier = Modifier.testTag("btn_share_cure_csv")) {
                 Icon(Icons.Default.Share, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.cure_btn_csv))
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun CureParameterFields(
+    input: CureInput,
+    onUpdateInput: (CureInput) -> Unit,
+) {
+    var weightText by remember(input.meatWeightGrams) {
+        mutableStateOf(input.meatWeightGrams.toInt().toString())
+    }
+    var saltText by remember { mutableStateOf(input.saltPercent.toString()) }
+    var sugarText by remember { mutableStateOf(input.sugarPercent.toString()) }
+    var ppmText by remember { mutableStateOf(input.targetNitritePpm.toString()) }
+    var thicknessText by remember { mutableStateOf(input.cutThicknessMm.toString()) }
+
+    OutlinedTextField(
+        value = weightText,
+        onValueChange = { raw ->
+            weightText = raw
+            raw.toDoubleOrNull()?.let { onUpdateInput(input.copy(meatWeightGrams = it)) }
+        },
+        label = { Text(stringResource(R.string.cure_label_weight)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_cure_weight"),
+    )
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = saltText,
+            onValueChange = { raw ->
+                saltText = raw
+                raw.toDoubleOrNull()?.let { onUpdateInput(input.copy(saltPercent = it)) }
+            },
+            label = { Text(stringResource(R.string.cure_label_salt)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_cure_salt"),
+        )
+        OutlinedTextField(
+            value = sugarText,
+            onValueChange = { raw ->
+                sugarText = raw
+                raw.toDoubleOrNull()?.let { onUpdateInput(input.copy(sugarPercent = it)) }
+            },
+            label = { Text(stringResource(R.string.cure_label_sugar)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_cure_sugar"),
+        )
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = ppmText,
+            onValueChange = { raw ->
+                ppmText = raw
+                raw.toIntOrNull()?.let { onUpdateInput(input.copy(targetNitritePpm = it)) }
+            },
+            label = { Text(stringResource(R.string.cure_label_ppm)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_cure_ppm"),
+        )
+        OutlinedTextField(
+            value = thicknessText,
+            onValueChange = { raw ->
+                thicknessText = raw
+                raw.toIntOrNull()?.let { onUpdateInput(input.copy(cutThicknessMm = it)) }
+            },
+            label = { Text(stringResource(R.string.cure_label_thickness)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_cure_thickness"),
+        )
     }
 }
 
@@ -223,15 +194,10 @@ private fun CureReadoutCard(cureResult: CureResult) {
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 MetricReadout(
                     label = stringResource(R.string.cure_result_powder),
                     value = String.format(Locale.US, "%.2f g", cureResult.cureGrams),
@@ -253,7 +219,6 @@ private fun CureReadoutCard(cureResult: CureResult) {
                     valueTag = "txt_cure_days",
                 )
             }
-
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = if (cureResult.exceedsUsdaLimit) {
@@ -290,9 +255,7 @@ private fun MetricReadout(label: String, value: String, valueTag: String) {
         )
         Text(
             text = value,
-            style = TabularTelemetryStyle.copy(
-                fontSize = MaterialTheme.typography.titleMedium.fontSize,
-            ),
+            style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.testTag(valueTag),
         )

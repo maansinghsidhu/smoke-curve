@@ -53,6 +53,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.smokecurve.R
 import com.northfield.smokecurve.domain.CookMilestone
+import com.northfield.smokecurve.domain.CookPlanInput
 import com.northfield.smokecurve.domain.CookPlanResult
 import com.northfield.smokecurve.domain.CookStage
 import com.northfield.smokecurve.domain.CookTimelineEngine
@@ -75,13 +76,7 @@ fun TimelineWorkbenchScreen(
     useCelsius: Boolean,
     useMetricWeight: Boolean,
     liveNotificationEnabled: Boolean,
-    onSelectCut: (MeatCut) -> Unit,
-    onAdjustWeight: (Double) -> Unit,
-    onSetPitTemp: (Int) -> Unit,
-    onSetWrapTemp: (Int) -> Unit,
-    onSelectWrapMethod: (WrapMethod) -> Unit,
-    onSelectPitType: (PitType) -> Unit,
-    onShiftServeMinutes: (Int) -> Unit,
+    onUpdatePlan: (CookPlanInput) -> Unit,
     onSelectStage: (CookStage) -> Unit,
     onToggleNotification: (Boolean) -> Unit,
     onOpenProbeDialog: () -> Unit,
@@ -101,20 +96,14 @@ fun TimelineWorkbenchScreen(
             plan = plan,
             probeLogs = probeLogs,
             useCelsius = useCelsius,
-            onPitTempChange = onSetPitTemp,
-            onWrapTempChange = onSetWrapTemp,
+            onPitTempChange = { onUpdatePlan(plan.input.copy(pitTempF = it)) },
+            onWrapTempChange = { onUpdatePlan(plan.input.copy(wrapTempF = it)) },
         )
-
         CutAndPitSetupCard(
             plan = plan,
             useMetricWeight = useMetricWeight,
-            onSelectCut = onSelectCut,
-            onAdjustWeight = onAdjustWeight,
-            onSelectWrapMethod = onSelectWrapMethod,
-            onSelectPitType = onSelectPitType,
-            onShiftServeMinutes = onShiftServeMinutes,
+            onUpdatePlan = onUpdatePlan,
         )
-
         TimelineActionBar(
             liveNotificationEnabled = liveNotificationEnabled,
             onToggleNotification = onToggleNotification,
@@ -123,13 +112,7 @@ fun TimelineWorkbenchScreen(
             onExportCsv = onExportCsv,
             onExportPdf = onExportPdf,
         )
-
-        Text(
-            text = stringResource(R.string.section_milestones),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-
+        Text(text = stringResource(R.string.section_milestones), style = MaterialTheme.typography.titleLarge)
         plan.milestones.forEach { milestone ->
             MilestoneCard(
                 milestone = milestone,
@@ -138,30 +121,16 @@ fun TimelineWorkbenchScreen(
                 onClick = { onSelectStage(milestone.stage) },
             )
         }
-
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CutAndPitSetupCard(
     plan: CookPlanResult,
     useMetricWeight: Boolean,
-    onSelectCut: (MeatCut) -> Unit,
-    onAdjustWeight: (Double) -> Unit,
-    onSelectWrapMethod: (WrapMethod) -> Unit,
-    onSelectPitType: (PitType) -> Unit,
-    onShiftServeMinutes: (Int) -> Unit,
+    onUpdatePlan: (CookPlanInput) -> Unit,
 ) {
-    val timeFmt = SimpleDateFormat("EEE HH:mm", Locale.getDefault())
-    val serveLabel = timeFmt.format(Date(plan.serveMillis))
-    val weightText = if (useMetricWeight) {
-        String.format(Locale.US, "%.1f kg", CookTimelineEngine.lbsToKg(plan.input.weightLbs))
-    } else {
-        String.format(Locale.US, "%.1f lb", plan.input.weightLbs)
-    }
-
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -170,133 +139,162 @@ private fun CutAndPitSetupCard(
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp)),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.section_cut_pit_setup),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.section_cut_pit_setup), style = MaterialTheme.typography.titleMedium)
+            CutChipsAndWeightSection(plan = plan, useMetricWeight = useMetricWeight, onUpdatePlan = onUpdatePlan)
+            WrapAndPitSection(plan = plan, onUpdatePlan = onUpdatePlan)
+            ServeTargetRow(plan = plan, onUpdatePlan = onUpdatePlan)
+        }
+    }
+}
 
-            Text(
-                text = stringResource(R.string.label_cut),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                MeatCut.entries.forEach { cut ->
-                    FilterChip(
-                        selected = plan.input.cut == cut,
-                        onClick = { onSelectCut(cut) },
-                        label = { Text(cutDisplayName(cut)) },
-                        modifier = Modifier.testTag("chip_cut_${cut.name}"),
-                    )
-                }
-            }
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CutChipsAndWeightSection(
+    plan: CookPlanResult,
+    useMetricWeight: Boolean,
+    onUpdatePlan: (CookPlanInput) -> Unit,
+) {
+    val weightText = if (useMetricWeight) {
+        String.format(Locale.US, "%.1f kg", CookTimelineEngine.lbsToKg(plan.input.weightLbs))
+    } else {
+        String.format(Locale.US, "%.1f lb", plan.input.weightLbs)
+    }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.label_weight),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalIconButton(
-                        onClick = { onAdjustWeight(-0.5) },
-                        modifier = Modifier.testTag("btn_weight_minus"),
-                    ) {
-                        Icon(Icons.Default.Remove, contentDescription = null)
-                    }
-                    Text(
-                        text = weightText,
-                        style = TabularTelemetryStyle.copy(
-                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                        ),
-                        modifier = Modifier
-                            .padding(horizontal = 10.dp)
-                            .testTag("txt_weight_value"),
-                    )
-                    FilledTonalIconButton(
-                        onClick = { onAdjustWeight(0.5) },
-                        modifier = Modifier.testTag("btn_weight_plus"),
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = null)
-                    }
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_wrap_method),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WrapMethod.entries.forEach { wrap ->
-                    FilterChip(
-                        selected = plan.input.wrapMethod == wrap,
-                        onClick = { onSelectWrapMethod(wrap) },
-                        label = { Text(wrapDisplayName(wrap)) },
-                        modifier = Modifier.testTag("chip_wrap_${wrap.name}"),
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_pit_type),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PitType.entries.forEach { pit ->
-                    FilterChip(
-                        selected = plan.input.pitType == pit,
-                        onClick = { onSelectPitType(pit) },
-                        label = { Text(pitDisplayName(pit)) },
-                        modifier = Modifier.testTag("chip_pit_${pit.name}"),
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.label_serve_target),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = serveLabel,
-                        style = TabularTelemetryStyle.copy(
-                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
+    Text(
+        text = stringResource(R.string.label_cut),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MeatCut.entries.forEach { cut ->
+            FilterChip(
+                selected = plan.input.cut == cut,
+                onClick = {
+                    onUpdatePlan(
+                        plan.input.copy(
+                            cut = cut,
+                            weightLbs = cut.defaultWeightLbs,
+                            restMinutes = cut.defaultRestMinutes,
                         ),
                     )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = { onShiftServeMinutes(-30) },
-                        modifier = Modifier.testTag("btn_serve_minus"),
-                    ) {
-                        Text(stringResource(R.string.btn_shift_serve_minus))
-                    }
-                    OutlinedButton(
-                        onClick = { onShiftServeMinutes(30) },
-                        modifier = Modifier.testTag("btn_serve_plus"),
-                    ) {
-                        Text(stringResource(R.string.btn_shift_serve_plus))
-                    }
-                }
+                },
+                label = { Text(cutDisplayName(cut)) },
+                modifier = Modifier.testTag("chip_cut_${cut.name}"),
+            )
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = stringResource(R.string.label_weight), style = MaterialTheme.typography.bodyMedium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FilledTonalIconButton(
+                onClick = {
+                    onUpdatePlan(plan.input.copy(weightLbs = (plan.input.weightLbs - 0.5).coerceIn(1.5, 24.0)))
+                },
+                modifier = Modifier.testTag("btn_weight_minus"),
+            ) {
+                Icon(Icons.Default.Remove, contentDescription = null)
+            }
+            Text(
+                text = weightText,
+                style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+                modifier = Modifier.padding(horizontal = 10.dp).testTag("txt_weight_value"),
+            )
+            FilledTonalIconButton(
+                onClick = {
+                    onUpdatePlan(plan.input.copy(weightLbs = (plan.input.weightLbs + 0.5).coerceIn(1.5, 24.0)))
+                },
+                modifier = Modifier.testTag("btn_weight_plus"),
+            ) {
+                Icon(Icons.Default.Add, contentDescription = null)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WrapAndPitSection(
+    plan: CookPlanResult,
+    onUpdatePlan: (CookPlanInput) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.label_wrap_method),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        WrapMethod.entries.forEach { wrap ->
+            FilterChip(
+                selected = plan.input.wrapMethod == wrap,
+                onClick = { onUpdatePlan(plan.input.copy(wrapMethod = wrap)) },
+                label = { Text(wrapDisplayName(wrap)) },
+                modifier = Modifier.testTag("chip_wrap_${wrap.name}"),
+            )
+        }
+    }
+    Text(
+        text = stringResource(R.string.label_pit_type),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        PitType.entries.forEach { pit ->
+            FilterChip(
+                selected = plan.input.pitType == pit,
+                onClick = { onUpdatePlan(plan.input.copy(pitType = pit)) },
+                label = { Text(pitDisplayName(pit)) },
+                modifier = Modifier.testTag("chip_pit_${pit.name}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ServeTargetRow(
+    plan: CookPlanResult,
+    onUpdatePlan: (CookPlanInput) -> Unit,
+) {
+    val timeFmt = SimpleDateFormat("EEE HH:mm", Locale.getDefault())
+    val serveLabel = timeFmt.format(Date(plan.serveMillis))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.label_serve_target),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = serveLabel,
+                style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                onClick = {
+                    onUpdatePlan(plan.input.copy(serveEpochMillis = plan.input.serveEpochMillis - 30 * 60_000L))
+                },
+                modifier = Modifier.testTag("btn_serve_minus"),
+            ) {
+                Text(stringResource(R.string.btn_shift_serve_minus))
+            }
+            OutlinedButton(
+                onClick = {
+                    onUpdatePlan(plan.input.copy(serveEpochMillis = plan.input.serveEpochMillis + 30 * 60_000L))
+                },
+                modifier = Modifier.testTag("btn_serve_plus"),
+            ) {
+                Text(stringResource(R.string.btn_shift_serve_plus))
             }
         }
     }
@@ -331,34 +329,22 @@ private fun TimelineActionBar(
                 },
             )
         }
-        Button(
-            onClick = onOpenProbeDialog,
-            modifier = Modifier.testTag("btn_log_probe"),
-        ) {
+        Button(onClick = onOpenProbeDialog, modifier = Modifier.testTag("btn_log_probe")) {
             Icon(Icons.Default.Thermostat, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.btn_log_probe))
         }
-        OutlinedButton(
-            onClick = onSaveCook,
-            modifier = Modifier.testTag("btn_save_cook"),
-        ) {
+        OutlinedButton(onClick = onSaveCook, modifier = Modifier.testTag("btn_save_cook")) {
             Icon(Icons.Default.BookmarkAdd, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.btn_save_cook))
         }
-        OutlinedButton(
-            onClick = onExportCsv,
-            modifier = Modifier.testTag("btn_export_csv"),
-        ) {
+        OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("btn_export_csv")) {
             Icon(Icons.Default.Share, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.btn_export_csv))
         }
-        OutlinedButton(
-            onClick = onExportPdf,
-            modifier = Modifier.testTag("btn_export_pdf"),
-        ) {
+        OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("btn_export_pdf")) {
             Icon(Icons.Default.PictureAsPdf, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.btn_export_pdf))
@@ -396,21 +382,14 @@ private fun MilestoneCard(
             .testTag("milestone_${milestone.stage.name}"),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
+                Text(text = stageDisplayName(milestone.stage), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = stageDisplayName(milestone.stage),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = "+${milestone.offsetFromStartMinutes / 60}h " +
-                        "${milestone.offsetFromStartMinutes % 60}m",
+                    text = "+${milestone.offsetFromStartMinutes / 60}h ${milestone.offsetFromStartMinutes % 60}m",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -418,16 +397,12 @@ private fun MilestoneCard(
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = clock,
-                    style = TabularTelemetryStyle.copy(
-                        fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                    ),
+                    style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
                     text = formatTempValue(milestone.targetInternalTempF, useCelsius),
-                    style = TabularTelemetryStyle.copy(
-                        fontSize = MaterialTheme.typography.labelMedium.fontSize,
-                    ),
+                    style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
                     color = MaterialTheme.colorScheme.secondary,
                 )
             }
@@ -450,9 +425,7 @@ fun LogProbeDialog(
         title = { Text(stringResource(R.string.dialog_probe_title)) },
         text = {
             Column(
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("dialog_probe_root"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("dialog_probe_root"),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OutlinedTextField(
@@ -461,29 +434,20 @@ fun LogProbeDialog(
                     label = { Text(stringResource(R.string.dialog_probe_temp)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_probe_temp"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_probe_temp"),
                 )
                 OutlinedTextField(
                     value = noteText,
                     onValueChange = { noteText = it },
                     label = { Text(stringResource(R.string.dialog_probe_note)) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_probe_note"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_probe_note"),
                 )
             }
         },
         confirmButton = {
             Button(
-                onClick = {
-                    val parsed = tempText.toDoubleOrNull() ?: defaultTempF.toDouble()
-                    onSave(parsed, noteText)
-                },
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_probe_save"),
+                onClick = { onSave(tempText.toDoubleOrNull() ?: defaultTempF.toDouble(), noteText) },
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("btn_probe_save"),
             ) {
                 Text(stringResource(R.string.btn_save))
             }
@@ -491,9 +455,7 @@ fun LogProbeDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_probe_cancel"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("btn_probe_cancel"),
             ) {
                 Text(stringResource(R.string.btn_cancel))
             }

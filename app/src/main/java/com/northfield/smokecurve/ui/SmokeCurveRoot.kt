@@ -1,6 +1,7 @@
 package com.northfield.smokecurve.ui
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,6 +33,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.smokecurve.R
+import com.northfield.smokecurve.data.local.PrefToggle
 import com.northfield.smokecurve.notification.CookNotificationManager
 import com.northfield.smokecurve.ui.components.PinnedTelemetryHeader
 import com.northfield.smokecurve.ui.components.ProPaywallSheet
@@ -51,19 +53,16 @@ fun SmokeCurveRoot(viewModel: SmokeCurveViewModel) {
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val notifPermissionLauncher = rememberLauncherForActivityResult(
+    val notifLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
-        if (granted) {
-            viewModel.toggleLiveNotification(true)
-        }
+        if (granted) viewModel.toggleLiveNotification(true)
     }
 
     LaunchedEffect(state.bannerMessage) {
-        val msg = state.bannerMessage
-        if (msg != null) {
+        state.bannerMessage?.let { msg ->
             snackbarHostState.showSnackbar(msg)
-            viewModel.clearBanner()
+            viewModel.updateUiFlags(clearBanner = true)
         }
     }
 
@@ -80,123 +79,133 @@ fun SmokeCurveRoot(viewModel: SmokeCurveViewModel) {
                     PinnedTelemetryHeader(
                         plan = state.plan,
                         isProUnlocked = state.billingState.isProUnlocked,
-                        onOpenPaywall = { viewModel.setShowPaywall(true) },
-                        onOpenSettings = { viewModel.setShowSettings(true) },
+                        onOpenPaywall = { viewModel.updateUiFlags(showPaywall = true) },
+                        onOpenSettings = { viewModel.updateUiFlags(showSettings = true) },
                     )
-                    InstrumentModeRail(
-                        selectedTab = state.selectedTab,
-                        onSelectTab = viewModel::selectTab,
-                    )
+                    InstrumentModeRail(selectedTab = state.selectedTab, onSelectTab = viewModel::selectTab)
                 }
             },
         ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            ) {
-                when (state.selectedTab) {
-                    InstrumentTab.TIMELINE -> TimelineWorkbenchScreen(
-                        plan = state.plan,
-                        probeLogs = state.probeLogs,
-                        activeStage = state.preferences.activeStage,
-                        useCelsius = state.preferences.useCelsius,
-                        useMetricWeight = state.preferences.useMetricWeight,
-                        liveNotificationEnabled = state.preferences.liveNotificationEnabled,
-                        onSelectCut = viewModel::selectCut,
-                        onAdjustWeight = viewModel::adjustWeightLbs,
-                        onSetPitTemp = viewModel::setPitTempF,
-                        onSetWrapTemp = viewModel::setWrapTempF,
-                        onSelectWrapMethod = viewModel::selectWrapMethod,
-                        onSelectPitType = viewModel::selectPitType,
-                        onShiftServeMinutes = viewModel::shiftServeTimeMinutes,
-                        onSelectStage = viewModel::selectCookStage,
-                        onToggleNotification = { wantEnable ->
-                            if (wantEnable && !CookNotificationManager.hasNotificationPermission(context) &&
-                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                            ) {
-                                notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else {
-                                viewModel.toggleLiveNotification(wantEnable)
-                            }
-                        },
-                        onOpenProbeDialog = { viewModel.setShowProbeDialog(true) },
-                        onSaveCook = viewModel::saveCurrentCookToJournal,
-                        onExportCsv = { viewModel.shareCookScheduleCsv(context) },
-                        onExportPdf = { viewModel.shareProPdfReport(context) },
-                    )
-                    InstrumentTab.CURE_LAB -> CureLabScreen(
-                        cureResult = state.cureResult,
-                        onUpdateInputs = viewModel::updateCureInputs,
-                        onSaveBatch = viewModel::saveCureBatch,
-                        onShareCureCsv = { viewModel.shareCureCsv(context) },
-                    )
-                    InstrumentTab.WOOD_AI -> WoodAndAiScreen(
-                        selectedProtein = state.selectedProtein,
-                        isProUnlocked = state.billingState.isProUnlocked,
-                        aiPhotoUri = state.aiPhotoUri,
-                        aiTempText = state.aiCurrentTempText,
-                        aiHoursText = state.aiHoursElapsedText,
-                        aiNotesText = state.aiNotesText,
-                        aiLoading = state.aiLoading,
-                        aiAdvice = state.aiAdvice,
-                        onSelectProtein = viewModel::selectWoodProtein,
-                        onPickPhoto = viewModel::setAiPhotoUri,
-                        onUpdateAiFields = viewModel::updateAiFields,
-                        onRunAiAnalysis = viewModel::runBarkAiAnalysis,
-                        onOpenPaywall = { viewModel.setShowPaywall(true) },
-                    )
-                    InstrumentTab.HISTORY -> HistoryAndPitsScreen(
-                        savedCooks = state.savedCooks,
-                        savedCures = state.savedCures,
-                        pitProfiles = state.pitProfiles,
-                        onOpenAddPitDialog = { viewModel.setShowAddPitDialog(true) },
-                        onExportBackupJson = { viewModel.shareBackupJson(context) },
-                        onImportBackupJson = viewModel::importBackupJson,
-                    )
-                }
+            Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                SmokeCurveActiveTabContent(
+                    state = state,
+                    viewModel = viewModel,
+                    context = context,
+                    onRequestNotificationPermission = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                    },
+                )
             }
         }
+        SmokeCurveOverlays(state = state, viewModel = viewModel)
+    }
+}
 
-        if (state.showProbeDialog) {
-            LogProbeDialog(
-                defaultTempF = state.plan.input.wrapTempF,
-                onSave = viewModel::logProbeCheckpoint,
-                onDismiss = { viewModel.setShowProbeDialog(false) },
-            )
-        }
+@Composable
+private fun SmokeCurveActiveTabContent(
+    state: SmokeCurveUiState,
+    viewModel: SmokeCurveViewModel,
+    context: Context,
+    onRequestNotificationPermission: () -> Unit,
+) {
+    when (state.selectedTab) {
+        InstrumentTab.TIMELINE -> TimelineWorkbenchScreen(
+            plan = state.plan,
+            probeLogs = state.probeLogs,
+            activeStage = state.preferences.activeStage,
+            useCelsius = state.preferences.useCelsius,
+            useMetricWeight = state.preferences.useMetricWeight,
+            liveNotificationEnabled = state.preferences.liveNotificationEnabled,
+            onUpdatePlan = viewModel::updatePlan,
+            onSelectStage = viewModel::selectCookStage,
+            onToggleNotification = { wantEnable ->
+                if (wantEnable && !CookNotificationManager.hasNotificationPermission(context) &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                ) {
+                    onRequestNotificationPermission()
+                } else {
+                    viewModel.toggleLiveNotification(wantEnable)
+                }
+            },
+            onOpenProbeDialog = { viewModel.updateUiFlags(showProbeDialog = true) },
+            onSaveCook = viewModel::saveCurrentCookToJournal,
+            onExportCsv = { viewModel.shareCookScheduleCsv(context) },
+            onExportPdf = { viewModel.shareProPdfReport(context) },
+        )
+        InstrumentTab.CURE_LAB -> CureLabScreen(
+            cureResult = state.cureResult,
+            onUpdateInput = viewModel::updateCureInput,
+            onSaveBatch = viewModel::saveCureBatch,
+            onShareCureCsv = { viewModel.shareCureCsv(context) },
+        )
+        InstrumentTab.WOOD_AI -> WoodAndAiScreen(
+            selectedProtein = state.selectedProtein,
+            isProUnlocked = state.billingState.isProUnlocked,
+            aiPhotoUri = state.aiPhotoUri,
+            aiTempText = state.aiCurrentTempText,
+            aiHoursText = state.aiHoursElapsedText,
+            aiNotesText = state.aiNotesText,
+            aiLoading = state.aiLoading,
+            aiAdvice = state.aiAdvice,
+            onSelectProtein = viewModel::selectWoodProtein,
+            onPickPhoto = viewModel::setAiPhotoUri,
+            onUpdateAiFields = viewModel::updateAiFields,
+            onRunAiAnalysis = viewModel::runBarkAiAnalysis,
+            onOpenPaywall = { viewModel.updateUiFlags(showPaywall = true) },
+        )
+        InstrumentTab.HISTORY -> HistoryAndPitsScreen(
+            savedCooks = state.savedCooks,
+            savedCures = state.savedCures,
+            pitProfiles = state.pitProfiles,
+            onOpenAddPitDialog = { viewModel.updateUiFlags(showAddPitDialog = true) },
+            onExportBackupJson = { viewModel.shareBackupJson(context) },
+            onImportBackupJson = viewModel::importBackupJson,
+        )
+    }
+}
 
-        if (state.showAddPitDialog) {
-            AddPitProfileDialog(
-                onSave = viewModel::addPitProfile,
-                onDismiss = { viewModel.setShowAddPitDialog(false) },
-            )
-        }
-
-        if (state.showPaywallSheet) {
-            ProPaywallSheet(
-                billingState = state.billingState,
-                debugPreviewEnabled = state.preferences.debugProPreview,
-                onSelectProduct = viewModel::launchPurchase,
-                onRestorePurchases = viewModel::restorePurchases,
-                onToggleDebugPreview = viewModel::setDebugProPreview,
-                onDismiss = { viewModel.setShowPaywall(false) },
-            )
-        }
-
-        if (state.showSettingsSheet) {
-            SettingsSheet(
-                preferences = state.preferences,
-                cloudAuthState = state.cloudAuthState,
-                onToggleCelsius = viewModel::setUseCelsius,
-                onToggleMetric = viewModel::setUseMetricWeight,
-                onToggleDynamicColor = viewModel::setUseDynamicColor,
-                onGoogleSignIn = viewModel::signInWithGoogle,
-                onSignOut = viewModel::signOutGoogle,
-                onSyncNow = viewModel::syncCloudNow,
-                onDismiss = { viewModel.setShowSettings(false) },
-            )
-        }
+@Composable
+private fun SmokeCurveOverlays(
+    state: SmokeCurveUiState,
+    viewModel: SmokeCurveViewModel,
+) {
+    if (state.showProbeDialog) {
+        LogProbeDialog(
+            defaultTempF = state.plan.input.wrapTempF,
+            onSave = viewModel::logProbeCheckpoint,
+            onDismiss = { viewModel.updateUiFlags(showProbeDialog = false) },
+        )
+    }
+    if (state.showAddPitDialog) {
+        AddPitProfileDialog(
+            onSave = viewModel::addPitProfile,
+            onDismiss = { viewModel.updateUiFlags(showAddPitDialog = false) },
+        )
+    }
+    if (state.showPaywallSheet) {
+        ProPaywallSheet(
+            billingState = state.billingState,
+            debugPreviewEnabled = state.preferences.debugProPreview,
+            onSelectProduct = viewModel::launchPurchase,
+            onRestorePurchases = viewModel::restorePurchases,
+            onToggleDebugPreview = { viewModel.setPreferenceToggle(PrefToggle.DEBUG_PRO_PREVIEW, it) },
+            onDismiss = { viewModel.updateUiFlags(showPaywall = false) },
+        )
+    }
+    if (state.showSettingsSheet) {
+        SettingsSheet(
+            preferences = state.preferences,
+            cloudAuthState = state.cloudAuthState,
+            onToggleCelsius = { viewModel.setPreferenceToggle(PrefToggle.CELSIUS, it) },
+            onToggleMetric = { viewModel.setPreferenceToggle(PrefToggle.METRIC_WEIGHT, it) },
+            onToggleDynamicColor = { viewModel.setPreferenceToggle(PrefToggle.DYNAMIC_COLOR, it) },
+            onGoogleSignIn = viewModel::signInWithGoogle,
+            onSignOut = viewModel::signOutGoogle,
+            onSyncNow = viewModel::syncCloudNow,
+            onDismiss = { viewModel.updateUiFlags(showSettings = false) },
+        )
     }
 }
 

@@ -4,7 +4,6 @@ import kotlinx.serialization.Serializable
 
 enum class MeatCut(
     val defaultWeightLbs: Double,
-    val startTempF: Double,
     val stallEntryTempF: Double,
     val stallExitTempF: Double,
     val targetPullTempF: Double,
@@ -13,7 +12,6 @@ enum class MeatCut(
 ) {
     BRISKET(
         defaultWeightLbs = 12.0,
-        startTempF = 42.0,
         stallEntryTempF = 155.0,
         stallExitTempF = 172.0,
         targetPullTempF = 203.0,
@@ -22,7 +20,6 @@ enum class MeatCut(
     ),
     PORK_BUTT(
         defaultWeightLbs = 8.5,
-        startTempF = 42.0,
         stallEntryTempF = 158.0,
         stallExitTempF = 174.0,
         targetPullTempF = 200.0,
@@ -31,7 +28,6 @@ enum class MeatCut(
     ),
     BEEF_RIBS(
         defaultWeightLbs = 5.5,
-        startTempF = 42.0,
         stallEntryTempF = 154.0,
         stallExitTempF = 170.0,
         targetPullTempF = 203.0,
@@ -40,7 +36,6 @@ enum class MeatCut(
     ),
     PORK_RIBS(
         defaultWeightLbs = 3.2,
-        startTempF = 42.0,
         stallEntryTempF = 156.0,
         stallExitTempF = 166.0,
         targetPullTempF = 196.0,
@@ -49,7 +44,6 @@ enum class MeatCut(
     ),
     TURKEY_BREAST(
         defaultWeightLbs = 4.0,
-        startTempF = 42.0,
         stallEntryTempF = 148.0,
         stallExitTempF = 152.0,
         targetPullTempF = 162.0,
@@ -58,13 +52,16 @@ enum class MeatCut(
     ),
     CHUCK_ROAST(
         defaultWeightLbs = 4.0,
-        startTempF = 42.0,
         stallEntryTempF = 152.0,
         stallExitTempF = 170.0,
         targetPullTempF = 202.0,
         baseMinutesPerLbAt250F = 78.0,
         defaultRestMinutes = 45,
     ),
+    ;
+
+    val startTempF: Double
+        get() = 42.0
 }
 
 enum class PitType(val airflowFactor: Double, val preHeatMinutes: Int) {
@@ -105,7 +102,8 @@ data class CookPlanInput(
     val wrapMethod: WrapMethod = WrapMethod.BUTCHER_PAPER,
     val pitType: PitType = PitType.OFFSET_STICK,
     val restMinutes: Int = 120,
-    val serveEpochMillis: Long = 1_767_214_800_000L, // Default deterministic 18:00 local anchor
+    // Default deterministic 18:00 local anchor
+    val serveEpochMillis: Long = 1_767_214_800_000L,
 )
 
 @Serializable

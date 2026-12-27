@@ -1,6 +1,9 @@
+@file:OptIn(ExperimentalTextApi::class)
+
 package com.northfield.smokecurve.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -10,52 +13,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.northfield.smokecurve.R
 
+private fun variableFont(resId: Int, weight: FontWeight, weightAxis: Int): Font {
+    return Font(
+        resId = resId,
+        weight = weight,
+        style = FontStyle.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(weightAxis)),
+    )
+}
+
 val BitterFamily = FontFamily(
-    Font(
-        resId = R.font.bitter_regular,
-        weight = FontWeight.Normal,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.bitter_regular,
-        weight = FontWeight.Medium,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
-    Font(
-        resId = R.font.bitter_regular,
-        weight = FontWeight.SemiBold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
-    ),
-    Font(
-        resId = R.font.bitter_regular,
-        weight = FontWeight.Bold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
-    ),
+    variableFont(R.font.bitter_regular, FontWeight.Normal, 400),
+    variableFont(R.font.bitter_regular, FontWeight.Medium, 500),
+    variableFont(R.font.bitter_regular, FontWeight.SemiBold, 600),
+    variableFont(R.font.bitter_regular, FontWeight.Bold, 700),
 )
 
 val JetBrainsMonoFamily = FontFamily(
-    Font(
-        resId = R.font.jetbrains_mono_regular,
-        weight = FontWeight.Normal,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.jetbrains_mono_regular,
-        weight = FontWeight.Medium,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
-    Font(
-        resId = R.font.jetbrains_mono_regular,
-        weight = FontWeight.Bold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
-    ),
+    variableFont(R.font.jetbrains_mono_regular, FontWeight.Normal, 400),
+    variableFont(R.font.jetbrains_mono_regular, FontWeight.Medium, 500),
+    variableFont(R.font.jetbrains_mono_regular, FontWeight.Bold, 700),
 )
 
 val TabularTelemetryStyle = TextStyle(

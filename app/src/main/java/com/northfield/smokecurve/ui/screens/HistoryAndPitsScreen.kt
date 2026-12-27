@@ -53,7 +53,6 @@ import com.northfield.smokecurve.domain.PitType
 import com.northfield.smokecurve.ui.theme.TabularTelemetryStyle
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HistoryAndPitsScreen(
     savedCooks: List<CookSessionEntity>,
@@ -66,9 +65,7 @@ fun HistoryAndPitsScreen(
 ) {
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) onImportBackupJson(uri)
-    }
+    ) { uri -> if (uri != null) onImportBackupJson(uri) }
 
     Column(
         modifier = modifier
@@ -77,145 +74,144 @@ fun HistoryAndPitsScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            text = stringResource(R.string.history_title),
-            style = MaterialTheme.typography.headlineSmall,
+        Text(text = stringResource(R.string.history_title), style = MaterialTheme.typography.headlineSmall)
+        HistoryActionButtons(
+            onOpenAddPitDialog = onOpenAddPitDialog,
+            onExportBackupJson = onExportBackupJson,
+            onImportClick = { importLauncher.launch(arrayOf("application/json")) },
         )
+        SavedCooksSection(savedCooks = savedCooks)
+        SavedCuresSection(savedCures = savedCures)
+        PitProfilesSection(pitProfiles = pitProfiles)
+        Spacer(modifier = Modifier.height(24.dp))
+    }
+}
 
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HistoryActionButtons(
+    onOpenAddPitDialog: () -> Unit,
+    onExportBackupJson: () -> Unit,
+    onImportClick: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(onClick = onOpenAddPitDialog, modifier = Modifier.testTag("btn_add_pit_profile")) {
+            Icon(Icons.Default.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.btn_add_pit))
+        }
+        OutlinedButton(onClick = onExportBackupJson, modifier = Modifier.testTag("btn_export_json")) {
+            Icon(Icons.Default.Upload, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.btn_export_json))
+        }
+        OutlinedButton(onClick = onImportClick, modifier = Modifier.testTag("btn_import_json")) {
+            Icon(Icons.Default.Download, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.btn_import_json))
+        }
+    }
+}
+
+@Composable
+private fun SavedCooksSection(savedCooks: List<CookSessionEntity>) {
+    Text(text = stringResource(R.string.history_cooks_section), style = MaterialTheme.typography.titleMedium)
+    if (savedCooks.isEmpty()) {
+        EmptyHistoryCard(text = stringResource(R.string.history_empty_cooks))
+        return
+    }
+    savedCooks.forEach { cook ->
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
         ) {
-            Button(
-                onClick = onOpenAddPitDialog,
-                modifier = Modifier.testTag("btn_add_pit_profile"),
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.btn_add_pit))
-            }
-            OutlinedButton(
-                onClick = onExportBackupJson,
-                modifier = Modifier.testTag("btn_export_json"),
-            ) {
-                Icon(Icons.Default.Upload, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.btn_export_json))
-            }
-            OutlinedButton(
-                onClick = { importLauncher.launch(arrayOf("application/json")) },
-                modifier = Modifier.testTag("btn_import_json"),
-            ) {
-                Icon(Icons.Default.Download, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.btn_import_json))
-            }
-        }
-
-        Text(
-            text = stringResource(R.string.history_cooks_section),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        if (savedCooks.isEmpty()) {
-            EmptyHistoryCard(text = stringResource(R.string.history_empty_cooks))
-        } else {
-            savedCooks.forEach { cook ->
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(cook.title, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "${cook.pitType} • ${cook.wrapMethod}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(
-                            text = "${cook.pitTempF}°F / ${cook.wrapTempF}°F",
-                            style = TabularTelemetryStyle,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-            }
-        }
-
-        Text(
-            text = stringResource(R.string.history_cures_section),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        if (savedCures.isEmpty()) {
-            EmptyHistoryCard(text = stringResource(R.string.history_empty_cures))
-        } else {
-            savedCures.forEach { batch ->
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(batch.label, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "${batch.targetNitritePpm} ppm • ${batch.estimatedDays}d",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(
-                            text = String.format(Locale.US, "%.2f g", batch.cureGrams),
-                            style = TabularTelemetryStyle,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-                }
-            }
-        }
-
-        Text(
-            text = stringResource(R.string.history_pits_section),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        pitProfiles.forEach { pit ->
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(pit.name, style = MaterialTheme.typography.titleMedium)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(cook.title, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "${pit.pitType} • ${pit.fuelType} • ±${pit.avgTempSwingF}°F swing",
+                        "${cook.pitType} • ${cook.wrapMethod}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Text(
+                    text = "${cook.pitTempF}°F / ${cook.wrapTempF}°F",
+                    style = TabularTelemetryStyle,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
+    }
+}
 
-        Spacer(modifier = Modifier.height(24.dp))
+@Composable
+private fun SavedCuresSection(savedCures: List<CureBatchEntity>) {
+    Text(text = stringResource(R.string.history_cures_section), style = MaterialTheme.typography.titleMedium)
+    if (savedCures.isEmpty()) {
+        EmptyHistoryCard(text = stringResource(R.string.history_empty_cures))
+        return
+    }
+    savedCures.forEach { batch ->
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(batch.label, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "${batch.targetNitritePpm} ppm • ${batch.estimatedDays}d",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = String.format(Locale.US, "%.2f g", batch.cureGrams),
+                    style = TabularTelemetryStyle,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PitProfilesSection(pitProfiles: List<PitProfileEntity>) {
+    Text(text = stringResource(R.string.history_pits_section), style = MaterialTheme.typography.titleMedium)
+    pitProfiles.forEach { pit ->
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Text(pit.name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = "${pit.pitType} • ${pit.fuelType} • ±${pit.avgTempSwingF}°F",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 
@@ -250,9 +246,7 @@ fun AddPitProfileDialog(
         title = { Text(stringResource(R.string.dialog_pit_title)) },
         text = {
             Column(
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("dialog_pit_root"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("dialog_pit_root"),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OutlinedTextField(
@@ -260,18 +254,14 @@ fun AddPitProfileDialog(
                     onValueChange = { name = it },
                     label = { Text(stringResource(R.string.dialog_pit_name)) },
                     singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_pit_name"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_pit_name"),
                 )
                 OutlinedTextField(
                     value = fuel,
                     onValueChange = { fuel = it },
                     label = { Text(stringResource(R.string.dialog_pit_fuel)) },
                     singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_pit_fuel"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_pit_fuel"),
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PitType.entries.forEach { pitType ->
@@ -287,9 +277,7 @@ fun AddPitProfileDialog(
         confirmButton = {
             Button(
                 onClick = { onSave(name, selectedType, fuel) },
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_pit_save"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("btn_pit_save"),
             ) {
                 Text(stringResource(R.string.btn_save))
             }

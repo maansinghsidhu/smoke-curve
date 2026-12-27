@@ -57,101 +57,107 @@ fun PinnedTelemetryHeader(
                 .statusBarsPadding()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.LocalFireDepartment,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
+            HeaderTitleBar(
+                isProUnlocked = isProUnlocked,
+                onOpenPaywall = onOpenPaywall,
+                onOpenSettings = onOpenSettings,
+            )
+            HeaderTelemetryBar(fireText = fireText, serveText = serveText)
+        }
+    }
+}
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalButton(
-                        onClick = onOpenPaywall,
-                        modifier = Modifier.testTag("btn_open_pro"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.WorkspacePremium,
-                            contentDescription = null,
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = if (isProUnlocked) {
-                                stringResource(R.string.header_pro_active)
-                            } else {
-                                stringResource(R.string.header_go_pro)
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("btn_open_settings"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = stringResource(R.string.cd_settings),
-                        )
-                    }
-                }
-            }
+@Composable
+private fun HeaderTitleBar(
+    isProUnlocked: Boolean,
+    onOpenPaywall: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Default.LocalFireDepartment,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 6.dp)
-                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
-                    .border(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant,
-                        RoundedCornerShape(12.dp),
-                    )
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FilledTonalButton(
+                onClick = onOpenPaywall,
+                modifier = Modifier.testTag("btn_open_pro"),
             ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.header_fire_pit),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = fireText,
-                        style = TabularTelemetryStyle.copy(
-                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                        ),
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.testTag("txt_fire_pit"),
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = stringResource(R.string.header_serve_eta),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = serveText,
-                        style = TabularTelemetryStyle.copy(
-                            fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                        ),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("txt_serve_eta"),
-                    )
-                }
+                Icon(imageVector = Icons.Default.WorkspacePremium, contentDescription = null)
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = if (isProUnlocked) {
+                        stringResource(R.string.header_pro_active)
+                    } else {
+                        stringResource(R.string.header_go_pro)
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
+            IconButton(
+                onClick = onOpenSettings,
+                modifier = Modifier.testTag("btn_open_settings"),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = stringResource(R.string.cd_settings),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeaderTelemetryBar(fireText: String, serveText: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.header_fire_pit),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = fireText,
+                style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.testTag("txt_fire_pit"),
+            )
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = stringResource(R.string.header_serve_eta),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = serveText,
+                style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("txt_serve_eta"),
+            )
         }
     }
 }

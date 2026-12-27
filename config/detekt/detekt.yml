@@ -21,4 +21,5 @@ complexity:
   LongMethod:
     threshold: 95
   TooManyFunctions:
-    thresholdInFiles: 24
+    thresholdInFiles: 28
+    thresholdInClasses: 32

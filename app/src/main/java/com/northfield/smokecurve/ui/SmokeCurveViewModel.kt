@@ -16,8 +16,10 @@ import com.northfield.smokecurve.data.local.AppPreferences
 import com.northfield.smokecurve.data.local.CookSessionEntity
 import com.northfield.smokecurve.data.local.CureBatchEntity
 import com.northfield.smokecurve.data.local.PitProfileEntity
+import com.northfield.smokecurve.data.local.PrefToggle
 import com.northfield.smokecurve.data.local.PreferencesStore
 import com.northfield.smokecurve.data.local.ProbeLogEntity
+import com.northfield.smokecurve.data.local.SmokeCurveBackupCodec
 import com.northfield.smokecurve.data.local.SmokeCurveDatabase
 import com.northfield.smokecurve.data.remote.BarkAiAdvice
 import com.northfield.smokecurve.data.remote.BarkAiAdvisor
@@ -31,14 +33,11 @@ import com.northfield.smokecurve.domain.CookStage
 import com.northfield.smokecurve.domain.CookTimelineEngine
 import com.northfield.smokecurve.domain.CureCalculator
 import com.northfield.smokecurve.domain.CureInput
-import com.northfield.smokecurve.domain.CurePowderType
 import com.northfield.smokecurve.domain.CureResult
 import com.northfield.smokecurve.domain.ExportSanitizer
-import com.northfield.smokecurve.domain.MeatCut
 import com.northfield.smokecurve.domain.PitType
 import com.northfield.smokecurve.domain.ProbeCheckpoint
 import com.northfield.smokecurve.domain.WoodProtein
-import com.northfield.smokecurve.domain.WrapMethod
 import com.northfield.smokecurve.notification.CookNotificationManager
 import com.northfield.smokecurve.widget.SmokeCurveGlanceWidget
 import kotlinx.coroutines.Dispatchers
@@ -49,10 +48,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.io.File
+import java.util.Locale
 import java.util.UUID
 
 enum class InstrumentTab {
@@ -61,42 +58,6 @@ enum class InstrumentTab {
     WOOD_AI,
     HISTORY,
 }
-
-@Serializable
-data class BackupEnvelope(
-    val cooks: List<BackupCook> = emptyList(),
-    val cures: List<BackupCure> = emptyList(),
-)
-
-@Serializable
-data class BackupCook(
-    val cookId: String,
-    val title: String,
-    val cutName: String,
-    val weightLbs: Double,
-    val pitTempF: Int,
-    val wrapTempF: Int,
-    val wrapMethod: String,
-    val pitType: String,
-    val restMinutes: Int,
-    val serveEpochMillis: Long,
-    val currentStage: String,
-)
-
-@Serializable
-data class BackupCure(
-    val batchId: String,
-    val label: String,
-    val cureType: String,
-    val meatWeightGrams: Double,
-    val saltPercent: Double,
-    val sugarPercent: Double,
-    val targetNitritePpm: Int,
-    val cureGrams: Double,
-    val saltGrams: Double,
-    val sugarGrams: Double,
-    val estimatedDays: Int,
-)
 
 data class SmokeCurveUiState(
     val selectedTab: InstrumentTab = InstrumentTab.TIMELINE,
@@ -132,10 +93,6 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     private val billingRepo = BillingRepository(appContext)
     private val cloudSyncRepo = CloudSyncRepository(appContext)
     private val barkAiAdvisor = BarkAiAdvisor(appContext)
-    private val json = Json {
-        ignoreUnknownKeys = true
-        prettyPrint = true
-    }
 
     private val _uiState = MutableStateFlow(SmokeCurveUiState())
     val uiState: StateFlow<SmokeCurveUiState> = _uiState.asStateFlow()
@@ -181,12 +138,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch {
             prefsStore.preferencesFlow.collectLatest { prefs ->
                 val computed = CookTimelineEngine.calculate(prefs.activePlan)
-                _uiState.update {
-                    it.copy(
-                        preferences = prefs,
-                        plan = computed,
-                    )
-                }
+                _uiState.update { it.copy(preferences = prefs, plan = computed) }
                 billingRepo.setDebugPreviewEnabled(prefs.debugProPreview)
             }
         }
@@ -244,46 +196,13 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         cloudSyncRepo.refreshAuthState()
     }
 
-    fun selectCut(cut: MeatCut) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(
-            current.copy(
-                cut = cut,
-                weightLbs = cut.defaultWeightLbs,
-                restMinutes = cut.defaultRestMinutes,
-            ),
-        )
-    }
-
-    fun adjustWeightLbs(delta: Double) {
-        val current = _uiState.value.preferences.activePlan
-        val updated = (current.weightLbs + delta).coerceIn(1.5, 24.0)
-        updatePlan(current.copy(weightLbs = updated))
-    }
-
-    fun setPitTempF(tempF: Int) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(current.copy(pitTempF = tempF.coerceIn(225, 300)))
-    }
-
-    fun setWrapTempF(tempF: Int) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(current.copy(wrapTempF = tempF.coerceIn(150, 180)))
-    }
-
-    fun selectWrapMethod(method: WrapMethod) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(current.copy(wrapMethod = method))
-    }
-
-    fun selectPitType(pitType: PitType) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(current.copy(pitType = pitType))
-    }
-
-    fun shiftServeTimeMinutes(deltaMinutes: Int) {
-        val current = _uiState.value.preferences.activePlan
-        updatePlan(current.copy(serveEpochMillis = current.serveEpochMillis + deltaMinutes * 60_000L))
+    fun updatePlan(newPlan: CookPlanInput) {
+        val computed = CookTimelineEngine.calculate(newPlan)
+        _uiState.update { it.copy(plan = computed) }
+        viewModelScope.launch {
+            prefsStore.updateActivePlan(newPlan)
+            refreshNotificationAndWidget()
+        }
     }
 
     fun selectCookStage(stage: CookStage) {
@@ -293,18 +212,9 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private fun updatePlan(newPlan: CookPlanInput) {
-        val computed = CookTimelineEngine.calculate(newPlan)
-        _uiState.update { it.copy(plan = computed) }
-        viewModelScope.launch {
-            prefsStore.updateActivePlan(newPlan)
-            refreshNotificationAndWidget()
-        }
-    }
-
     fun toggleLiveNotification(enable: Boolean) {
         viewModelScope.launch {
-            prefsStore.setLiveNotification(enable)
+            prefsStore.setToggle(PrefToggle.LIVE_NOTIFICATION, enable)
             if (enable) {
                 val state = _uiState.value
                 CookNotificationManager.showOrUpdate(
@@ -315,7 +225,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
             } else {
                 CookNotificationManager.dismiss(appContext)
             }
-            SmokeCurveGlanceWidget().updateAll(appContext)
+            runCatching { SmokeCurveGlanceWidget().updateAll(appContext) }
         }
     }
 
@@ -328,8 +238,23 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         runCatching { SmokeCurveGlanceWidget().updateAll(appContext) }
     }
 
-    fun setShowProbeDialog(show: Boolean) {
-        _uiState.update { it.copy(showProbeDialog = show) }
+    fun updateUiFlags(
+        showPaywall: Boolean? = null,
+        showSettings: Boolean? = null,
+        showProbeDialog: Boolean? = null,
+        showAddPitDialog: Boolean? = null,
+        bannerMessage: String? = null,
+        clearBanner: Boolean = false,
+    ) {
+        _uiState.update {
+            it.copy(
+                showPaywallSheet = showPaywall ?: it.showPaywallSheet,
+                showSettingsSheet = showSettings ?: it.showSettingsSheet,
+                showProbeDialog = showProbeDialog ?: it.showProbeDialog,
+                showAddPitDialog = showAddPitDialog ?: it.showAddPitDialog,
+                bannerMessage = if (clearBanner) null else (bannerMessage ?: it.bannerMessage),
+            )
+        }
     }
 
     fun logProbeCheckpoint(tempF: Double, note: String) {
@@ -338,21 +263,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         val elapsed = (state.plan.preStallMinutes + state.probeLogs.size * 45)
             .coerceIn(15, state.plan.totalCookMinutes)
         viewModelScope.launch(Dispatchers.IO) {
-            val session = CookSessionEntity(
-                cookId = state.preferences.activeCookId,
-                title = "${state.plan.input.cut.name.replace('_', ' ')} Smoke",
-                cutName = state.plan.input.cut.name,
-                weightLbs = state.plan.input.weightLbs,
-                pitTempF = state.plan.input.pitTempF,
-                wrapTempF = state.plan.input.wrapTempF,
-                wrapMethod = state.plan.input.wrapMethod.name,
-                pitType = state.plan.input.pitType.name,
-                restMinutes = state.plan.input.restMinutes,
-                serveEpochMillis = state.plan.serveMillis,
-                currentStage = state.preferences.activeStage.name,
-                updatedAtMillis = now,
-            )
-            db.cookSessionDao().upsert(session)
+            db.cookSessionDao().upsert(buildActiveCookEntity(state, now))
             db.probeLogDao().upsert(
                 ProbeLogEntity(
                     logId = UUID.randomUUID().toString(),
@@ -376,46 +287,38 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
     fun saveCurrentCookToJournal() {
         val state = _uiState.value
         val now = System.currentTimeMillis()
-        val title = "${state.plan.input.cut.name.replace('_', ' ')} " +
-            "(${String.format("%.1f", state.plan.input.weightLbs)} lb)"
+        val weightLabel = String.format(Locale.US, "%.1f", state.plan.input.weightLbs)
+        val title = "${state.plan.input.cut.name.replace('_', ' ')} ($weightLabel lb)"
         viewModelScope.launch(Dispatchers.IO) {
             db.cookSessionDao().upsert(
-                CookSessionEntity(
+                buildActiveCookEntity(state, now).copy(
                     cookId = UUID.randomUUID().toString(),
                     title = title,
-                    cutName = state.plan.input.cut.name,
-                    weightLbs = state.plan.input.weightLbs,
-                    pitTempF = state.plan.input.pitTempF,
-                    wrapTempF = state.plan.input.wrapTempF,
-                    wrapMethod = state.plan.input.wrapMethod.name,
-                    pitType = state.plan.input.pitType.name,
-                    restMinutes = state.plan.input.restMinutes,
-                    serveEpochMillis = state.plan.serveMillis,
-                    currentStage = state.preferences.activeStage.name,
-                    updatedAtMillis = now,
                 ),
             )
         }
         _uiState.update { it.copy(bannerMessage = "Saved cook plan to Journal.") }
     }
 
-    fun updateCureInputs(
-        weightGrams: Double? = null,
-        saltPercent: Double? = null,
-        sugarPercent: Double? = null,
-        targetPpm: Int? = null,
-        cureType: CurePowderType? = null,
-        thicknessMm: Int? = null,
-    ) {
-        val current = _uiState.value.cureInput
-        val next = current.copy(
-            meatWeightGrams = weightGrams ?: current.meatWeightGrams,
-            saltPercent = saltPercent ?: current.saltPercent,
-            sugarPercent = sugarPercent ?: current.sugarPercent,
-            targetNitritePpm = targetPpm ?: current.targetNitritePpm,
-            cureType = cureType ?: current.cureType,
-            cutThicknessMm = thicknessMm ?: current.cutThicknessMm,
+    private fun buildActiveCookEntity(state: SmokeCurveUiState, now: Long): CookSessionEntity {
+        val input = state.plan.input
+        return CookSessionEntity(
+            cookId = state.preferences.activeCookId,
+            title = "${input.cut.name.replace('_', ' ')} Smoke",
+            cutName = input.cut.name,
+            weightLbs = input.weightLbs,
+            pitTempF = input.pitTempF,
+            wrapTempF = input.wrapTempF,
+            wrapMethod = input.wrapMethod.name,
+            pitType = input.pitType.name,
+            restMinutes = input.restMinutes,
+            serveEpochMillis = state.plan.serveMillis,
+            currentStage = state.preferences.activeStage.name,
+            updatedAtMillis = now,
         )
+    }
+
+    fun updateCureInput(next: CureInput) {
         _uiState.update {
             it.copy(
                 cureInput = next,
@@ -476,7 +379,6 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         }
         val currentTemp = state.aiCurrentTempText.toIntOrNull()?.coerceIn(40, 215) ?: 162
         val hours = state.aiHoursElapsedText.toDoubleOrNull()?.coerceIn(0.5, 24.0) ?: 6.5
-
         _uiState.update { it.copy(aiLoading = true) }
         viewModelScope.launch {
             val advice = barkAiAdvisor.analyze(
@@ -495,10 +397,6 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    fun setShowAddPitDialog(show: Boolean) {
-        _uiState.update { it.copy(showAddPitDialog = show) }
-    }
-
     fun addPitProfile(name: String, pitType: PitType, fuel: String) {
         val cleanName = name.ifBlank { "Custom ${pitType.name}" }
         val cleanFuel = fuel.ifBlank { "Oak & Hickory" }
@@ -515,22 +413,25 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
                 ),
             )
         }
-        _uiState.update {
-            it.copy(
-                showAddPitDialog = false,
-                bannerMessage = "Added pit profile: $cleanName",
-            )
-        }
+        _uiState.update { it.copy(showAddPitDialog = false, bannerMessage = "Added pit profile: $cleanName") }
     }
 
     fun shareCookScheduleCsv(context: Context) {
-        val csv = ExportSanitizer.formatCsvCookSchedule(_uiState.value.plan)
-        shareTextFile(context, "smokecurve-schedule.csv", "text/csv", csv)
+        shareTextFile(
+            context,
+            "smokecurve-schedule.csv",
+            "text/csv",
+            ExportSanitizer.formatCsvCookSchedule(_uiState.value.plan),
+        )
     }
 
     fun shareCureCsv(context: Context) {
-        val csv = ExportSanitizer.formatCsvCureBatch(_uiState.value.cureResult)
-        shareTextFile(context, "smokecurve-cure-batch.csv", "text/csv", csv)
+        shareTextFile(
+            context,
+            "smokecurve-cure-batch.csv",
+            "text/csv",
+            ExportSanitizer.formatCsvCureBatch(_uiState.value.cureResult),
+        )
     }
 
     fun shareProPdfReport(context: Context) {
@@ -549,39 +450,8 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
 
     fun shareBackupJson(context: Context) {
         val state = _uiState.value
-        val payload = BackupEnvelope(
-            cooks = state.savedCooks.map {
-                BackupCook(
-                    cookId = it.cookId,
-                    title = it.title,
-                    cutName = it.cutName,
-                    weightLbs = it.weightLbs,
-                    pitTempF = it.pitTempF,
-                    wrapTempF = it.wrapTempF,
-                    wrapMethod = it.wrapMethod,
-                    pitType = it.pitType,
-                    restMinutes = it.restMinutes,
-                    serveEpochMillis = it.serveEpochMillis,
-                    currentStage = it.currentStage,
-                )
-            },
-            cures = state.savedCures.map {
-                BackupCure(
-                    batchId = it.batchId,
-                    label = it.label,
-                    cureType = it.cureType,
-                    meatWeightGrams = it.meatWeightGrams,
-                    saltPercent = it.saltPercent,
-                    sugarPercent = it.sugarPercent,
-                    targetNitritePpm = it.targetNitritePpm,
-                    cureGrams = it.cureGrams,
-                    saltGrams = it.saltGrams,
-                    sugarGrams = it.sugarGrams,
-                    estimatedDays = it.estimatedDays,
-                )
-            },
-        )
-        shareTextFile(context, "smokecurve-backup.json", "application/json", json.encodeToString(payload))
+        val payload = SmokeCurveBackupCodec.encode(state.savedCooks, state.savedCures)
+        shareTextFile(context, "smokecurve-backup.json", "application/json", payload)
     }
 
     fun importBackupJson(uri: Uri) {
@@ -598,64 +468,18 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
                 }
                 return@launch
             }
-            val parsed = runCatching {
-                json.decodeFromString<BackupEnvelope>(validated.getOrThrow())
-            }.getOrNull()
+            val parsed = SmokeCurveBackupCodec.decode(validated.getOrThrow())
             if (parsed == null) {
                 _uiState.update { it.copy(bannerMessage = "Unrecognized SmokeCurve JSON backup.") }
                 return@launch
             }
-            val now = System.currentTimeMillis()
-            parsed.cooks.take(ExportSanitizer.MAX_IMPORT_RECORDS).forEach { c ->
-                db.cookSessionDao().upsert(
-                    CookSessionEntity(
-                        cookId = c.cookId,
-                        title = c.title,
-                        cutName = c.cutName,
-                        weightLbs = c.weightLbs,
-                        pitTempF = c.pitTempF,
-                        wrapTempF = c.wrapTempF,
-                        wrapMethod = c.wrapMethod,
-                        pitType = c.pitType,
-                        restMinutes = c.restMinutes,
-                        serveEpochMillis = c.serveEpochMillis,
-                        currentStage = c.currentStage,
-                        updatedAtMillis = now,
-                    ),
-                )
-            }
-            parsed.cures.take(ExportSanitizer.MAX_IMPORT_RECORDS).forEach { b ->
-                db.cureBatchDao().upsert(
-                    CureBatchEntity(
-                        batchId = b.batchId,
-                        label = b.label,
-                        cureType = b.cureType,
-                        meatWeightGrams = b.meatWeightGrams,
-                        saltPercent = b.saltPercent,
-                        sugarPercent = b.sugarPercent,
-                        targetNitritePpm = b.targetNitritePpm,
-                        cureGrams = b.cureGrams,
-                        saltGrams = b.saltGrams,
-                        sugarGrams = b.sugarGrams,
-                        estimatedDays = b.estimatedDays,
-                        createdAtMillis = now,
-                    ),
-                )
-            }
+            val (cooks, cures) = SmokeCurveBackupCodec.toEntities(parsed, System.currentTimeMillis())
+            cooks.forEach { db.cookSessionDao().upsert(it) }
+            cures.forEach { db.cureBatchDao().upsert(it) }
             _uiState.update {
-                it.copy(
-                    bannerMessage = "Imported ${parsed.cooks.size} cooks and ${parsed.cures.size} cure batches.",
-                )
+                it.copy(bannerMessage = "Imported ${cooks.size} cooks and ${cures.size} cure batches.")
             }
         }
-    }
-
-    fun setShowPaywall(show: Boolean) {
-        _uiState.update { it.copy(showPaywallSheet = show) }
-    }
-
-    fun setShowSettings(show: Boolean) {
-        _uiState.update { it.copy(showSettingsSheet = show) }
     }
 
     fun launchPurchase(activity: Activity, product: ProProduct) {
@@ -666,29 +490,18 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
         billingRepo.restorePurchases()
     }
 
-    fun setDebugProPreview(enabled: Boolean) {
+    fun setPreferenceToggle(toggle: PrefToggle, enabled: Boolean) {
         viewModelScope.launch {
-            prefsStore.setDebugProPreview(enabled)
-            billingRepo.setDebugPreviewEnabled(enabled)
+            prefsStore.setToggle(toggle, enabled)
+            if (toggle == PrefToggle.DEBUG_PRO_PREVIEW) {
+                billingRepo.setDebugPreviewEnabled(enabled)
+            }
         }
-    }
-
-    fun setUseCelsius(enabled: Boolean) {
-        viewModelScope.launch { prefsStore.setUseCelsius(enabled) }
-    }
-
-    fun setUseMetricWeight(enabled: Boolean) {
-        viewModelScope.launch { prefsStore.setUseMetricWeight(enabled) }
-    }
-
-    fun setUseDynamicColor(enabled: Boolean) {
-        viewModelScope.launch { prefsStore.setUseDynamicColor(enabled) }
     }
 
     fun signInWithGoogle(activity: Activity) {
         viewModelScope.launch {
-            val res = cloudSyncRepo.signInWithGoogle(activity)
-            res.onFailure { err ->
+            cloudSyncRepo.signInWithGoogle(activity).onFailure { err ->
                 _uiState.update {
                     it.copy(bannerMessage = err.localizedMessage ?: "Google Sign-In unavailable.")
                 }
@@ -707,22 +520,15 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
             return
         }
         viewModelScope.launch {
-            val res = cloudSyncRepo.syncRecords(
-                cooks = state.savedCooks,
-                cures = state.savedCures,
-                pits = state.pitProfiles,
-            )
-            res.onSuccess { count ->
-                prefsStore.setLastSyncMillis(System.currentTimeMillis())
-                _uiState.update { it.copy(bannerMessage = "Cloud synced $count records.") }
-            }.onFailure { err ->
-                _uiState.update { it.copy(bannerMessage = err.localizedMessage ?: "Sync skipped.") }
-            }
+            cloudSyncRepo.syncRecords(state.savedCooks, state.savedCures, state.pitProfiles)
+                .onSuccess { count ->
+                    prefsStore.setLastSyncMillis(System.currentTimeMillis())
+                    _uiState.update { it.copy(bannerMessage = "Cloud synced $count records.") }
+                }
+                .onFailure { err ->
+                    _uiState.update { it.copy(bannerMessage = err.localizedMessage ?: "Sync skipped.") }
+                }
         }
-    }
-
-    fun clearBanner() {
-        _uiState.update { it.copy(bannerMessage = null) }
     }
 
     private fun shareTextFile(context: Context, fileName: String, mimeType: String, content: String) {
@@ -737,11 +543,7 @@ class SmokeCurveViewModel(application: Application) : AndroidViewModel(applicati
 
     private fun shareFile(context: Context, file: File, mimeType: String) {
         runCatching {
-            val uri = FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.fileprovider",
-                file,
-            )
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = mimeType
                 putExtra(Intent.EXTRA_STREAM, uri)

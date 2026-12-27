@@ -77,14 +77,12 @@ object ExportSanitizer {
     }
 
     fun validateImportPayload(bytes: ByteArray): Result<String> {
-        if (bytes.isEmpty()) {
-            return Result.failure(IllegalArgumentException("Import file is empty."))
-        }
-        if (bytes.size > MAX_IMPORT_BYTES) {
-            return Result.failure(
+        return when {
+            bytes.isEmpty() -> Result.failure(IllegalArgumentException("Import file is empty."))
+            bytes.size > MAX_IMPORT_BYTES -> Result.failure(
                 IllegalArgumentException("Import file exceeds 512 KB safety limit."),
             )
+            else -> Result.success(bytes.toString(Charsets.UTF_8))
         }
-        return Result.success(bytes.toString(Charsets.UTF_8))
     }
 }

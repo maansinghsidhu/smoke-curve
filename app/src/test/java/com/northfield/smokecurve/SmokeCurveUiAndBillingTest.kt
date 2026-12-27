@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.smokecurve.data.billing.BillingState
+import com.northfield.smokecurve.data.local.PrefToggle
 import com.northfield.smokecurve.ui.SmokeCurveRoot
 import com.northfield.smokecurve.ui.SmokeCurveViewModel
 import org.junit.Assert.assertFalse
@@ -52,7 +53,7 @@ class SmokeCurveUiAndBillingTest {
     fun `debug pro preview unlocks bark ai offline advisor`() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val vm = SmokeCurveViewModel(app)
-        vm.setDebugProPreview(true)
+        vm.setPreferenceToggle(PrefToggle.DEBUG_PRO_PREVIEW, true)
 
         composeRule.setContent {
             SmokeCurveRoot(viewModel = vm)

@@ -39,9 +39,8 @@ android {
                 keyPassword = System.getenv("PLAY_KEY_PASSWORD") ?: ""
             }
         } else if (keystorePropsFile.exists()) {
-            val props = Properties().apply {
-                keystorePropsFile.inputStream().use { load(it) }
-            }
+            val props = Properties()
+            keystorePropsFile.inputStream().use { props.load(it) }
             val storeFileProp = props.getProperty("storeFile")
             if (!storeFileProp.isNullOrBlank() && rootProject.file(storeFileProp).exists()) {
                 create("release") {

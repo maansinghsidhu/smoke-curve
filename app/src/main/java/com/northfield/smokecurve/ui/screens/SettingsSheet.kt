@@ -68,11 +68,7 @@ fun SettingsSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-
+            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
             SettingSwitchRow(
                 label = stringResource(R.string.settings_celsius),
                 checked = preferences.useCelsius,
@@ -91,74 +87,77 @@ fun SettingsSheet(
                 testTag = "switch_dynamic_color",
                 onCheckedChange = onToggleDynamicColor,
             )
-
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_cloud_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    val accountLabel = cloudAuthState.email
-                        ?: cloudAuthState.displayName
-                        ?: cloudAuthState.statusMessage
-                        ?: stringResource(R.string.settings_signed_out)
-                    Text(
-                        text = accountLabel,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (cloudAuthState.uid == null) {
-                            Button(
-                                onClick = { activity?.let { onGoogleSignIn(it) } },
-                                modifier = Modifier.testTag("btn_google_signin"),
-                            ) {
-                                Text(stringResource(R.string.settings_sign_in_google))
-                            }
-                        } else {
-                            OutlinedButton(onClick = onSignOut) {
-                                Text(stringResource(R.string.settings_sign_out))
-                            }
-                        }
-                        OutlinedButton(
-                            onClick = onSyncNow,
-                            enabled = !cloudAuthState.isSyncing,
-                            modifier = Modifier.testTag("btn_cloud_sync_now"),
-                        ) {
-                            Text(stringResource(R.string.settings_sync_now))
-                        }
-                    }
-                }
-            }
-
+            SettingsCloudCard(
+                cloudAuthState = cloudAuthState,
+                activity = activity,
+                onGoogleSignIn = onGoogleSignIn,
+                onSignOut = onSignOut,
+                onSyncNow = onSyncNow,
+            )
             OutlinedButton(
-                onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))
-                    runCatching { context.startActivity(intent) }
-                },
+                onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.settings_privacy_policy))
             }
-
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .testTag("btn_close_settings"),
+                modifier = Modifier.align(Alignment.End).testTag("btn_close_settings"),
             ) {
                 Text(stringResource(R.string.btn_close))
             }
             Spacer(modifier = Modifier.height(8.dp))
+        }
+    }
+}
+
+@Composable
+private fun SettingsCloudCard(
+    cloudAuthState: CloudAuthState,
+    activity: Activity?,
+    onGoogleSignIn: (Activity) -> Unit,
+    onSignOut: () -> Unit,
+    onSyncNow: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.settings_cloud_section), style = MaterialTheme.typography.titleMedium)
+            val accountLabel = cloudAuthState.email
+                ?: cloudAuthState.displayName
+                ?: cloudAuthState.statusMessage
+                ?: stringResource(R.string.settings_signed_out)
+            Text(
+                text = accountLabel,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (cloudAuthState.uid == null) {
+                    Button(
+                        onClick = { activity?.let { onGoogleSignIn(it) } },
+                        modifier = Modifier.testTag("btn_google_signin"),
+                    ) {
+                        Text(stringResource(R.string.settings_sign_in_google))
+                    }
+                } else {
+                    OutlinedButton(onClick = onSignOut) {
+                        Text(stringResource(R.string.settings_sign_out))
+                    }
+                }
+                OutlinedButton(
+                    onClick = onSyncNow,
+                    enabled = !cloudAuthState.isSyncing,
+                    modifier = Modifier.testTag("btn_cloud_sync_now"),
+                ) {
+                    Text(stringResource(R.string.settings_sync_now))
+                }
+            }
         }
     }
 }
@@ -175,15 +174,7 @@ private fun SettingSwitchRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            modifier = Modifier.testTag(testTag),
-        )
+        Text(text = label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.testTag(testTag))
     }
 }
