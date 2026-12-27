@@ -265,10 +265,10 @@ private fun ServeTargetRow(
     val serveLabel = timeFmt.format(Date(plan.serveMillis))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.label_serve_target),
                 style = MaterialTheme.typography.labelMedium,

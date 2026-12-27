@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -175,6 +177,17 @@ private fun ThermalCurvePlotBox(
         formatTempValue(plan.input.wrapTempF, useCelsius),
     )
 
+    val density = LocalDensity.current
+    val fontScale = density.fontScale.coerceAtLeast(1f)
+    val baseGeom = with(density) {
+        CanvasGeometry(
+            padL = (26.dp * fontScale).toPx(),
+            padR = (26.dp * fontScale).toPx(),
+            padT = 10.dp.toPx(),
+            padB = (16.dp * fontScale).toPx(),
+        )
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -188,12 +201,13 @@ private fun ThermalCurvePlotBox(
                 .matchParentSize()
                 .testTag("thermal_curve_canvas")
                 .semantics { contentDescription = canvasCd }
-                .pointerInput(Unit) {
+                .pointerInput(baseGeom) {
                     detectDragGestures(
                         onDragStart = { offset ->
                             activeHandle = pickClosestHandle(
                                 offset = offset,
                                 plan = currentPlan,
+                                base = baseGeom,
                                 width = size.width.toFloat(),
                                 height = size.height.toFloat(),
                             )
@@ -204,6 +218,7 @@ private fun ThermalCurvePlotBox(
                             change.consume()
                             val adjusted = computeDragValue(
                                 posY = change.position.y,
+                                base = baseGeom,
                                 height = size.height.toFloat(),
                                 activeHandle = activeHandle,
                                 currentPlan = currentPlan,
@@ -220,10 +235,9 @@ private fun ThermalCurvePlotBox(
                     )
                 },
         ) {
-            val base = CanvasGeometry()
-            val geom = base.copy(
-                plotW = (size.width - base.padL - base.padR).coerceAtLeast(1f),
-                plotH = (size.height - base.padT - base.padB).coerceAtLeast(1f),
+            val geom = baseGeom.copy(
+                plotW = (size.width - baseGeom.padL - baseGeom.padR).coerceAtLeast(1f),
+                plotH = (size.height - baseGeom.padT - baseGeom.padB).coerceAtLeast(1f),
             )
             drawThermalGrid(geom, plan, useCelsius, palette, textMeasurer)
             drawThermalPathAndLogs(geom, plan, probeLogs, palette)
@@ -235,10 +249,10 @@ private fun ThermalCurvePlotBox(
 private fun pickClosestHandle(
     offset: Offset,
     plan: CookPlanResult,
+    base: CanvasGeometry,
     width: Float,
     height: Float,
 ): DragHandleTarget {
-    val base = CanvasGeometry()
     val plotW = (width - base.padL - base.padR).coerceAtLeast(1f)
     val plotH = (height - base.padT - base.padB).coerceAtLeast(1f)
     val pitY = pitTempToY(plan.input.pitTempF, base.padT, plotH)
@@ -254,11 +268,11 @@ private fun pickClosestHandle(
 
 private fun computeDragValue(
     posY: Float,
+    base: CanvasGeometry,
     height: Float,
     activeHandle: DragHandleTarget,
     currentPlan: CookPlanResult,
 ): Int? {
-    val base = CanvasGeometry()
     val plotH = (height - base.padT - base.padB).coerceAtLeast(1f)
     val normY = (1f - ((posY - base.padT) / plotH)).coerceIn(0f, 1f)
     return when (activeHandle) {
@@ -413,6 +427,8 @@ private fun ThermalCurveSteppers(
     onPitTempChange: (Int) -> Unit,
     onWrapTempChange: (Int) -> Unit,
 ) {
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val minChipWidth = (172 * fontScale).dp
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -427,7 +443,7 @@ private fun ThermalCurveSteppers(
             valueTag = "txt_pit_temp_value",
             onMinus = { onPitTempChange((plan.input.pitTempF - 5).coerceIn(225, 300)) },
             onPlus = { onPitTempChange((plan.input.pitTempF + 5).coerceIn(225, 300)) },
-            modifier = Modifier.weight(1f, fill = true),
+            modifier = Modifier.weight(1f, fill = true).widthIn(min = minChipWidth),
         )
         InstrumentStepperChip(
             label = stringResource(R.string.label_wrap_temp),
@@ -438,7 +454,7 @@ private fun ThermalCurveSteppers(
             valueTag = "txt_wrap_temp_value",
             onMinus = { onWrapTempChange((plan.input.wrapTempF - 2).coerceIn(150, 180)) },
             onPlus = { onWrapTempChange((plan.input.wrapTempF + 2).coerceIn(150, 180)) },
-            modifier = Modifier.weight(1f, fill = true),
+            modifier = Modifier.weight(1f, fill = true).widthIn(min = minChipWidth),
         )
     }
 }
@@ -462,6 +478,7 @@ private fun InstrumentStepperChip(
     ) {
         Row(
             modifier = Modifier
+                .fillMaxWidth()
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -470,7 +487,10 @@ private fun InstrumentStepperChip(
             FilledTonalIconButton(onClick = onMinus, modifier = Modifier.testTag(minusTag)) {
                 Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.cd_decrease, label))
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall,

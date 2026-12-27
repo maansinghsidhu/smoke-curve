@@ -1,0 +1,46 @@
+appId: com.northfield.smokecurve
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "tab_wood_ai"
+- assertVisible:
+    id: "btn_ai_unlock_pro"
+- tapOn:
+    id: "btn_ai_unlock_pro"
+- assertVisible:
+    id: "sheet_paywall_root"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "btn_close_paywall"
+- assertVisible:
+    id: "btn_run_ai_analysis"
+- tapOn:
+    id: "input_ai_temp"
+- eraseText: 6
+- inputText: "165"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_analysis"
+- scrollUntilVisible:
+    element:
+      id: "card_ai_result"
+    direction: DOWN
+- assertVisible:
+    id: "card_ai_result"
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "sheet_settings_root"
+- scrollUntilVisible:
+    element:
+      id: "btn_cloud_sync_now"
+    direction: DOWN
+- tapOn:
+    id: "btn_cloud_sync_now"
+- takeScreenshot: "03-pro-bark-ai-and-sync"
