@@ -19,6 +19,10 @@ appId: com.northfield.smokecurve
 - tapOn:
     id: "btn_weight_plus"
 - assertVisible: "12.5 lb"
+- scrollUntilVisible:
+    element:
+      id: "chip_wrap_FOIL_CRUTCH"
+    direction: DOWN
 - tapOn:
     id: "chip_wrap_FOIL_CRUTCH"
 - scrollUntilVisible:
