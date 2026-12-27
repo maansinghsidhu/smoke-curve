@@ -129,11 +129,21 @@ detekt {
 spotless {
     kotlin {
         target("src/**/*.kt")
-        ktlint()
+        ktlint("1.4.1").editorConfigOverride(
+            mapOf(
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "max_line_length" to "120",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_no-empty-first-line-in-class-body" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+            ),
+        )
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint()
+        ktlint("1.4.1")
     }
 }
 
